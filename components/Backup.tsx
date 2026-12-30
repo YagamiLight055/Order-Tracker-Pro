@@ -13,6 +13,7 @@ const Backup: React.FC = () => {
   const [exportingCloud, setExportingCloud] = useState(false);
   const [clearingCloud, setClearingCloud] = useState(false);
   const [clearingLocal, setClearingLocal] = useState(false);
+  const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   
   const [cloudConfig, setCloudConfig] = useState({
     url: '',
@@ -24,13 +25,17 @@ const Backup: React.FC = () => {
     if (config) setCloudConfig(config);
   }, []);
 
+  const showNotice = (type: 'success' | 'error', message: string) => {
+    setNotice({ type, message });
+  };
+
   const handleSaveConfig = () => {
     if (!cloudConfig.url || !cloudConfig.publishableKey) {
-      alert("Missing Information: Both Supabase URL and Key are required.");
+      showNotice('error', 'Both Supabase URL and API Key are required.');
       return;
     }
     saveSyncConfig(cloudConfig);
-    alert("Cloud Credentials Updated.");
+    showNotice('success', 'Cloud credentials updated.');
   };
 
   const handleExportLocal = async () => {
@@ -38,12 +43,13 @@ const Backup: React.FC = () => {
     try {
       const data = await db.orders.toArray();
       if (data.length === 0) {
-        alert(`Orders database is empty.`);
+        showNotice('error', 'Orders database is empty.');
         return;
       }
       exportToCSV(data, `local_orders_backup_${new Date().toISOString().split('T')[0]}.csv`);
-    } catch (err) {
-      alert("CSV Export failed.");
+      showNotice('success', `Exported ${data.length} local order${data.length === 1 ? '' : 's'} to CSV.`);
+    } catch (err: any) {
+      showNotice('error', `CSV Export failed: ${err?.message || 'Unknown error'}`);
     } finally {
       setExportingLocal(false);
     }
@@ -52,19 +58,20 @@ const Backup: React.FC = () => {
   const handleExportCloud = async () => {
     const client = initSupabase();
     if (!client) {
-      alert("Please configure Cloud credentials first.");
+      showNotice('error', 'Please configure Cloud credentials first.');
       return;
     }
     setExportingCloud(true);
     try {
       const data = await getOrders(StorageMode.ONLINE);
       if (data.length === 0) {
-        alert(`No orders found in the cloud database.`);
+        showNotice('error', 'No orders found in the cloud database.');
         return;
       }
       exportToCSV(data, `cloud_orders_export_${new Date().toISOString().split('T')[0]}.csv`);
+      showNotice('success', `Exported ${data.length} cloud order${data.length === 1 ? '' : 's'} to CSV.`);
     } catch (err: any) {
-      alert(`Cloud Export failed: ${err.message}`);
+      showNotice('error', `Cloud Export failed: ${err?.message || 'Unknown error'}`);
     } finally {
       setExportingCloud(false);
     }
@@ -72,11 +79,20 @@ const Backup: React.FC = () => {
 
   // Helper to clean placeholder cell values like '.'
   const cleanCell = (val: any): string => {
-    const s = val === null || val === undefined ? '' : String(val).trim();
+    const s = val === null || val === undefined ? '' : String(val).replace(/^\uFEFF/, '').trim();
     return s === '.' ? '' : s;
   };
 
-  // Helper to parse dd.mm.yyyy, m/d/yyyy or standard date strings into Local Noon timestamp
+  // Helper to parse numbers that may include thousands commas (e.g. "1,250.50")
+  const parseNumberCell = (val: any): number => {
+    if (val === null || val === undefined) return 0;
+    const cleaned = String(val).replace(/,/g, '').trim();
+    if (!cleaned || cleaned === '.') return 0;
+    const n = Number(cleaned);
+    return isNaN(n) ? 0 : n;
+  };
+
+  // Helper to parse dd.mm.yyyy, m/d/yyyy, dd/mm/yyyy, or standard date strings into Local Noon timestamp
   const parseDateToNoonTimestamp = (val: any): number | null => {
     if (val === null || val === undefined) return null;
     const raw = typeof val === 'string' ? val.trim() : val;
@@ -88,8 +104,10 @@ const Backup: React.FC = () => {
         const [day, month, year] = raw.split('.').map(Number);
         d = new Date(year, month - 1, day, 12, 0, 0);
       } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) {
-        // M/D/YYYY format (e.g. 3/30/2026)
-        const [month, day, year] = raw.split('/').map(Number);
+        const [p1, p2, year] = raw.split('/').map(Number);
+        const isDayFirst = p1 > 12;
+        const month = isDayFirst ? p2 : p1;
+        const day = isDayFirst ? p1 : p2;
         d = new Date(year, month - 1, day, 12, 0, 0);
       } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
         d = new Date(`${raw}T12:00:00`);
@@ -113,7 +131,9 @@ const Backup: React.FC = () => {
     setImportingLocal(true);
     try {
       const data = await parseCSV(file);
-      if (!Array.isArray(data)) throw new Error("Invalid CSV format.");
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error('No rows found in the selected CSV file.');
+      }
 
       const now = Date.now();
       const ordersToAdd: Order[] = [];
@@ -122,9 +142,17 @@ const Backup: React.FC = () => {
         if (!rawItem || typeof rawItem !== 'object') continue;
         const item = rawItem as Record<string, any>;
 
+        // Case-insensitive, BOM-free, trimmed key lookup
+        const normalizedMap = new Map<string, any>();
+        for (const [key, value] of Object.entries(item)) {
+          const normKey = key.replace(/^\uFEFF/, '').trim().toLowerCase();
+          if (normKey) normalizedMap.set(normKey, value);
+        }
+
         const pick = (...keys: string[]) => {
           for (const k of keys) {
-            if (item[k] !== undefined && item[k] !== null && item[k] !== '') return item[k];
+            const v = normalizedMap.get(k.toLowerCase());
+            if (v !== undefined && v !== null && String(v).trim() !== '') return v;
           }
           return undefined;
         };
@@ -145,44 +173,50 @@ const Backup: React.FC = () => {
         const updatedAtTs = parseDateToNoonTimestamp(pick('updatedAt', 'updated_at'));
 
         let attachments: string[] = [];
-        if (typeof item.attachments === 'string' && item.attachments.startsWith('[')) {
-          try { attachments = JSON.parse(item.attachments); } catch { attachments = []; }
-        } else if (Array.isArray(item.attachments)) {
-          attachments = item.attachments;
+        const rawAttachments = pick('attachments');
+        if (typeof rawAttachments === 'string' && rawAttachments.trim().startsWith('[')) {
+          try { attachments = JSON.parse(rawAttachments); } catch { attachments = []; }
+        } else if (Array.isArray(rawAttachments)) {
+          attachments = rawAttachments;
         }
 
         const customerCode = cleanCell(pick('CUSTOMER', 'customer'));
         const shipToCode = cleanCell(pick('Ship To Party', 'shipToParty', 'ship_to_party'));
         const shipToName = cleanCell(pick('Ship to Party Name', 'shipToPartyName', 'ship_to_party_name'));
-        const shipToDest = cleanCell(pick('Ship to Party Destination', 'shipToPartyDestination', 'ship_to_party_destination'));
+        const shipToDest = cleanCell(pick('Ship to Party Destination', 'Destination', 'shipToPartyDestination', 'ship_to_party_destination'));
         const customerName = shipToName || cleanCell(pick('customerName', 'Customer Name', 'customer_name')) || shipToCode || customerCode;
         const customerCity = shipToDest || cleanCell(pick('customerCity', 'Customer City', 'customer_city', 'city'));
+
+        const salesOrder = cleanCell(pick('SALES ORDER', 'salesOrder', 'sales_order', 'orderNo'));
+        const material = cleanCell(pick('MATERIAL', 'material'));
+        // Skip completely blank trailing lines
+        if (!salesOrder && !material && !shipToName && !shipToCode) continue;
 
         ordersToAdd.push({
           "Plant": cleanCell(pick('Plant', 'plant')),
           "Invoice Number": cleanCell(pick('Invoice Number', 'invoiceNumber', 'invoice_number')),
           "INV DATE": invDateTs ?? undefined,
-          "SALES ORDER": cleanCell(pick('SALES ORDER', 'salesOrder', 'sales_order', 'orderNo')),
+          "SALES ORDER": salesOrder,
           "SO DATE": soDateTs ?? now,
           "CUSTOMER": customerCode,
-          "MATERIAL": cleanCell(pick('MATERIAL', 'material')),
+          "MATERIAL": material,
           "Material Description": cleanCell(pick('Material Description', 'materialDescription', 'material_description')),
-          "ITEM QTY": Number(pick('ITEM QTY', 'itemQty', 'item_qty', 'qty') ?? 0) || 0,
+          "ITEM QTY": parseNumberCell(pick('ITEM QTY', 'itemQty', 'item_qty', 'qty')),
           "DELIVERY": cleanCell(pick('DELIVERY', 'delivery')),
           "DEL DATE": delDateTs ?? undefined,
-          "DEL QTY": Number(pick('DEL QTY', 'delQty', 'del_qty') ?? 0) || 0,
+          "DEL QTY": parseNumberCell(pick('DEL QTY', 'delQty', 'del_qty')),
           "Ship To Party": shipToCode,
           "Ship to Party Name": shipToName,
           "Ship to Party Destination": shipToDest,
           "Payer": cleanCell(pick('Payer', 'payer')),
-          "Value of Part ordered": Number(pick('Value of Part ordered', 'valuePartOrdered', 'value_part_ordered') ?? 0) || 0,
+          "Value of Part ordered": parseNumberCell(pick('Value of Part ordered', 'Value Ordered', 'valuePartOrdered', 'value_part_ordered')),
           "Order type": cleanCell(pick('Order type', 'orderType', 'order_type')),
           "GC L/R No": cleanCell(pick('GC L/R No', 'gcLrNo', 'gc_lr_no', 'lrNo')),
           "LR Date": lrDateTs ?? undefined,
           "Road Permit": cleanCell(pick('Road Permit', 'roadPermit', 'road_permit')),
           "Truck No": cleanCell(pick('Truck No', 'truckNo', 'truck_no', 'vehicleNo')),
-          status: cleanCell(item.status) || 'Pending',
-          note: item.note !== undefined && item.note !== null ? String(item.note) : '',
+          status: cleanCell(pick('status', 'Status')) || 'Pending',
+          note: cleanCell(pick('note', 'Note')),
           attachments,
           reasonForRejection: cleanCell(pick('reasonForRejection', 'Reason for rejection', 'reason_for_rejection')),
           customerName,
@@ -192,12 +226,14 @@ const Backup: React.FC = () => {
         });
       }
 
-      if (ordersToAdd.length > 0) {
-        await db.orders.bulkAdd(ordersToAdd);
+      if (ordersToAdd.length === 0) {
+        throw new Error('No valid order rows found in this CSV. Check that column headers match an exported sheet.');
       }
-      alert(`Local Import Success: Added ${ordersToAdd.length} records.`);
+
+      await db.orders.bulkAdd(ordersToAdd);
+      showNotice('success', `Local Import Success: Added ${ordersToAdd.length} record${ordersToAdd.length === 1 ? '' : 's'}.`);
     } catch (err: any) {
-      alert(`Import Error: ${err.message}`);
+      showNotice('error', `Import Error: ${err?.message || 'Could not import CSV.'}`);
     } finally {
       setImportingLocal(false);
       if (e.target) e.target.value = '';
@@ -217,8 +253,13 @@ const Backup: React.FC = () => {
 
       for (const row of data) {
         if (!Array.isArray(row) || row.length < 5) continue;
-        // Skip header row if accidentally included
-        if (String(row[0] || '').trim().toLowerCase() === 'plant') continue;
+        const firstCell = cleanCell(row[0]).toLowerCase();
+        // Detect if the user selected a headed app-export CSV instead of a raw 24-column file
+        if (firstCell === 'ship to party name' || firstCell === 'id') {
+          throw new Error('This looks like an exported CSV with headers. Please use "Import CSV to Local" instead.');
+        }
+        // Skip header row if accidentally included in raw 24-column CSV
+        if (firstCell === 'plant') continue;
 
         const salesOrder = cleanCell(row[3]);
         const material = cleanCell(row[6]);
@@ -241,16 +282,16 @@ const Backup: React.FC = () => {
           "CUSTOMER": customerCode,
           "MATERIAL": material,
           "Material Description": cleanCell(row[7]),
-          "ITEM QTY": Number(row[8] || 0) || 0,
+          "ITEM QTY": parseNumberCell(row[8]),
           "DELIVERY": cleanCell(row[9]),
           "DEL DATE": parseDateToNoonTimestamp(row[10]) ?? undefined,
-          "DEL QTY": Number(row[11] || 0) || 0,
+          "DEL QTY": parseNumberCell(row[11]),
           // row[12] (IND. SHIP. NUMBER) and row[13] (COL SHP NO) intentionally skipped to preserve raw CSV positions
           "Ship To Party": shipToCode,
           "Ship to Party Name": shipToName,
           "Ship to Party Destination": shipToDest,
           "Payer": cleanCell(row[17]),
-          "Value of Part ordered": Number(row[18] || 0) || 0,
+          "Value of Part ordered": parseNumberCell(row[18]),
           "Order type": cleanCell(row[19]),
           "GC L/R No": cleanCell(row[20]),
           "LR Date": parseDateToNoonTimestamp(row[21]) ?? undefined,
@@ -264,12 +305,14 @@ const Backup: React.FC = () => {
         });
       }
 
-      if (ordersToAdd.length > 0) {
-        await db.orders.bulkAdd(ordersToAdd);
+      if (ordersToAdd.length === 0) {
+        throw new Error('No valid raw rows found. Make sure the file follows the 24-column raw CSV format.');
       }
-      alert(`Raw Import Success: Added ${ordersToAdd.length} records.`);
+
+      await db.orders.bulkAdd(ordersToAdd);
+      showNotice('success', `Raw Import Success: Added ${ordersToAdd.length} record${ordersToAdd.length === 1 ? '' : 's'}.`);
     } catch (err: any) {
-      alert(`Import Error: ${err.message}`);
+      showNotice('error', `Import Error: ${err?.message || 'Could not import raw CSV.'}`);
     } finally {
       setImportingLocal(false);
       if (e.target) e.target.value = '';
@@ -279,17 +322,17 @@ const Backup: React.FC = () => {
   const handleImportToCloud = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !cloudConfig.url) {
-      alert("Please configure Cloud credentials first.");
+      showNotice('error', 'Please configure Cloud credentials first.');
       return;
     }
     setImportingCloudOrders(true);
     try {
       const data = await parseCSV(file);
       const count = await importCsvToSupabase(data);
-      alert(`Cloud Push Success: ${count} orders synchronized to Supabase.`);
+      showNotice('success', `Cloud Push Success: ${count} order${count === 1 ? '' : 's'} added to Supabase.`);
     } catch (err: any) {
       console.error(err);
-      alert(`Cloud Push Failed: ${err.message}`);
+      showNotice('error', `Cloud Push Failed: ${err?.message || 'Unknown error'}`);
     } finally {
       setImportingCloudOrders(false);
       if (e.target) e.target.value = '';
@@ -301,9 +344,9 @@ const Backup: React.FC = () => {
     setClearingCloud(true);
     try {
       await clearSupabaseData();
-      alert("Remote database successfully cleared.");
+      showNotice('success', 'Remote database successfully cleared.');
     } catch (err: any) {
-      alert(`Reset Failed: ${err.message}`);
+      showNotice('error', `Reset Failed: ${err?.message || 'Unknown error'}`);
     } finally {
       setClearingCloud(false);
     }
@@ -319,9 +362,9 @@ const Backup: React.FC = () => {
         db.citiesMaster.clear(),
         db.materialsMaster.clear()
       ]);
-      alert("Local device storage cleared.");
+      showNotice('success', 'Local device storage cleared.');
     } catch (err: any) {
-      alert(`Wipe Failed: ${err.message}`);
+      showNotice('error', `Wipe Failed: ${err?.message || 'Unknown error'}`);
     } finally {
       setClearingLocal(false);
     }
@@ -333,6 +376,19 @@ const Backup: React.FC = () => {
         <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">Cloud & Storage</h2>
         <p className="text-gray-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">Monthly Import & Backup Hub</p>
       </header>
+
+      {notice && (
+        <div
+          className={`flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border text-xs font-bold ${
+            notice.type === 'error'
+              ? 'bg-red-50 border-red-200 text-red-700'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+          }`}
+        >
+          <span>{notice.message}</span>
+          <button onClick={() => setNotice(null)} className="text-base leading-none font-black px-2">×</button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <section className="bg-white p-8 md:p-10 rounded-[3rem] border border-gray-100 shadow-xl space-y-8 h-full">

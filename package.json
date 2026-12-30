@@ -15,9 +15,11 @@
     "@capacitor/core": "^6.0.0",
     "@heroicons/react": "^2.2.0",
     "@supabase/supabase-js": "^2.45.0",
+    "@types/papaparse": "^5.5.3",
     "dexie": "^4.2.1",
     "dexie-react-hooks": "^4.2.0",
     "motion": "^12.38.0",
+    "papaparse": "^5.7.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

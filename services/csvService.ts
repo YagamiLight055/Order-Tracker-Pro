@@ -1,13 +1,10 @@
-
-// We use a global script for PapaParse in index.html to avoid import issues,
-// but we'll use window.Papa in our functions.
-declare const Papa: any;
+import Papa from 'papaparse';
 
 const formatDateToCustom = (timestamp: any): string => {
   if (!timestamp) return '';
   const d = new Date(isNaN(timestamp) ? timestamp : Number(timestamp));
   if (isNaN(d.getTime())) return String(timestamp);
-  
+
   const day = String(d.getDate()).padStart(2, '0');
   const month = String(d.getMonth() + 1).padStart(2, '0');
   const year = d.getFullYear();
@@ -15,23 +12,17 @@ const formatDateToCustom = (timestamp: any): string => {
 };
 
 export const exportToCSV = (data: any[], filename: string) => {
-  if (typeof Papa === 'undefined') {
-    alert("CSV Library (PapaParse) is not available. Please check your internet connection.");
-    return;
-  }
-
   // Pre-process: Format dates to dd.mm.yyyy and stringify nested arrays
-  const processedData = data.map(item => {
+  const processedData = data.map((item) => {
     const newItem = { ...item };
-    
-    // Format known date fields
+
     const dateFields = [
-      'SO DATE', 'INV DATE', 'DEL DATE', 'LR Date', 
-      'createdAt', 'updatedAt', 
-      'so_date', 'inv_date', 'del_date', 'lr_date', 
-      'created_at', 'updated_at'
+      'SO DATE', 'INV DATE', 'DEL DATE', 'LR Date',
+      'createdAt', 'updatedAt',
+      'so_date', 'inv_date', 'del_date', 'lr_date',
+      'created_at', 'updated_at',
     ];
-    dateFields.forEach(field => {
+    dateFields.forEach((field) => {
       if (newItem[field]) {
         newItem[field] = formatDateToCustom(newItem[field]);
       }
@@ -44,38 +35,36 @@ export const exportToCSV = (data: any[], filename: string) => {
     return newItem;
   });
 
-  try {
-    const csv = Papa.unparse(processedData);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', filename);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    setTimeout(() => URL.revokeObjectURL(url), 100);
-  } catch (error) {
-    console.error("Export error:", error);
-    alert("Error generating CSV.");
-  }
+  const csv = Papa.unparse(processedData);
+  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', filename);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => URL.revokeObjectURL(url), 100);
 };
 
 export const parseCSV = (file: File, hasHeader: boolean = true): Promise<any[]> => {
   return new Promise((resolve, reject) => {
-    if (typeof Papa === 'undefined') {
-      reject(new Error("PapaParse not loaded"));
-      return;
-    }
     Papa.parse(file, {
       header: hasHeader,
-      dynamicTyping: true,
-      skipEmptyLines: true,
-      complete: (results: any) => resolve(results.data),
-      error: (error: any) => reject(error)
+      dynamicTyping: false,
+      skipEmptyLines: 'greedy',
+      transformHeader: (header: string) => header.replace(/^\uFEFF/, '').trim(),
+      complete: (results: Papa.ParseResult<any>) => {
+        if (!results.data || !Array.isArray(results.data)) {
+          reject(new Error('Could not read rows from this CSV file.'));
+          return;
+        }
+        resolve(results.data);
+      },
+      error: (error: Error) => reject(error),
     });
   });
 };
