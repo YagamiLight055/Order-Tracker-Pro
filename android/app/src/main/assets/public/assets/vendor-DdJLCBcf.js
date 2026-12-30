@@ -3749,6 +3749,7 @@ export {
   Dexie as D,
   React$1 as R,
   reactDomExports as a,
+  commonjsGlobal as c,
   getDefaultExportFromCjs as g,
   reactExports as r,
   useLiveQuery as u

@@ -12,6 +12,10 @@ const formatDateToCustom = (timestamp: any): string => {
 };
 
 export const exportToCSV = (data: any[], filename: string) => {
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error('No records available to export.');
+  }
+
   // Pre-process: Format dates to dd.mm.yyyy and stringify nested arrays
   const processedData = data.map((item) => {
     const newItem = { ...item };
@@ -60,6 +64,15 @@ export const parseCSV = (file: File, hasHeader: boolean = true): Promise<any[]> 
       complete: (results: Papa.ParseResult<any>) => {
         if (!results.data || !Array.isArray(results.data)) {
           reject(new Error('Could not read rows from this CSV file.'));
+          return;
+        }
+        const fatalErrors = (results.errors || []).filter(
+          (err) => err.type === 'Quotes' || err.type === 'Delimiter'
+        );
+        if (fatalErrors.length > 0 && results.data.length === 0) {
+          const first = fatalErrors[0];
+          const rowInfo = typeof first.row === 'number' ? ` (row ${first.row + 1})` : '';
+          reject(new Error(`Malformed CSV${rowInfo}: ${first.message}`));
           return;
         }
         resolve(results.data);

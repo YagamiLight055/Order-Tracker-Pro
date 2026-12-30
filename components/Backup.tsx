@@ -13,6 +13,7 @@ const Backup: React.FC = () => {
   const [exportingCloud, setExportingCloud] = useState(false);
   const [clearingCloud, setClearingCloud] = useState(false);
   const [clearingLocal, setClearingLocal] = useState(false);
+  const [wipeTarget, setWipeTarget] = useState<'local' | 'cloud' | null>(null);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   
   const [cloudConfig, setCloudConfig] = useState({
@@ -24,6 +25,12 @@ const Backup: React.FC = () => {
     const config = getSyncConfig();
     if (config) setCloudConfig(config);
   }, []);
+
+  useEffect(() => {
+    if (!notice || notice.type !== 'success') return;
+    const t = setTimeout(() => setNotice(null), 6000);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   const showNotice = (type: 'success' | 'error', message: string) => {
     setNotice({ type, message });
@@ -125,16 +132,55 @@ const Backup: React.FC = () => {
     return d.getTime();
   };
 
+  const MAX_CSV_SIZE_BYTES = 25 * 1024 * 1024;
+  const EXCEL_EXTENSIONS = ['.xlsx', '.xls', '.xlsm', '.xlsb', '.ods'];
+  const CSV_MIME_TYPES = [
+    'text/csv',
+    'text/comma-separated-values',
+    'application/csv',
+    'application/x-csv',
+    'text/x-csv',
+    'text/x-comma-separated-values',
+  ];
+  const RECOGNIZED_ORDER_HEADERS = new Set([
+    'sales order', 'salesorder', 'sales_order', 'orderno',
+    'ship to party name', 'shiptopartyname', 'ship_to_party_name',
+    'ship to party', 'shiptoparty', 'ship_to_party',
+    'material', 'invoice number', 'invoicenumber', 'invoice_number',
+    'so date', 'sodate', 'so_date', 'orderdate', 'order_date',
+    'item qty', 'itemqty', 'item_qty', 'qty',
+  ]);
+  const HEADED_EXPORT_FIRST_CELLS = new Set([
+    'ship to party name', 'id', 'order id', 'status', 'sales order', 'invoice number',
+  ]);
+
   const validateCsvFile = (file: File): string | null => {
-    const lowerName = file.name.toLowerCase();
-    if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls')) {
-      return 'Excel workbook (.xlsx/.xls) cannot be imported directly. Please save it as CSV (Comma delimited) (.csv) first.';
+    const lowerName = file.name.toLowerCase().trim();
+    if (EXCEL_EXTENSIONS.some((ext) => lowerName.endsWith(ext))) {
+      return 'Excel workbook files cannot be imported directly. Please save as CSV (Comma delimited) (.csv) first.';
     }
-    const isCsvMime = ['text/csv', 'text/comma-separated-values', 'application/csv', 'application/vnd.ms-excel', 'text/plain'].includes(file.type);
-    if (!lowerName.endsWith('.csv') && !isCsvMime) {
+    const hasExtension = /\.[^./\\]+$/.test(lowerName);
+    if (hasExtension && !lowerName.endsWith('.csv')) {
+      return `Unsupported file type ("${file.name}"). Please select a .csv (Comma delimited) file.`;
+    }
+    if (!lowerName.endsWith('.csv') && !CSV_MIME_TYPES.includes((file.type || '').toLowerCase())) {
       return 'Please select a valid .csv (Comma delimited) file.';
     }
+    if (file.size === 0) {
+      return 'The selected CSV file is empty.';
+    }
+    if (file.size > MAX_CSV_SIZE_BYTES) {
+      return 'This CSV file is too large (max 25 MB). Please split it by month and try again.';
+    }
     return null;
+  };
+
+  const hasRecognizedOrderHeaders = (rows: any[]): boolean => {
+    const first = rows.find((r) => r && typeof r === 'object');
+    if (!first) return false;
+    return Object.keys(first).some((k) =>
+      RECOGNIZED_ORDER_HEADERS.has(k.replace(/^\uFEFF/, '').trim().toLowerCase())
+    );
   };
 
   const handleImportLocal = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -151,6 +197,9 @@ const Backup: React.FC = () => {
       const data = await parseCSV(file);
       if (!Array.isArray(data) || data.length === 0) {
         throw new Error('No rows found in the selected CSV file.');
+      }
+      if (!hasRecognizedOrderHeaders(data)) {
+        throw new Error('Unrecognized CSV columns. Make sure this file is an Order export or uses standard order headers (e.g. SALES ORDER, Ship to Party Name, MATERIAL).');
       }
 
       const now = Date.now();
@@ -276,10 +325,10 @@ const Backup: React.FC = () => {
       const ordersToAdd: Order[] = [];
 
       for (const row of data) {
-        if (!Array.isArray(row) || row.length < 5) continue;
+        if (!Array.isArray(row) || row.length < 7) continue;
         const firstCell = cleanCell(row[0]).toLowerCase();
         // Detect if the user selected a headed app-export CSV instead of a raw 24-column file
-        if (firstCell === 'ship to party name' || firstCell === 'id') {
+        if (HEADED_EXPORT_FIRST_CELLS.has(firstCell)) {
           throw new Error('This looks like an exported CSV with headers. Please use "Import CSV to Local" instead.');
         }
         // Skip header row if accidentally included in raw 24-column CSV
@@ -360,6 +409,12 @@ const Backup: React.FC = () => {
     setImportingCloudOrders(true);
     try {
       const data = await parseCSV(file);
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error('No rows found in the selected CSV file.');
+      }
+      if (!hasRecognizedOrderHeaders(data)) {
+        throw new Error('Unrecognized CSV columns. Make sure the file contains standard order headers before pushing to Cloud.');
+      }
       const count = await importCsvToSupabase(data);
       showNotice('success', `Cloud Push Success: ${count} order${count === 1 ? '' : 's'} added to Supabase.`);
     } catch (err: any) {
@@ -371,34 +426,35 @@ const Backup: React.FC = () => {
     }
   };
 
-  const handleWipeCloud = async () => {
-    if (!confirm("WARNING: This will permanently DELETE all records from Supabase. Offline data remains safe. Proceed?")) return;
-    setClearingCloud(true);
-    try {
-      await clearSupabaseData();
-      showNotice('success', 'Remote database successfully cleared.');
-    } catch (err: any) {
-      showNotice('error', `Reset Failed: ${err?.message || 'Unknown error'}`);
-    } finally {
-      setClearingCloud(false);
-    }
-  };
-
-  const handleWipeLocal = async () => {
-    if (!confirm("WARNING: This will permanently DELETE all local data. Proceed?")) return;
-    setClearingLocal(true);
-    try {
-      await Promise.all([
-        db.orders.clear(),
-        db.customersMaster.clear(),
-        db.citiesMaster.clear(),
-        db.materialsMaster.clear()
-      ]);
-      showNotice('success', 'Local device storage cleared.');
-    } catch (err: any) {
-      showNotice('error', `Wipe Failed: ${err?.message || 'Unknown error'}`);
-    } finally {
-      setClearingLocal(false);
+  const confirmWipe = async () => {
+    if (!wipeTarget) return;
+    if (wipeTarget === 'cloud') {
+      setClearingCloud(true);
+      try {
+        await clearSupabaseData();
+        showNotice('success', 'Remote database successfully cleared.');
+      } catch (err: any) {
+        showNotice('error', `Reset Failed: ${err?.message || 'Unknown error'}`);
+      } finally {
+        setClearingCloud(false);
+        setWipeTarget(null);
+      }
+    } else {
+      setClearingLocal(true);
+      try {
+        await Promise.all([
+          db.orders.clear(),
+          db.customersMaster.clear(),
+          db.citiesMaster.clear(),
+          db.materialsMaster.clear()
+        ]);
+        showNotice('success', 'Local device storage cleared.');
+      } catch (err: any) {
+        showNotice('error', `Wipe Failed: ${err?.message || 'Unknown error'}`);
+      } finally {
+        setClearingLocal(false);
+        setWipeTarget(null);
+      }
     }
   };
 
@@ -411,14 +467,23 @@ const Backup: React.FC = () => {
 
       {notice && (
         <div
-          className={`flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border text-xs font-bold ${
+          role={notice.type === 'error' ? 'alert' : 'status'}
+          aria-live={notice.type === 'error' ? 'assertive' : 'polite'}
+          className={`flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border text-xs font-bold shadow-sm ${
             notice.type === 'error'
               ? 'bg-red-50 border-red-200 text-red-700'
               : 'bg-emerald-50 border-emerald-200 text-emerald-800'
           }`}
         >
-          <span>{notice.message}</span>
-          <button onClick={() => setNotice(null)} className="text-base leading-none font-black px-2">×</button>
+          <div className="flex items-center gap-3">
+            {notice.type === 'error' ? (
+              <svg className="w-5 h-5 flex-shrink-0 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
+            ) : (
+              <svg className="w-5 h-5 flex-shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            )}
+            <span>{notice.message}</span>
+          </div>
+          <button onClick={() => setNotice(null)} aria-label="Dismiss notice" className="text-base leading-none font-black px-2 hover:opacity-70">×</button>
         </div>
       )}
 
@@ -452,7 +517,7 @@ const Backup: React.FC = () => {
                 <span>{importingLocal ? 'Processing...' : 'Import Raw Database CSV'}</span>
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               </label>
-              <button onClick={handleWipeLocal} disabled={clearingLocal} className="p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs">Erase Device DB</button>
+              <button onClick={() => setWipeTarget('local')} disabled={clearingLocal} className="p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs">Erase Device DB</button>
            </div>
         </section>
 
@@ -489,11 +554,42 @@ const Backup: React.FC = () => {
                  <div className="flex gap-2">
                     <button onClick={handleExportCloud} disabled={!cloudConfig.url} className="flex-1 p-4 bg-gray-50 text-gray-400 rounded-2xl font-black uppercase tracking-widest text-[9px] hover:bg-blue-50 hover:text-blue-600 transition-all">Fetch Order CSV</button>
                  </div>
-                 <button onClick={handleWipeCloud} disabled={clearingCloud || !cloudConfig.url} className="p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs mt-4">Reset Cloud DB</button>
+                 <button onClick={() => setWipeTarget('cloud')} disabled={clearingCloud || !cloudConfig.url} className="p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs mt-4">Reset Cloud DB</button>
               </div>
            </div>
         </section>
       </div>
+
+      {wipeTarget && (
+        <div className="fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+            <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">
+              {wipeTarget === 'cloud' ? 'Reset Cloud Database?' : 'Erase Device Storage?'}
+            </h3>
+            <p className="text-sm text-gray-600">
+              {wipeTarget === 'cloud'
+                ? 'This will permanently delete all order records from Supabase. Your offline data remains safe.'
+                : 'This will permanently delete all local orders and catalog lists on this device.'}
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                onClick={() => setWipeTarget(null)}
+                disabled={clearingCloud || clearingLocal}
+                className="px-4 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmWipe}
+                disabled={clearingCloud || clearingLocal}
+                className="px-5 py-2 text-xs font-black uppercase tracking-wider text-white bg-red-600 hover:bg-red-700 rounded-xl disabled:opacity-50"
+              >
+                {clearingCloud || clearingLocal ? 'Clearing...' : 'Delete All'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

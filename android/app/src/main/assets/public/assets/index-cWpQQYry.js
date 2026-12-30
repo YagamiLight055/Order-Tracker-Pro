@@ -1,7 +1,7 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { r as reactExports, a as reactDomExports, g as getDefaultExportFromCjs, D as Dexie, u as useLiveQuery, R as React$1 } from "./vendor-BfVsKMXa.js";
+import { r as reactExports, a as reactDomExports, g as getDefaultExportFromCjs, D as Dexie, c as commonjsGlobal, u as useLiveQuery, R as React$1 } from "./vendor-DdJLCBcf.js";
 import { c as createClient } from "./supabase-BA1wIO0b.js";
 (function polyfill() {
   const relList = document.createElement("link").relList;
@@ -677,9 +677,9 @@ function describeNativeComponentFrame(fn, construct) {
           if (1 !== RunInRootFrame || 1 !== namePropDescriptor) {
             do
               if (RunInRootFrame--, namePropDescriptor--, 0 > namePropDescriptor || sampleLines[RunInRootFrame] !== controlLines[namePropDescriptor]) {
-                var frame2 = "\n" + sampleLines[RunInRootFrame].replace(" at new ", " at ");
-                fn.displayName && frame2.includes("<anonymous>") && (frame2 = frame2.replace("<anonymous>", fn.displayName));
-                return frame2;
+                var frame = "\n" + sampleLines[RunInRootFrame].replace(" at new ", " at ");
+                fn.displayName && frame.includes("<anonymous>") && (frame = frame.replace("<anonymous>", fn.displayName));
+                return frame;
               }
             while (1 <= RunInRootFrame && 0 <= namePropDescriptor);
           }
@@ -727,7 +727,7 @@ function getStackByFiberInDevAndProd(workInProgress2) {
     return "\nError generating stack: " + x.message + "\n" + x.stack;
   }
 }
-var hasOwnProperty = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now$1 = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
+var hasOwnProperty = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null;
 function setIsStrictModeForDevtools(newIsStrictMode) {
   "function" === typeof log$1 && unstable_setDisableYieldValue(newIsStrictMode);
   if (injectedHook && "function" === typeof injectedHook.setStrictMode)
@@ -2603,7 +2603,7 @@ function chainThenableValue(thenable, result) {
 }
 var prevOnStartTransitionFinish = ReactSharedInternals.S;
 ReactSharedInternals.S = function(transition, returnValue) {
-  globalMostRecentTransitionTime = now$1();
+  globalMostRecentTransitionTime = now();
   "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && entangleAsyncAction(transition, returnValue);
   null !== prevOnStartTransitionFinish && prevOnStartTransitionFinish(transition, returnValue);
 };
@@ -4132,7 +4132,7 @@ function startTransition(fiber, queue, pendingState, finishedState, callback) {
     ReactDOMSharedInternals.p = previousPriority, null !== prevTransition && null !== currentTransition.types && (prevTransition.types = currentTransition.types), ReactSharedInternals.T = prevTransition;
   }
 }
-function noop$2() {
+function noop() {
 }
 function startHostTransition(formFiber, pendingState, action, formData) {
   if (5 !== formFiber.tag) throw Error(formatProdErrorMessage(476));
@@ -4142,7 +4142,7 @@ function startHostTransition(formFiber, pendingState, action, formData) {
     queue,
     pendingState,
     sharedNotPendingObject,
-    null === action ? noop$2 : function() {
+    null === action ? noop : function() {
       requestFormReset$1(formFiber);
       return action(formData);
     }
@@ -6257,7 +6257,7 @@ function completeWork(current, workInProgress2, renderLanes2) {
               }
               current = current.sibling;
             }
-          null !== newProps.tail && now$1() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
+          null !== newProps.tail && now() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
         }
       else {
         if (!type)
@@ -6265,11 +6265,11 @@ function completeWork(current, workInProgress2, renderLanes2) {
             if (workInProgress2.flags |= 128, type = true, current = current.updateQueue, workInProgress2.updateQueue = current, scheduleRetryEffect(workInProgress2, current), cutOffTailIfNeeded(newProps, true), null === newProps.tail && "hidden" === newProps.tailMode && !nextResource.alternate && !isHydrating)
               return bubbleProperties(workInProgress2), null;
           } else
-            2 * now$1() - newProps.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
+            2 * now() - newProps.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
         newProps.isBackwards ? (nextResource.sibling = workInProgress2.child, workInProgress2.child = nextResource) : (current = newProps.last, null !== current ? current.sibling = nextResource : workInProgress2.child = nextResource, newProps.last = nextResource);
       }
       if (null !== newProps.tail)
-        return current = newProps.tail, newProps.rendering = current, newProps.tail = current.sibling, newProps.renderingStartTime = now$1(), current.sibling = null, renderLanes2 = suspenseStackCursor.current, push(
+        return current = newProps.tail, newProps.rendering = current, newProps.tail = current.sibling, newProps.renderingStartTime = now(), current.sibling = null, renderLanes2 = suspenseStackCursor.current, push(
           suspenseStackCursor,
           type ? renderLanes2 & 1 | 2 : renderLanes2 & 1
         ), isHydrating && pushTreeFork(workInProgress2, newProps.treeForkCount), current;
@@ -7222,7 +7222,7 @@ function commitMutationEffectsOnFiber(finishedWork, root2) {
     case 13:
       recursivelyTraverseMutationEffects(root2, finishedWork);
       commitReconciliationEffects(finishedWork);
-      finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now$1());
+      finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now());
       flags & 4 && (flags = finishedWork.updateQueue, null !== flags && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, flags)));
       break;
     case 22:
@@ -7560,9 +7560,9 @@ function commitPassiveMountOnFiber(finishedRoot, finishedWork, committedLanes, c
         );
         finishedRoot = finishedWork.stateNode;
         try {
-          var _finishedWork$memoize2 = finishedWork.memoizedProps, id2 = _finishedWork$memoize2.id, onPostCommit = _finishedWork$memoize2.onPostCommit;
+          var _finishedWork$memoize2 = finishedWork.memoizedProps, id = _finishedWork$memoize2.id, onPostCommit = _finishedWork$memoize2.onPostCommit;
           "function" === typeof onPostCommit && onPostCommit(
-            id2,
+            id,
             null === finishedWork.alternate ? "mount" : "update",
             finishedRoot.passiveEffectDuration,
             -0
@@ -7598,7 +7598,7 @@ function commitPassiveMountOnFiber(finishedRoot, finishedWork, committedLanes, c
       break;
     case 22:
       _finishedWork$memoize2 = finishedWork.stateNode;
-      id2 = finishedWork.alternate;
+      id = finishedWork.alternate;
       null !== finishedWork.memoizedState ? _finishedWork$memoize2._visibility & 2 ? recursivelyTraversePassiveMountEffects(
         finishedRoot,
         finishedWork,
@@ -7616,7 +7616,7 @@ function commitPassiveMountOnFiber(finishedRoot, finishedWork, committedLanes, c
         committedTransitions,
         0 !== (finishedWork.subtreeFlags & 10256) || false
       ));
-      flags & 2048 && commitOffscreenPassiveMountEffects(id2, finishedWork);
+      flags & 2048 && commitOffscreenPassiveMountEffects(id, finishedWork);
       break;
     case 24:
       recursivelyTraversePassiveMountEffects(
@@ -8030,7 +8030,7 @@ function performWorkOnRoot(root$jscomp$0, lanes, forceSync) {
           default:
             throw Error(formatProdErrorMessage(329));
         }
-        if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now$1(), 10 < exitStatus)) {
+        if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now(), 10 < exitStatus)) {
           markRootSuspended(
             shouldTimeSlice,
             lanes,
@@ -8102,7 +8102,7 @@ function commitRootWhenReady(root2, finishedWork, recoverableErrors, transitions
       lanes,
       suspendedCommitReason
     );
-    var timeoutOffset = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now$1() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now$1() : 0;
+    var timeoutOffset = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now() : 0;
     timeoutOffset = waitForCommitToBeReady(
       suspendedCommitReason,
       timeoutOffset
@@ -8321,7 +8321,7 @@ function renderRootConcurrent(root2, lanes) {
   var prevExecutionContext = executionContext;
   executionContext |= 2;
   var prevDispatcher = pushDispatcher(), prevAsyncDispatcher = pushAsyncDispatcher();
-  workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now$1() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
+  workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
     root2,
     lanes
   );
@@ -8822,7 +8822,7 @@ function pingSuspendedRoot(root2, wakeable, pingedLanes) {
   null !== pingCache && pingCache.delete(wakeable);
   root2.pingedLanes |= root2.suspendedLanes & pingedLanes;
   root2.warmLanes &= ~pingedLanes;
-  workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now$1() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) && prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
+  workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) && prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
   ensureRootIsScheduled(root2);
 }
 function retryTimedOutBoundary(boundaryFiber, retryLane) {
@@ -8900,7 +8900,7 @@ function processRootScheduleInMicrotask() {
   mightHavePendingSyncWork = didScheduleMicrotask = false;
   var syncTransitionLanes = 0;
   0 !== currentEventTransitionLane && shouldAttemptEagerTransition() && (syncTransitionLanes = currentEventTransitionLane);
-  for (var currentTime = now$1(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
+  for (var currentTime = now(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
     var next = root2.next, nextLanes = scheduleTaskForRootDuringMicrotask(root2, currentTime);
     if (0 === nextLanes)
       root2.next = null, null === prev ? firstScheduledRoot = next : prev.next = next, null === next && (lastScheduledRoot = prev);
@@ -8973,7 +8973,7 @@ function performWorkOnRootViaSchedulerTask(root2, didTimeout) {
   );
   if (0 === workInProgressRootRenderLanes$jscomp$0) return null;
   performWorkOnRoot(root2, workInProgressRootRenderLanes$jscomp$0, didTimeout);
-  scheduleTaskForRootDuringMicrotask(root2, now$1());
+  scheduleTaskForRootDuringMicrotask(root2, now());
   return null != root2.callbackNode && root2.callbackNode === originalCallbackNode ? performWorkOnRootViaSchedulerTask.bind(null, root2) : null;
 }
 function performSyncWorkOnRoot(root2, lanes) {
@@ -11316,7 +11316,7 @@ function dispatchEvent(domEventName, eventSystemFlags, targetContainer, nativeEv
                     lanes &= ~lane;
                   }
                   ensureRootIsScheduled(fiber);
-                  0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now$1() + 500, flushSyncWorkAcrossRoots_impl(0));
+                  0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now() + 500, flushSyncWorkAcrossRoots_impl(0));
                 }
               }
               break;
@@ -11883,7 +11883,6 @@ var AppTab = /* @__PURE__ */ ((AppTab2) => {
   AppTab2["ADD_ORDER"] = "ADD_ORDER";
   AppTab2["ORDERS_LIST"] = "ORDERS_LIST";
   AppTab2["SUMMARY"] = "SUMMARY";
-  AppTab2["ARCHIVE"] = "ARCHIVE";
   AppTab2["MASTER_DATA"] = "MASTER_DATA";
   AppTab2["BACKUP"] = "BACKUP";
   return AppTab2;
@@ -11897,13 +11896,19 @@ class OrderTrackerDB extends Dexie {
   constructor() {
     super("OrderTrackerDB");
     __publicField(this, "orders");
-    __publicField(this, "shipments");
     __publicField(this, "customersMaster");
     __publicField(this, "citiesMaster");
     __publicField(this, "materialsMaster");
-    this.version(18).stores({
-      orders: "++id, &uuid, customerName, customerCity, status, createdAt, updatedAt",
-      shipments: "++id, &uuid, reference, dispatchDate, createdAt",
+    this.version(19).stores({
+      orders: "++id, customerName, customerCity, status, createdAt, updatedAt",
+      shipments: "++id, reference, dispatchDate, createdAt",
+      customersMaster: "++id, &name",
+      citiesMaster: "++id, &name",
+      materialsMaster: "++id, &name"
+    });
+    this.version(20).stores({
+      orders: "++id, customerName, customerCity, status, createdAt, updatedAt",
+      shipments: null,
       customersMaster: "++id, &name",
       citiesMaster: "++id, &name",
       materialsMaster: "++id, &name"
@@ -11992,98 +11997,118 @@ const initSupabase = () => {
 const clearSupabaseData = async () => {
   const client2 = initSupabase();
   if (!client2) throw new Error("Supabase not configured.");
-  const { error } = await client2.from("orders").delete().neq("uuid", "00000000-0000-0000-0000-000000000000");
+  const { error } = await client2.from("orders").delete().gt("id", 0);
   if (error) throw error;
 };
 const importCsvToSupabase = async (data) => {
   const client2 = initSupabase();
   if (!client2) throw new Error("Cloud Datastore not configured.");
   const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+  const parseToIsoDate = (val) => {
+    if (val === null || val === void 0) return null;
+    const raw = typeof val === "string" ? val.trim() : val;
+    if (raw === "" || raw === ".") return null;
+    let d;
+    if (typeof raw === "string") {
+      if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(raw)) {
+        const [day, month, year] = raw.split(".").map(Number);
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) {
+        const [p1, p2, year] = raw.split("/").map(Number);
+        const isDayFirst = p1 > 12;
+        const month = isDayFirst ? p2 : p1;
+        const day = isDayFirst ? p1 : p2;
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        d = /* @__PURE__ */ new Date(`${raw}T12:00:00`);
+      } else {
+        d = new Date(isNaN(Number(raw)) ? raw : Number(raw));
+      }
+    } else {
+      d = new Date(Number(raw));
+    }
+    if (isNaN(d.getTime())) return null;
+    return d.toISOString().split("T")[0];
+  };
+  const parseToIsoTimestamp = (val) => {
+    const isoDate = parseToIsoDate(val);
+    return isoDate ? (/* @__PURE__ */ new Date(`${isoDate}T12:00:00`)).toISOString() : null;
+  };
+  const clean = (val) => {
+    const s = val === null || val === void 0 ? "" : String(val).replace(/^\uFEFF/, "").trim();
+    return s === "." ? "" : s;
+  };
+  const parseNum = (val) => {
+    if (val === null || val === void 0) return 0;
+    const cleaned = String(val).replace(/,/g, "").trim();
+    if (!cleaned || cleaned === ".") return 0;
+    const n = Number(cleaned);
+    return isNaN(n) ? 0 : n;
+  };
   const payload = data.map((o) => {
-    const parseToIsoDate = (val) => {
-      if (!val || val === ".") return null;
-      let d;
-      if (typeof val === "string") {
-        if (val.includes(".")) {
-          const parts = val.split(".");
-          if (parts.length === 3) d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 12, 0, 0);
-          else d = new Date(val);
-        } else if (val.includes("/")) {
-          d = new Date(val);
-        } else {
-          d = new Date(isNaN(val) ? val : Number(val));
-        }
-      } else {
-        d = new Date(isNaN(val) ? val : Number(val));
+    const map = /* @__PURE__ */ new Map();
+    if (o && typeof o === "object") {
+      for (const [k, v] of Object.entries(o)) {
+        map.set(k.replace(/^\uFEFF/, "").trim().toLowerCase(), v);
       }
-      if (!d || isNaN(d.getTime())) return null;
-      return d.toISOString().split("T")[0];
-    };
-    const parseToIsoTimestamp = (val) => {
-      if (!val || val === ".") return null;
-      let d;
-      if (typeof val === "string") {
-        if (val.includes(".")) {
-          const parts = val.split(".");
-          if (parts.length === 3) d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 12, 0, 0);
-          else d = new Date(val);
-        } else if (val.includes("/")) {
-          d = new Date(val);
-        } else {
-          d = new Date(isNaN(val) ? val : Number(val));
-        }
-      } else {
-        d = new Date(isNaN(val) ? val : Number(val));
+    }
+    const pick = (...keys) => {
+      for (const k of keys) {
+        const v = map.get(k.toLowerCase());
+        if (v !== void 0 && v !== null && String(v).trim() !== "") return v;
       }
-      return d && !isNaN(d.getTime()) ? d.toISOString() : null;
+      return void 0;
     };
+    const shipToName = clean(pick("Ship to Party Name", "shipToPartyName", "ship_to_party_name"));
+    const shipToDest = clean(pick("Ship to Party Destination", "Destination", "shipToPartyDestination", "ship_to_party_destination"));
+    const shipToCode = clean(pick("Ship To Party", "shipToParty", "ship_to_party"));
+    const customerCode = clean(pick("CUSTOMER", "customer"));
+    const rawAttachments = pick("attachments");
     return {
-      uuid: o.uuid || crypto.randomUUID(),
-      plant: String(o.Plant || o.plant || "").trim(),
-      invoice_number: String(o["Invoice Number"] || o.invoiceNumber || o.invoice_number || "").trim(),
-      inv_date: parseToIsoDate(o["INV DATE"] || o.invDate || o.inv_date),
-      reason_for_rejection: String(o["Reason for rejection"] || o.reasonForRejection || o.reason_for_rejection || "").trim(),
-      sales_order: String(o["SALES ORDER"] || o.salesOrder || o.sales_order || o.orderNo || "").trim(),
-      so_date: parseToIsoDate(o["SO DATE"] || o.soDate || o.so_date || o.orderDate),
-      customer: String(o.CUSTOMER || o.customer || "").trim(),
-      customer_name: String(o["Customer Name"] || o.customerName || o.customer_name || "").trim(),
-      customer_city: String(o["Customer City"] || o.customerCity || o.customer_city || "").trim(),
-      material: String(o.MATERIAL || o.material || "").trim(),
-      material_description: String(o["Material Description"] || o.materialDescription || o.material_description || "").trim(),
-      item_qty: Number(o["ITEM QTY"] || o.itemQty || o.item_qty || o.qty || 0),
-      delivery: String(o.DELIVERY || o.delivery || "").trim(),
-      del_date: parseToIsoDate(o["DEL DATE"] || o.delDate || o.del_date),
-      del_qty: Number(o["DEL QTY"] || o.delQty || o.del_qty || 0),
-      ind_ship_number: String(o["IND. SHIP. NUMBER"] || o.indShipNumber || o.ind_ship_number || "").trim(),
-      col_shp_no: String(o["COL SHP NO"] || o.colShpNo || o.col_shp_no || "").trim(),
-      ship_to_party: String(o["Ship To Party"] || o.shipToParty || o.ship_to_party || "").trim(),
-      ship_to_party_name: String(o["Ship to Party Name"] || o.shipToPartyName || o.ship_to_party_name || "").trim(),
-      ship_to_party_destination: String(o["Ship to Party Destination"] || o.shipToPartyDestination || o.ship_to_party_destination || "").trim(),
-      payer: String(o.Payer || o.payer || "").trim(),
-      value_part_ordered: Number(o["Value of Part ordered"] || o.valuePartOrdered || o.value_part_ordered || 0),
-      order_type: String(o["Order type"] || o.orderType || o.order_type || "").trim(),
-      gc_lr_no: String(o["GC L/R No"] || o.gcLrNo || o.gc_lr_no || o.lrNo || "").trim(),
-      lr_date: parseToIsoDate(o["LR Date"] || o.lrDate || o.lr_date),
-      road_permit: String(o["Road Permit"] || o.roadPermit || o.road_permit || "").trim(),
-      truck_no: String(o["Truck No"] || o.truckNo || o.truck_no || o.vehicleNo || "").trim(),
-      status: o.status || "Pending",
-      note: o.note || "",
+      plant: clean(pick("Plant", "plant")),
+      invoice_number: clean(pick("Invoice Number", "invoiceNumber", "invoice_number")),
+      inv_date: parseToIsoDate(pick("INV DATE", "invDate", "inv_date")),
+      reason_for_rejection: clean(pick("Reason for rejection", "reasonForRejection", "reason_for_rejection")),
+      sales_order: clean(pick("SALES ORDER", "salesOrder", "sales_order", "orderNo")),
+      so_date: parseToIsoDate(pick("SO DATE", "soDate", "so_date", "orderDate")),
+      customer: customerCode,
+      customer_name: shipToName || clean(pick("Customer Name", "customerName", "customer_name")) || shipToCode || customerCode,
+      customer_city: shipToDest || clean(pick("Customer City", "customerCity", "customer_city")),
+      material: clean(pick("MATERIAL", "material")),
+      material_description: clean(pick("Material Description", "materialDescription", "material_description")),
+      item_qty: parseNum(pick("ITEM QTY", "itemQty", "item_qty", "qty")),
+      delivery: clean(pick("DELIVERY", "delivery")),
+      del_date: parseToIsoDate(pick("DEL DATE", "delDate", "del_date")),
+      del_qty: parseNum(pick("DEL QTY", "delQty", "del_qty")),
+      ship_to_party: shipToCode,
+      ship_to_party_name: shipToName,
+      ship_to_party_destination: shipToDest,
+      payer: clean(pick("Payer", "payer")),
+      value_part_ordered: parseNum(pick("Value of Part ordered", "Value Ordered", "valuePartOrdered", "value_part_ordered")),
+      order_type: clean(pick("Order type", "orderType", "order_type")),
+      gc_lr_no: clean(pick("GC L/R No", "gcLrNo", "gc_lr_no", "lrNo")),
+      lr_date: parseToIsoDate(pick("LR Date", "lrDate", "lr_date")),
+      road_permit: clean(pick("Road Permit", "roadPermit", "road_permit")),
+      truck_no: clean(pick("Truck No", "truckNo", "truck_no", "vehicleNo")),
+      status: clean(pick("status", "Status")) || "Pending",
+      note: clean(pick("note", "Note")),
       attachments: (() => {
-        if (Array.isArray(o.attachments)) return o.attachments;
-        if (typeof o.attachments === "string" && o.attachments.startsWith("[")) {
+        if (Array.isArray(rawAttachments)) return rawAttachments;
+        if (typeof rawAttachments === "string" && rawAttachments.trim().startsWith("[")) {
           try {
-            return JSON.parse(o.attachments);
+            return JSON.parse(rawAttachments);
           } catch {
             return [];
           }
         }
         return [];
       })(),
-      created_at: parseToIsoTimestamp(o.createdAt || o.created_at) || nowIso,
+      created_at: parseToIsoTimestamp(pick("createdAt", "created_at")) || nowIso,
       updated_at: nowIso
     };
   });
-  const { error } = await client2.from("orders").upsert(payload, { onConflict: "uuid" });
+  if (payload.length === 0) return 0;
+  const { error } = await client2.from("orders").insert(payload);
   if (error) throw new Error(error.message);
   return payload.length;
 };
@@ -12100,7 +12125,6 @@ const getOrders = async (mode) => {
       const parseDate = (d) => d ? new Date(d.includes("T") ? d : `${d}T12:00:00`).getTime() : void 0;
       return {
         id: remote.id,
-        uuid: remote.uuid,
         "Plant": remote.plant,
         "Invoice Number": remote.invoice_number,
         "INV DATE": parseDate(remote.inv_date),
@@ -12108,16 +12132,14 @@ const getOrders = async (mode) => {
         "SALES ORDER": remote.sales_order,
         "SO DATE": parseDate(remote.so_date) || Date.now(),
         "CUSTOMER": remote.customer,
-        customerName: remote.customer_name,
-        customerCity: remote.customer_city,
+        customerName: remote.ship_to_party_name || remote.customer_name || "",
+        customerCity: remote.ship_to_party_destination || remote.customer_city || "",
         "MATERIAL": remote.material,
         "Material Description": remote.material_description,
         "ITEM QTY": remote.item_qty,
         "DELIVERY": remote.delivery,
         "DEL DATE": parseDate(remote.del_date),
         "DEL QTY": remote.del_qty,
-        "IND. SHIP. NUMBER": remote.ind_ship_number,
-        "COL SHP NO": remote.col_shp_no,
         "Ship To Party": remote.ship_to_party,
         "Ship to Party Name": remote.ship_to_party_name,
         "Ship to Party Destination": remote.ship_to_party_destination,
@@ -12139,17 +12161,16 @@ const getOrders = async (mode) => {
 };
 const saveOrder = async (mode, order, editId) => {
   const formatDate = (ts) => ts ? new Date(ts).toISOString().split("T")[0] : null;
+  const targetId = editId ?? order.id;
   if (mode === StorageMode.OFFLINE) {
-    if (editId) {
-      return await db.orders.update(editId, order);
-    } else {
-      return await db.orders.add(order);
+    if (targetId !== void 0 && targetId !== null) {
+      return await db.orders.put({ ...order, id: targetId });
     }
+    return await db.orders.add(order);
   } else {
     const supabase2 = initSupabase();
     if (!supabase2) throw new Error("Remote access not configured");
     const payload = {
-      uuid: order.uuid,
       plant: order["Plant"],
       invoice_number: order["Invoice Number"],
       inv_date: formatDate(order["INV DATE"]),
@@ -12165,8 +12186,6 @@ const saveOrder = async (mode, order, editId) => {
       delivery: order["DELIVERY"],
       del_date: formatDate(order["DEL DATE"]),
       del_qty: order["DEL QTY"],
-      ind_ship_number: order["IND. SHIP. NUMBER"],
-      col_shp_no: order["COL SHP NO"],
       ship_to_party: order["Ship To Party"],
       ship_to_party_name: order["Ship to Party Name"],
       ship_to_party_destination: order["Ship to Party Destination"],
@@ -12183,24 +12202,28 @@ const saveOrder = async (mode, order, editId) => {
       created_at: new Date(order.createdAt).toISOString(),
       updated_at: (/* @__PURE__ */ new Date()).toISOString()
     };
-    const { error } = await supabase2.from("orders").upsert(payload, { onConflict: "uuid" });
-    if (error) throw error;
+    if (targetId !== void 0 && targetId !== null) {
+      const { error } = await supabase2.from("orders").update(payload).eq("id", targetId);
+      if (error) throw error;
+    } else {
+      const { error } = await supabase2.from("orders").insert(payload);
+      if (error) throw error;
+    }
   }
 };
-const deleteOrder = async (mode, id2, uuid) => {
+const deleteOrder = async (mode, id) => {
   if (mode === StorageMode.OFFLINE) {
-    return await db.orders.delete(id2);
+    return await db.orders.delete(id);
   } else {
     const supabase2 = initSupabase();
     if (!supabase2) throw new Error("Remote access not configured");
-    const { error } = await supabase2.from("orders").delete().eq("uuid", uuid);
+    const { error } = await supabase2.from("orders").delete().eq("id", id);
     if (error) throw error;
   }
 };
-const STATUS_OPTIONS$2 = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+const STATUS_OPTIONS$2 = ["Pending", "Processing", "Ready", "Shipped", "Delivered", "Cancelled"];
 const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
   const [formData, setFormData] = reactExports.useState({
-    uuid: crypto.randomUUID(),
     "Plant": "",
     "Invoice Number": "",
     "INV DATE": "",
@@ -12213,8 +12236,6 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
     "DELIVERY": "",
     "DEL DATE": "",
     "DEL QTY": 0,
-    "IND. SHIP. NUMBER": "",
-    "COL SHP NO": "",
     "Ship To Party": "",
     "Ship to Party Name": "",
     "Ship to Party Destination": "",
@@ -12248,25 +12269,25 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
         const masterCustomers = await db.customersMaster.toArray();
         const masterCities = await db.citiesMaster.toArray();
         const masterMaterials = await db.materialsMaster.toArray();
-        const distinct = (arr) => Array.from(new Set(arr.filter(Boolean).map((s) => s.trim()))).sort();
+        const distinct = (arr) => Array.from(new Set(arr.map((s) => String(s ?? "").trim()).filter(Boolean))).sort();
         setOptions({
-          customers: distinct([...orders.map((o) => o.customerName), ...masterCustomers.map((c) => c.name)]),
-          cities: distinct([...orders.map((o) => o.customerCity), ...masterCities.map((c) => c.name)]),
+          customers: distinct([...orders.map((o) => o["Ship to Party Name"] || o.customerName), ...masterCustomers.map((c) => c.name)]),
+          cities: distinct([...orders.map((o) => o["Ship to Party Destination"] || o.customerCity), ...masterCities.map((c) => c.name)]),
           materials: distinct([...orders.map((o) => o["MATERIAL"]), ...masterMaterials.map((m) => m.name)])
         });
       } else {
         const supabase2 = initSupabase();
         if (!supabase2) return;
         const [ordersRes, customersRes, citiesRes, materialsRes] = await Promise.all([
-          supabase2.from("orders").select("customer_name, customer_city, material"),
+          supabase2.from("orders").select("ship_to_party_name, ship_to_party_destination, customer_name, customer_city, material"),
           supabase2.from("customersMaster").select("name"),
           supabase2.from("citiesMaster").select("name"),
           supabase2.from("materialsMaster").select("name")
         ]);
-        const distinct = (arr) => Array.from(new Set(arr.filter(Boolean).map((s) => s.trim()))).sort();
+        const distinct = (arr) => Array.from(new Set(arr.map((s) => String(s ?? "").trim()).filter(Boolean))).sort();
         setOptions({
-          customers: distinct([...((_a = ordersRes.data) == null ? void 0 : _a.map((o) => o.customer_name)) || [], ...((_b = customersRes.data) == null ? void 0 : _b.map((c) => c.name)) || []]),
-          cities: distinct([...((_c = ordersRes.data) == null ? void 0 : _c.map((o) => o.customer_city)) || [], ...((_d = citiesRes.data) == null ? void 0 : _d.map((c) => c.name)) || []]),
+          customers: distinct([...((_a = ordersRes.data) == null ? void 0 : _a.map((o) => o.ship_to_party_name || o.customer_name)) || [], ...((_b = customersRes.data) == null ? void 0 : _b.map((c) => c.name)) || []]),
+          cities: distinct([...((_c = ordersRes.data) == null ? void 0 : _c.map((o) => o.ship_to_party_destination || o.customer_city)) || [], ...((_d = citiesRes.data) == null ? void 0 : _d.map((c) => c.name)) || []]),
           materials: distinct([...((_e = ordersRes.data) == null ? void 0 : _e.map((o) => o.material)) || [], ...((_f = materialsRes.data) == null ? void 0 : _f.map((m) => m.name)) || []])
         });
       }
@@ -12277,12 +12298,11 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
         db.orders.get(editId).then((order) => {
           if (order) {
             setFormData({
-              uuid: order.uuid || crypto.randomUUID(),
               "Plant": order["Plant"] || "",
               "Invoice Number": order["Invoice Number"] || "",
               "INV DATE": order["INV DATE"] ? new Date(order["INV DATE"]).toISOString().split("T")[0] : "",
               "SALES ORDER": order["SALES ORDER"] || "",
-              "SO DATE": new Date(order["SO DATE"]).toISOString().split("T")[0],
+              "SO DATE": order["SO DATE"] && !isNaN(new Date(order["SO DATE"]).getTime()) ? new Date(order["SO DATE"]).toISOString().split("T")[0] : (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
               "CUSTOMER": order["CUSTOMER"] || "",
               "MATERIAL": order["MATERIAL"] || "",
               "Material Description": order["Material Description"] || "",
@@ -12290,11 +12310,9 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
               "DELIVERY": order["DELIVERY"] || "",
               "DEL DATE": order["DEL DATE"] ? new Date(order["DEL DATE"]).toISOString().split("T")[0] : "",
               "DEL QTY": order["DEL QTY"] || 0,
-              "IND. SHIP. NUMBER": order["IND. SHIP. NUMBER"] || "",
-              "COL SHP NO": order["COL SHP NO"] || "",
               "Ship To Party": order["Ship To Party"] || "",
-              "Ship to Party Name": order["Ship to Party Name"] || "",
-              "Ship to Party Destination": order["Ship to Party Destination"] || "",
+              "Ship to Party Name": order["Ship to Party Name"] || order.customerName || "",
+              "Ship to Party Destination": order["Ship to Party Destination"] || order.customerCity || "",
               "Payer": order["Payer"] || "",
               "Value of Part ordered": order["Value of Part ordered"] || 0,
               "Order type": order["Order type"] || "",
@@ -12305,8 +12323,8 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
               status: order.status || "Pending",
               note: order.note || "",
               attachments: order.attachments || [],
-              customerName: order.customerName || "",
-              customerCity: order.customerCity || "",
+              customerName: order["Ship to Party Name"] || order.customerName || "",
+              customerCity: order["Ship to Party Destination"] || order.customerCity || "",
               reasonForRejection: order.reasonForRejection || ""
             });
           }
@@ -12317,7 +12335,6 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
           supabase2.from("orders").select("*").eq("id", editId).single().then(({ data }) => {
             if (data) {
               setFormData({
-                uuid: data.uuid,
                 "Plant": data.plant || "",
                 "Invoice Number": data.invoice_number || "",
                 "INV DATE": data.inv_date || "",
@@ -12330,11 +12347,9 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
                 "DELIVERY": data.delivery || "",
                 "DEL DATE": data.del_date || "",
                 "DEL QTY": data.del_qty || 0,
-                "IND. SHIP. NUMBER": data.ind_ship_number || "",
-                "COL SHP NO": data.col_shp_no || "",
                 "Ship To Party": data.ship_to_party || "",
-                "Ship to Party Name": data.ship_to_party_name || "",
-                "Ship to Party Destination": data.ship_to_party_destination || "",
+                "Ship to Party Name": data.ship_to_party_name || data.customer_name || "",
+                "Ship to Party Destination": data.ship_to_party_destination || data.customer_city || "",
                 "Payer": data.payer || "",
                 "Value of Part ordered": data.value_part_ordered || 0,
                 "Order type": data.order_type || "",
@@ -12342,11 +12357,11 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
                 "LR Date": data.lr_date || "",
                 "Road Permit": data.road_permit || "",
                 "Truck No": data.truck_no || "",
-                status: data.status,
-                note: data.note,
+                status: data.status || "Pending",
+                note: data.note || "",
                 attachments: data.attachments || [],
-                customerName: data.customer_name || "",
-                customerCity: data.customer_city || "",
+                customerName: data.ship_to_party_name || data.customer_name || "",
+                customerCity: data.ship_to_party_destination || data.customer_city || "",
                 reasonForRejection: data.reason_for_rejection || ""
               });
             }
@@ -12411,22 +12426,20 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
     e.preventDefault();
     if (isSaving) return;
     const {
-      uuid,
       status,
       note,
-      attachments,
-      customerName,
-      customerCity
+      attachments
     } = formData;
-    if (!formData["SALES ORDER"].trim() || !formData["SO DATE"] || !customerName.trim() || formData["ITEM QTY"] <= 0) {
-      alert("Please fill all required fields (Sales Order, SO Date, Customer Name, Item Qty).");
+    const shipToPartyName = formData["Ship to Party Name"].trim();
+    const shipToDestination = formData["Ship to Party Destination"].trim();
+    if (!formData["SALES ORDER"].trim() || !formData["SO DATE"] || !shipToPartyName || formData["ITEM QTY"] <= 0) {
+      alert("Please fill all required fields (Sales Order, SO Date, Ship to Party Name, Item Qty).");
       return;
     }
     setIsSaving(true);
     const now2 = Date.now();
     const parseDate = (d) => d ? (/* @__PURE__ */ new Date(`${d}T12:00:00`)).getTime() : void 0;
     const orderData = {
-      uuid: uuid || crypto.randomUUID(),
       "Plant": formData["Plant"].trim(),
       "Invoice Number": formData["Invoice Number"].trim(),
       "INV DATE": parseDate(formData["INV DATE"]),
@@ -12439,11 +12452,9 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
       "DELIVERY": formData["DELIVERY"].trim(),
       "DEL DATE": parseDate(formData["DEL DATE"]),
       "DEL QTY": Number(formData["DEL QTY"]),
-      "IND. SHIP. NUMBER": formData["IND. SHIP. NUMBER"].trim(),
-      "COL SHP NO": formData["COL SHP NO"].trim(),
       "Ship To Party": formData["Ship To Party"].trim(),
-      "Ship to Party Name": formData["Ship to Party Name"].trim(),
-      "Ship to Party Destination": formData["Ship to Party Destination"].trim(),
+      "Ship to Party Name": shipToPartyName,
+      "Ship to Party Destination": shipToDestination,
       "Payer": formData["Payer"].trim(),
       "Value of Part ordered": Number(formData["Value of Part ordered"]),
       "Order type": formData["Order type"].trim(),
@@ -12454,10 +12465,10 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
       status,
       note: note.trim(),
       attachments,
-      customerName: customerName.trim(),
-      customerCity: customerCity.trim(),
+      customerName: shipToPartyName,
+      customerCity: shipToDestination,
       reasonForRejection: formData.reasonForRejection.trim(),
-      createdAt: editId ? ((_a = await db.orders.get(editId)) == null ? void 0 : _a.createdAt) || now2 : now2,
+      createdAt: editId && mode === StorageMode.OFFLINE ? ((_a = await db.orders.get(editId)) == null ? void 0 : _a.createdAt) || now2 : now2,
       updatedAt: now2
     };
     try {
@@ -12498,14 +12509,10 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
             /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "date", value: formData["SO DATE"], onChange: (e) => setFormData({ ...formData, "SO DATE": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold", required: true })
           ] })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-6", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-6", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Order Type" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Order type"], onChange: (e) => setFormData({ ...formData, "Order type": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Payer" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Payer"], onChange: (e) => setFormData({ ...formData, "Payer": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Value ordered" }),
@@ -12514,20 +12521,20 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2", children: "Customer Details" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2", children: "Ship To Party" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-6", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Customer ID" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["CUSTOMER"], onChange: (e) => setFormData({ ...formData, "CUSTOMER": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold", placeholder: "Cust Code" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Ship To Party" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Ship To Party"], onChange: (e) => setFormData({ ...formData, "Ship To Party": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold", placeholder: "Party Code" })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sm:col-span-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
             AutocompleteInput,
             {
-              label: "Customer Name *",
-              value: formData.customerName,
-              onChange: (val) => setFormData({ ...formData, customerName: val }),
+              label: "Ship to Party Name *",
+              value: formData["Ship to Party Name"],
+              onChange: (val) => setFormData({ ...formData, "Ship to Party Name": val, customerName: val }),
               options: options.customers,
-              placeholder: "Full customer name...",
+              placeholder: "Ship to party name...",
               required: true
             }
           ) })
@@ -12536,11 +12543,11 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             AutocompleteInput,
             {
-              label: "Customer City",
-              value: formData.customerCity,
-              onChange: (val) => setFormData({ ...formData, customerCity: val }),
+              label: "Ship to Party Destination",
+              value: formData["Ship to Party Destination"],
+              onChange: (val) => setFormData({ ...formData, "Ship to Party Destination": val, customerCity: val }),
               options: options.cities,
-              placeholder: "City..."
+              placeholder: "Destination city..."
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
@@ -12624,33 +12631,6 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
             /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest", children: "DEL QTY" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "number", value: formData["DEL QTY"] || "", onChange: (e) => setFormData({ ...formData, "DEL QTY": Number(e.target.value) }), className: "w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" })
           ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-6", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest", children: "IND. SHIP. NUMBER" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["IND. SHIP. NUMBER"], onChange: (e) => setFormData({ ...formData, "IND. SHIP. NUMBER": e.target.value }), className: "w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest", children: "COL SHP NO" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["COL SHP NO"], onChange: (e) => setFormData({ ...formData, "COL SHP NO": e.target.value }), className: "w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" })
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2", children: "Ship To Party" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-6", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Ship To Party" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Ship To Party"], onChange: (e) => setFormData({ ...formData, "Ship To Party": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "sm:col-span-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Ship to Party Name" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Ship to Party Name"], onChange: (e) => setFormData({ ...formData, "Ship to Party Name": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" })
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest", children: "Ship to Destination" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "text", value: formData["Ship to Party Destination"], onChange: (e) => setFormData({ ...formData, "Ship to Party Destination": e.target.value }), className: "w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6", children: [
@@ -12688,23 +12668,729 @@ const AddOrder = ({ mode, editId, onSuccess, onCancel }) => {
     ] })
   ] }) });
 };
-const STATUS_OPTIONS$1 = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
-const getStatusColor = (status) => {
+var papaparse_min = { exports: {} };
+/* @license
+Papa Parse
+v5.7.2
+https://github.com/mholt/PapaParse
+License: MIT
+*/
+(function(module, exports$1) {
+  ((e, t) => {
+    module.exports = t();
+  })(commonjsGlobal, function r() {
+    var n = "undefined" != typeof self ? self : "undefined" != typeof window ? window : void 0 !== n ? n : {};
+    var s = !n.document && !!n.postMessage, a = n.IS_PAPA_WORKER || false, o = {}, h = 0, w = {};
+    function q(e) {
+      return 65279 === e.charCodeAt(0) ? e.slice(1) : e;
+    }
+    function u(e) {
+      this._handle = null, this._finished = false, this._completed = false, this._halted = false, this._input = null, this._baseIndex = 0, this._partialLine = "", this._rowCount = 0, this._start = 0, this._nextChunk = null, this.isFirstChunk = true, this._completeResults = { data: [], errors: [], meta: {} }, (function(e2) {
+        var t = E(e2);
+        t.chunkSize = parseInt(t.chunkSize), e2.step || e2.chunk || (t.chunkSize = null);
+        this._handle = new i(t), (this._handle.streamer = this)._config = t;
+      }).call(this, e), this.parseChunk = function(t, e2) {
+        var i2 = parseInt(this._config.skipFirstNLines) || 0;
+        if (this.isFirstChunk && 0 < i2) {
+          let e3 = this._config.newline;
+          e3 || (r2 = this._config.quoteChar || '"', e3 = this._handle.guessLineEndings(t, r2)), t = [...t.split(e3).slice(i2)].join(e3);
+        }
+        this.isFirstChunk && U(this._config.beforeFirstChunk) && void 0 !== (r2 = this._config.beforeFirstChunk(t)) && (t = r2), this.isFirstChunk = false, this._halted = false;
+        var i2 = this._partialLine + t, r2 = (this._partialLine = "", this._handle.parse(i2, this._baseIndex, !this._finished));
+        if (!this._handle.paused() && !this._handle.aborted()) {
+          t = r2.meta.cursor, i2 = (this._finished || (this._partialLine = i2.substring(t - this._baseIndex), this._baseIndex = t), r2 && r2.data && (this._rowCount += r2.data.length), this._finished || this._config.preview && this._rowCount >= this._config.preview);
+          if (a) n.postMessage({ results: r2, workerId: w.WORKER_ID, finished: i2 });
+          else if (U(this._config.chunk) && !e2) {
+            if (this._config.chunk(r2, this._handle), this._handle.paused() || this._handle.aborted()) return void (this._halted = true);
+            this._completeResults = r2 = void 0;
+          }
+          return this._config.step || this._config.chunk || (this._completeResults.data = this._completeResults.data.concat(r2.data), this._completeResults.errors = this._completeResults.errors.concat(r2.errors), this._completeResults.meta = r2.meta), this._completed || !i2 || !U(this._config.complete) || r2 && r2.meta.aborted || (this._config.complete(this._completeResults, this._input), this._completed = true), i2 || r2 && r2.meta.paused || this._nextChunk(), r2;
+        }
+        this._halted = true;
+      }, this._sendError = function(e2) {
+        U(this._config.error) ? this._config.error(e2) : a && this._config.error && n.postMessage({ workerId: w.WORKER_ID, error: e2, finished: false });
+      };
+    }
+    function d(e) {
+      var r2;
+      (e = e || {}).chunkSize || (e.chunkSize = w.RemoteChunkSize), u.call(this, e), this._nextChunk = s ? function() {
+        this._readChunk(), this._chunkLoaded();
+      } : function() {
+        this._readChunk();
+      }, this.stream = function(e2) {
+        this._input = e2, this._nextChunk();
+      }, this._readChunk = function() {
+        if (this._finished) this._chunkLoaded();
+        else {
+          if (r2 = new XMLHttpRequest(), this._config.withCredentials && (r2.withCredentials = this._config.withCredentials), s || (r2.onload = m(this._chunkLoaded, this), r2.onerror = m(this._chunkError, this)), r2.ontimeout = m(this._chunkTimeout, this), r2.open(this._config.downloadRequestBody ? "POST" : "GET", this._input, !s), this._config.downloadTimeout && !s && (r2.timeout = this._config.downloadTimeout), this._config.downloadRequestHeaders) {
+            var e2, t = this._config.downloadRequestHeaders;
+            for (e2 in t) r2.setRequestHeader(e2, t[e2]);
+          }
+          var i2;
+          this._config.chunkSize && (i2 = this._start + this._config.chunkSize - 1, r2.setRequestHeader("Range", "bytes=" + this._start + "-" + i2));
+          try {
+            r2.send(this._config.downloadRequestBody);
+          } catch (e3) {
+            this._chunkError(e3.message);
+          }
+          s && 0 === r2.status && this._chunkError();
+        }
+      }, this._chunkLoaded = function() {
+        4 === r2.readyState && (r2.status < 200 || 400 <= r2.status ? this._chunkError() : (this._start += this._config.chunkSize || r2.responseText.length, this._finished = !this._config.chunkSize || this._start >= ((e2) => null !== (e2 = e2.getResponseHeader("Content-Range")) ? parseInt(e2.substring(e2.lastIndexOf("/") + 1)) : -1)(r2), this.parseChunk(r2.responseText)));
+      }, this._chunkError = function(e2) {
+        e2 = r2.statusText || e2;
+        this._sendError(new Error(e2));
+      }, this._chunkTimeout = function() {
+        this._chunkError("Request timed out after " + this._config.downloadTimeout + "ms");
+      };
+    }
+    function l(e) {
+      (e = e || {}).chunkSize || (e.chunkSize = w.LocalChunkSize), u.call(this, e);
+      var i2, r2, n2 = "undefined" != typeof FileReader;
+      this.stream = function(e2) {
+        this._input = e2, r2 = e2.slice || e2.webkitSlice || e2.mozSlice, n2 ? ((i2 = new FileReader()).onload = m(this._chunkLoaded, this), i2.onerror = m(this._chunkError, this)) : i2 = new FileReaderSync(), this._nextChunk();
+      }, this._nextChunk = function() {
+        this._finished || this._config.preview && !(this._rowCount < this._config.preview) || this._readChunk();
+      }, this._readChunk = function() {
+        var e2 = this._input, t = (this._config.chunkSize && (t = Math.min(this._start + this._config.chunkSize, this._input.size), e2 = r2.call(e2, this._start, t)), i2.readAsText(e2, this._config.encoding));
+        n2 || this._chunkLoaded({ target: { result: t } });
+      }, this._chunkLoaded = function(e2) {
+        this._start += this._config.chunkSize, this._finished = !this._config.chunkSize || this._start >= this._input.size, this.parseChunk(e2.target.result);
+      }, this._chunkError = function() {
+        this._sendError(i2.error);
+      };
+    }
+    function f(e) {
+      var i2;
+      u.call(this, e = e || {}), this.stream = function(e2) {
+        return i2 = e2, this._nextChunk();
+      }, this._nextChunk = function() {
+        var e2, t;
+        if (!this._finished) return e2 = this._config.chunkSize, i2 = e2 ? (t = i2.substring(0, e2), i2.substring(e2)) : (t = i2, ""), this._finished = !i2, this.parseChunk(t);
+      };
+    }
+    function c(e) {
+      u.call(this, e = e || {});
+      var t = [], i2 = true, r2 = false;
+      this.pause = function() {
+        u.prototype.pause.apply(this, arguments), this._input.pause();
+      }, this.resume = function() {
+        u.prototype.resume.apply(this, arguments), this._input.resume();
+      }, this.stream = function(e2) {
+        this._input = e2, this._input.on("data", this._streamData), this._input.on("end", this._streamEnd), this._input.on("error", this._streamError);
+      }, this._checkIsFinished = function() {
+        r2 && 1 === t.length && (this._finished = true);
+      }, this._nextChunk = function() {
+        this._checkIsFinished(), t.length ? this.parseChunk(t.shift()) : i2 = true;
+      }, this._streamData = m(function(e2) {
+        try {
+          t.push("string" == typeof e2 ? e2 : e2.toString(this._config.encoding)), i2 && (i2 = false, this._checkIsFinished(), this.parseChunk(t.shift()));
+        } catch (e3) {
+          this._streamError(e3);
+        }
+      }, this), this._streamError = m(function(e2) {
+        this._streamCleanUp(), this._sendError(e2);
+      }, this), this._streamEnd = m(function() {
+        this._streamCleanUp(), r2 = true, this._streamData("");
+      }, this), this._streamCleanUp = m(function() {
+        this._input.removeListener("data", this._streamData), this._input.removeListener("end", this._streamEnd), this._input.removeListener("error", this._streamError);
+      }, this);
+    }
+    function i(m2) {
+      var n2, s2, a2, t, o2 = Math.pow(2, 53), h2 = -o2, u2 = /^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/, d2 = /^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/, i2 = this, r2 = 0, l2 = 0, f2 = false, e = false, c2 = [], p2 = { data: [], errors: [], meta: {} };
+      function y(e2) {
+        return "greedy" === m2.skipEmptyLines ? "" === e2.join("").trim() : 1 === e2.length && 0 === e2[0].length;
+      }
+      function _2() {
+        if (p2 && a2 && (k("Delimiter", "UndetectableDelimiter", "Unable to auto-detect delimiting character; defaulted to '" + w.DefaultDelimiter + "'"), a2 = false), m2.skipEmptyLines && (p2.data = p2.data.filter(function(e3) {
+          return !y(e3);
+        })), g2()) {
+          let t2 = function(e3) {
+            c2.push(e3);
+          };
+          if (p2) if (Array.isArray(p2.data[0])) {
+            for (var e2 = 0; g2() && e2 < p2.data.length; e2++) p2.data[e2].forEach(t2);
+            p2.data.splice(0, 1);
+          } else p2.data.forEach(t2);
+        }
+        function i3(e3, t2) {
+          for (var i4 = m2.header ? {} : [], r4 = 0; r4 < e3.length; r4++) {
+            var n3 = r4, s3 = e3[r4], s3 = ((e4, t3) => ((e5) => (m2.dynamicTypingFunction && void 0 === m2.dynamicTyping[e5] && (m2.dynamicTyping[e5] = m2.dynamicTypingFunction(e5)), true === (m2.dynamicTyping[e5] || m2.dynamicTyping)))(e4) ? "true" === t3 || "TRUE" === t3 || "false" !== t3 && "FALSE" !== t3 && (((e5) => {
+              if (u2.test(e5)) {
+                e5 = parseFloat(e5);
+                if (h2 < e5 && e5 < o2) return 1;
+              }
+            })(t3) ? parseFloat(t3) : d2.test(t3) ? new Date(t3) : "" === t3 ? null : t3) : t3)(n3 = m2.header ? r4 >= c2.length ? "__parsed_extra" : c2[r4] : n3, s3 = m2.transform ? m2.transform(s3, n3) : s3);
+            "__parsed_extra" === n3 ? (i4[n3] = i4[n3] || [], i4[n3].push(s3)) : i4[n3] = s3;
+          }
+          return m2.header && (r4 > c2.length ? k("FieldMismatch", "TooManyFields", "Too many fields: expected " + c2.length + " fields but parsed " + r4, l2 + t2) : r4 < c2.length && k("FieldMismatch", "TooFewFields", "Too few fields: expected " + c2.length + " fields but parsed " + r4, l2 + t2)), i4;
+        }
+        var r3;
+        p2 && (m2.header || m2.dynamicTyping || m2.transform) && (r3 = 1, !p2.data.length || Array.isArray(p2.data[0]) ? (p2.data = p2.data.map(i3), r3 = p2.data.length) : p2.data = i3(p2.data, 0), m2.header && p2.meta && (p2.meta.fields = c2), l2 += r3);
+      }
+      function g2() {
+        return m2.header && 0 === c2.length;
+      }
+      function k(e2, t2, i3, r3) {
+        e2 = { type: e2, code: t2, message: i3 };
+        void 0 !== r3 && (e2.row = r3), p2.errors.push(e2);
+      }
+      U(m2.step) && (t = m2.step, m2.step = function(e2) {
+        p2 = e2, g2() ? _2() : (_2(), 0 !== p2.data.length && (r2 += e2.data.length, m2.preview && r2 > m2.preview ? s2.abort() : (p2.data = p2.data[0], t(p2, i2))));
+      }), this.parse = function(e2, t2, i3) {
+        var r3 = m2.quoteChar || '"', r3 = (m2.newline || (m2.newline = this.guessLineEndings(e2, r3)), a2 = false, m2.delimiter ? U(m2.delimiter) && (m2.delimiter = m2.delimiter(e2), p2.meta.delimiter = m2.delimiter) : ((r3 = ((e3, t3, i4, r4, n3) => {
+          var s3, a3, o3, h3;
+          n3 = n3 || [",", "	", "|", ";", w.RECORD_SEP, w.UNIT_SEP];
+          for (var u3 = 0; u3 < n3.length; u3++) {
+            for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new b({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
+            0 < _3.data.length && (c3 /= _3.data.length - p3), 1.99 < c3 && (void 0 === a3 || f3 < a3 || f3 === a3 && h3 < c3) && (a3 = f3, s3 = l3, h3 = c3);
+          }
+          return { successful: !!(m2.delimiter = s3), bestDelimiter: s3 };
+        })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), E(m2));
+        return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new b(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
+      }, this.paused = function() {
+        return f2;
+      }, this.pause = function() {
+        f2 = true, s2.abort(), n2 = U(m2.chunk) ? "" : n2.substring(s2.getCharIndex());
+      }, this.resume = function() {
+        i2.streamer._halted ? (f2 = false, i2.streamer.parseChunk(n2, true)) : setTimeout(i2.resume, 3);
+      }, this.aborted = function() {
+        return e;
+      }, this.abort = function() {
+        e = true, s2.abort(), p2.meta.aborted = true, U(m2.complete) && m2.complete(p2), n2 = "";
+      }, this.guessLineEndings = function(e2, t2) {
+        e2 = e2.substring(0, 1048576);
+        var t2 = new RegExp(P(t2) + "([^]*?)" + P(t2), "gm"), i3 = (e2 = e2.replace(t2, "")).split("\r"), t2 = e2.split("\n"), e2 = 1 < t2.length && t2[0].length < i3[0].length;
+        if (1 === i3.length || e2) return "\n";
+        for (var r3 = 0, n3 = 0; n3 < i3.length; n3++) "\n" === i3[n3][0] && r3++;
+        return r3 >= i3.length / 2 ? "\r\n" : "\r";
+      };
+    }
+    function P(e) {
+      return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+    function b(C) {
+      var S = (C = C || {}).delimiter, O = C.newline, x = C.comments, T = C.step, I = C.preview, A = C.fastMode, D = null, L = false, F = null == C.quoteChar ? '"' : C.quoteChar, z = F;
+      if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || "" === S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
+      true === x ? x = "#" : ("string" != typeof x || -1 < w.BAD_DELIMITERS.indexOf(x)) && (x = false), "\n" !== O && "\r" !== O && "\r\n" !== O && (O = "\n");
+      var M = 0, j = false;
+      this.parse = function(i2, t, r2) {
+        if ("string" != typeof i2) throw new Error("Input must be a string");
+        var n2 = i2.length, e = S.length, s2 = O.length, a2 = x.length, o2 = U(T), h2 = [], u2 = [], d2 = [], l2 = M = 0;
+        if (!i2) return v();
+        if (A || false !== A && -1 === i2.indexOf(F)) {
+          for (var f2 = i2.split(O), c2 = 0; c2 < f2.length; c2++) {
+            if (d2 = f2[c2], M += d2.length, c2 !== f2.length - 1) M += O.length;
+            else if (r2) return v();
+            if (!x || d2.substring(0, a2) !== x) {
+              if (o2) {
+                if (h2 = [], k(d2.split(S)), R(), j) return v();
+              } else k(d2.split(S));
+              if (I && I <= c2) return h2 = h2.slice(0, I), v(true);
+            }
+          }
+          return v();
+        }
+        for (var p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M), g2 = new RegExp(P(z) + P(F), "g"), m2 = i2.indexOf(F, M); ; ) if (i2[M] === F) for (m2 = M, M++; ; ) {
+          if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), b2();
+          if (m2 === n2 - 1) return b2(i2.substring(M, m2).replace(g2, F));
+          if (F === z && i2[m2 + 1] === z) m2++;
+          else if (F === z || 0 === m2 || i2[m2 - 1] !== z) {
+            -1 !== p2 && p2 < m2 + 1 && (p2 = i2.indexOf(S, m2 + 1));
+            var y = w2(-1 === (_2 = -1 !== _2 && _2 < m2 + 1 ? i2.indexOf(O, m2 + 1) : _2) ? p2 : Math.min(p2, _2));
+            if (i2.substr(m2 + 1 + y, e) === S) {
+              d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), -1 !== _2 && _2 < M && (_2 = i2.indexOf(O, M));
+              break;
+            }
+            y = w2(_2);
+            if (i2.substring(m2 + 1 + y, m2 + 1 + y + s2) === O) {
+              if (d2.push(i2.substring(M, m2).replace(g2, F)), E2(m2 + 1 + y + s2), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), m2 = i2.indexOf(F, M), o2 && (R(), j)) return v();
+              if (I && h2.length >= I) return v(true);
+              break;
+            }
+            u2.push({ type: "Quotes", code: "InvalidQuotes", message: "Trailing quote on quoted field is malformed", row: h2.length, index: M }), m2++;
+          }
+        }
+        else if (x && 0 === d2.length && i2.substring(M, M + a2) === x) {
+          if (-1 === _2) return v();
+          M = _2 + s2, _2 = i2.indexOf(O, M), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M));
+        } else if (-1 !== p2 && (p2 < _2 || -1 === _2)) d2.push(i2.substring(M, p2)), M = p2 + e, p2 = i2.indexOf(S, M);
+        else {
+          if (-1 === _2) break;
+          if (d2.push(i2.substring(M, _2)), E2(_2 + s2), o2 && (R(), j)) return v();
+          if (I && h2.length >= I) return v(true);
+        }
+        return b2();
+        function k(e2) {
+          h2.push(e2), l2 = M;
+        }
+        function w2(e2) {
+          var t2 = 0;
+          return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trimStart() ? e2.length : t2;
+        }
+        function b2(e2) {
+          return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), v();
+        }
+        function E2(e2) {
+          M = e2, k(d2), d2 = [], _2 = i2.indexOf(O, M);
+        }
+        function v(e2) {
+          if (C.header && !t && h2.length && !L) {
+            var s3 = h2[0], a3 = /* @__PURE__ */ Object.create(null), o3 = new Set(s3);
+            let n3 = false;
+            for (let r3 = 0; r3 < s3.length; r3++) {
+              let i3 = q(s3[r3]);
+              if (a3[i3 = U(C.transformHeader) ? C.transformHeader(i3, r3) : i3]) {
+                let e3, t2 = a3[i3];
+                for (; e3 = i3 + "_" + t2, t2++, o3.has(e3); ) ;
+                o3.add(e3), s3[r3] = e3, a3[i3] = t2, n3 = true, (D = null === D ? {} : D)[e3] = i3;
+              } else a3[i3] = 1, s3[r3] = i3;
+              o3.add(i3);
+            }
+            n3 && console.warn("Duplicate headers found and renamed."), L = true;
+          }
+          return { data: h2, errors: u2, meta: { delimiter: S, linebreak: O, aborted: j, truncated: !!e2, cursor: l2 + (t || 0), renamedHeaders: D } };
+        }
+        function R() {
+          T(v()), h2 = [], u2 = [];
+        }
+      }, this.abort = function() {
+        j = true;
+      }, this.getCharIndex = function() {
+        return M;
+      };
+    }
+    function p(e) {
+      var t = e.data, i2 = o[t.workerId], r2 = false;
+      if (t.error) i2.userError(t.error, t.file);
+      else if (t.results && t.results.data) {
+        var n2 = { abort: function() {
+          r2 = true, _(t.workerId, { data: [], errors: [], meta: { aborted: true } });
+        }, pause: g, resume: g };
+        if (U(i2.userStep)) {
+          for (var s2 = 0; s2 < t.results.data.length && (i2.userStep({ data: t.results.data[s2], errors: t.results.errors, meta: t.results.meta }, n2), !r2); s2++) ;
+          delete t.results;
+        } else U(i2.userChunk) && (i2.userChunk(t.results, n2, t.file), delete t.results);
+      }
+      t.finished && !r2 && _(t.workerId, t.results);
+    }
+    function _(e, t) {
+      var i2 = o[e];
+      U(i2.userComplete) && i2.userComplete(t), i2.terminate(), delete o[e];
+    }
+    function g() {
+      throw new Error("Not implemented.");
+    }
+    function E(e) {
+      if ("object" != typeof e || null === e) return e;
+      var t, i2 = Array.isArray(e) ? [] : {};
+      for (t in e) i2[t] = E(e[t]);
+      return i2;
+    }
+    function m(e, t) {
+      return function() {
+        e.apply(t, arguments);
+      };
+    }
+    function U(e) {
+      return "function" == typeof e;
+    }
+    return w.parse = function(e, t) {
+      var i2 = (t = t || {}).dynamicTyping || false;
+      U(i2) && (t.dynamicTypingFunction = i2, i2 = {});
+      if (t.dynamicTyping = i2, t.transform = !!U(t.transform) && t.transform, void 0 !== t.downloadTimeout) {
+        var i2 = parseInt(t.downloadTimeout);
+        if (isNaN(i2)) throw new Error("Config downloadTimeout value (" + t.downloadTimeout + ") not parsable by parseInt(val).");
+        t.downloadTimeout = i2;
+      }
+      if (!t.worker || !w.WORKERS_SUPPORTED) return i2 = null, w.NODE_STREAM_INPUT, "string" == typeof e ? (e = q(e), i2 = new (t.download ? d : f)(t)) : true === e.readable && U(e.read) && U(e.on) ? i2 = new c(t) : (n.File && e instanceof File || e instanceof Object) && (i2 = new l(t)), i2.stream(e);
+      (i2 = (() => {
+        var e2;
+        return !!w.WORKERS_SUPPORTED && (e2 = (() => {
+          var e3 = n.URL || n.webkitURL || null, t2 = r.toString();
+          return w.BLOB_URL || (w.BLOB_URL = e3.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ", "(", t2, ")();"], { type: "text/javascript" })));
+        })(), (e2 = new n.Worker(e2)).onmessage = p, e2.id = h++, o[e2.id] = e2);
+      })()).userStep = t.step, i2.userChunk = t.chunk, i2.userComplete = t.complete, i2.userError = t.error, t.step = U(t.step), t.chunk = U(t.chunk), t.complete = U(t.complete), t.error = U(t.error), delete t.worker, i2.postMessage({ input: e, config: t, workerId: i2.id });
+    }, w.unparse = function(e, t) {
+      var s2 = false, g2 = true, m2 = ",", y = "\r\n", a2 = '"', o2 = a2 + a2, i2 = false, r2 = null, h2 = false, u2 = ((() => {
+        if ("object" == typeof t) {
+          if ("string" != typeof t.delimiter || w.BAD_DELIMITERS.filter(function(e2) {
+            return -1 !== t.delimiter.indexOf(e2);
+          }).length || (m2 = t.delimiter), "boolean" != typeof t.quotes && "function" != typeof t.quotes && !Array.isArray(t.quotes) || (s2 = t.quotes), "boolean" != typeof t.skipEmptyLines && "string" != typeof t.skipEmptyLines || (i2 = t.skipEmptyLines), "string" == typeof t.newline && (y = t.newline), "string" == typeof t.quoteChar && (a2 = t.quoteChar, o2 = a2 + a2), "boolean" == typeof t.header && (g2 = t.header), Array.isArray(t.columns)) {
+            if (0 === t.columns.length) throw new Error("Option columns is empty");
+            r2 = t.columns;
+          }
+          void 0 !== t.escapeChar && (o2 = t.escapeChar + a2), t.escapeFormulae instanceof RegExp ? h2 = t.escapeFormulae : "boolean" == typeof t.escapeFormulae && t.escapeFormulae && (h2 = /^[=+\-@\t\r].*$/);
+        }
+      })(), new RegExp(P(a2), "g"));
+      "string" == typeof e && (e = JSON.parse(e));
+      if (Array.isArray(e)) {
+        if (!e.length) return n2(r2, e, i2);
+        if (Array.isArray(e[0])) return n2(null, e, i2);
+        if ("object" == typeof e[0]) return n2(r2 || Object.keys(e[0]), e, i2);
+      } else if ("object" == typeof e) return "string" == typeof e.data && (e.data = JSON.parse(e.data)), Array.isArray(e.data) && (e.fields || (e.fields = e.meta && e.meta.fields || r2), e.fields || (e.fields = Array.isArray(e.data[0]) ? e.fields : "object" == typeof e.data[0] ? Object.keys(e.data[0]) : []), Array.isArray(e.data[0]) || "object" == typeof e.data[0] || (e.data = [e.data])), n2(e.fields || [], e.data || [], i2);
+      throw new Error("Unable to serialize unrecognized input");
+      function n2(e2, t2, i3) {
+        var r3 = "", n3 = ("string" == typeof e2 && (e2 = JSON.parse(e2)), "string" == typeof t2 && (t2 = JSON.parse(t2)), Array.isArray(e2) && 0 < e2.length), s3 = !Array.isArray(t2[0]);
+        if (n3 && g2) {
+          for (var a3 = 0; a3 < e2.length; a3++) 0 < a3 && (r3 += m2), r3 += k(e2[a3], a3);
+          0 < t2.length && (r3 += y);
+        }
+        for (var o3 = 0; o3 < t2.length; o3++) {
+          var h3 = (n3 ? e2 : t2[o3]).length, u3 = false, d2 = n3 ? 0 === Object.keys(t2[o3]).length : 0 === t2[o3].length;
+          if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && (null == t2[o3][0] || 0 === t2[o3][0].length)), "greedy" === i3 && n3) {
+            for (var l2 = [], f2 = 0; f2 < h3; f2++) {
+              var c2 = s3 ? e2[f2] : f2;
+              l2.push(t2[o3][c2]);
+            }
+            u3 = "" === l2.join("").trim();
+          }
+          if (!u3) {
+            for (var p2 = 0; p2 < h3; p2++) {
+              0 < p2 && !d2 && (r3 += m2);
+              var _2 = n3 && s3 ? e2[p2] : p2;
+              r3 += k(t2[o3][_2], p2);
+            }
+            o3 < t2.length - 1 && (!i3 || 0 < h3 && !d2) && (r3 += y);
+          }
+        }
+        return r3;
+      }
+      function k(e2, t2) {
+        var i3, r3, n3;
+        return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, i3 = e2.toString(), h2 && "number" != typeof e2 && "bigint" != typeof e2 && "boolean" != typeof e2 && h2.test(i3) && (e2 = i3 = "'" + i3, n3 = true), r3 = i3.replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
+          for (var i4 = 0; i4 < t3.length; i4++) if (-1 < e3.indexOf(t3[i4])) return true;
+          return false;
+        })(r3, w.BAD_DELIMITERS) || -1 < r3.indexOf(m2) || -1 < i3.indexOf(a2) || " " === r3.charAt(0) || " " === r3.charAt(r3.length - 1)) ? a2 + r3 + a2 : r3);
+      }
+    }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = b, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
+      e = e.data;
+      void 0 === w.WORKER_ID && e && (w.WORKER_ID = e.workerId);
+      "string" == typeof e.input ? n.postMessage({ workerId: w.WORKER_ID, results: w.parse(e.input, e.config), finished: true }) : (n.File && e.input instanceof File || e.input instanceof Object) && (e = w.parse(e.input, e.config)) && n.postMessage({ workerId: w.WORKER_ID, results: e, finished: true });
+    }), (d.prototype = Object.create(u.prototype)).constructor = d, (l.prototype = Object.create(u.prototype)).constructor = l, (f.prototype = Object.create(f.prototype)).constructor = f, (c.prototype = Object.create(u.prototype)).constructor = c, w;
+  });
+})(papaparse_min);
+var papaparse_minExports = papaparse_min.exports;
+const Papa = /* @__PURE__ */ getDefaultExportFromCjs(papaparse_minExports);
+const formatDateToCustom = (timestamp) => {
+  if (!timestamp) return "";
+  const d = new Date(isNaN(timestamp) ? timestamp : Number(timestamp));
+  if (isNaN(d.getTime())) return String(timestamp);
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${day}.${month}.${year}`;
+};
+const exportToCSV = (data, filename) => {
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error("No records available to export.");
+  }
+  const processedData = data.map((item) => {
+    const newItem = { ...item };
+    const dateFields = [
+      "SO DATE",
+      "INV DATE",
+      "DEL DATE",
+      "LR Date",
+      "createdAt",
+      "updatedAt",
+      "so_date",
+      "inv_date",
+      "del_date",
+      "lr_date",
+      "created_at",
+      "updated_at"
+    ];
+    dateFields.forEach((field) => {
+      if (newItem[field]) {
+        newItem[field] = formatDateToCustom(newItem[field]);
+      }
+    });
+    if (newItem.attachments && Array.isArray(newItem.attachments)) {
+      newItem.attachments = JSON.stringify(newItem.attachments);
+    }
+    return newItem;
+  });
+  const csv = Papa.unparse(processedData);
+  const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", filename);
+  link.style.visibility = "hidden";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+};
+const parseCSV = (file, hasHeader = true) => {
+  return new Promise((resolve, reject) => {
+    Papa.parse(file, {
+      header: hasHeader,
+      dynamicTyping: false,
+      skipEmptyLines: "greedy",
+      transformHeader: (header) => header.replace(/^\uFEFF/, "").trim(),
+      complete: (results) => {
+        if (!results.data || !Array.isArray(results.data)) {
+          reject(new Error("Could not read rows from this CSV file."));
+          return;
+        }
+        const fatalErrors = (results.errors || []).filter(
+          (err) => err.type === "Quotes" || err.type === "Delimiter"
+        );
+        if (fatalErrors.length > 0 && results.data.length === 0) {
+          const first = fatalErrors[0];
+          const rowInfo = typeof first.row === "number" ? ` (row ${first.row + 1})` : "";
+          reject(new Error(`Malformed CSV${rowInfo}: ${first.message}`));
+          return;
+        }
+        resolve(results.data);
+      },
+      error: (error) => reject(error)
+    });
+  });
+};
+const STATUS_OPTIONS$1 = ["Pending", "Processing", "Ready", "Shipped", "Delivered", "Cancelled"];
+const getStatusBadgeStyle = (status) => {
   switch (status) {
     case "Pending":
-      return "bg-yellow-50 text-yellow-600 border-yellow-100";
+      return "bg-amber-50 text-amber-800 border-amber-200";
     case "Processing":
-      return "bg-blue-50 text-blue-600 border-blue-100";
+      return "bg-blue-50 text-blue-800 border-blue-200";
+    case "Ready":
+      return "bg-emerald-50 text-emerald-800 border-emerald-200";
     case "Shipped":
-      return "bg-indigo-50 text-indigo-600 border-indigo-100";
+      return "bg-indigo-50 text-indigo-800 border-indigo-200";
     case "Delivered":
-      return "bg-green-50 text-green-600 border-green-100";
+      return "bg-green-100 text-green-800 border-green-300";
     case "Cancelled":
-      return "bg-red-50 text-red-600 border-red-100";
+      return "bg-red-50 text-red-700 border-red-200";
     default:
-      return "bg-gray-50 text-gray-600 border-gray-100";
+      return "bg-gray-50 text-gray-700 border-gray-200";
   }
 };
+const toExcelColLetter = (index2) => {
+  let col = "";
+  let n = index2;
+  while (n >= 0) {
+    col = String.fromCharCode(n % 26 + 65) + col;
+    n = Math.floor(n / 26) - 1;
+  }
+  return col;
+};
+const formatDateCell = (ts) => {
+  if (!ts) return "";
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return "";
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+};
+const formatNumberCell = (val) => {
+  if (val === void 0 || val === null || val === "") return "";
+  const num = Number(val);
+  if (isNaN(num)) return String(val);
+  return num.toLocaleString("en-IN");
+};
+const getPartyName = (o) => String(o["Ship to Party Name"] || o.customerName || o["Ship To Party"] || "").trim();
+const getPartyCode = (o) => String(o["Ship To Party"] ?? "").trim();
+const getDestination = (o) => String(o["Ship to Party Destination"] || o.customerCity || "").trim();
+const SHEET_COLUMNS = [
+  {
+    key: "shipToPartyName",
+    label: "Ship to Party Name",
+    width: 210,
+    essential: true,
+    type: "text",
+    getValue: (o) => getPartyName(o)
+  },
+  {
+    key: "shipToParty",
+    label: "Ship To Party",
+    width: 120,
+    essential: true,
+    type: "text",
+    getValue: (o) => getPartyCode(o)
+  },
+  {
+    key: "destination",
+    label: "Destination",
+    width: 140,
+    essential: true,
+    type: "text",
+    getValue: (o) => getDestination(o)
+  },
+  {
+    key: "status",
+    label: "Status",
+    width: 112,
+    align: "center",
+    essential: true,
+    type: "status",
+    getValue: (o) => String(o.status ?? "")
+  },
+  {
+    key: "salesOrder",
+    label: "SALES ORDER",
+    width: 130,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o["SALES ORDER"] ?? "")
+  },
+  {
+    key: "soDate",
+    label: "SO DATE",
+    width: 105,
+    align: "center",
+    essential: true,
+    type: "date",
+    getValue: (o) => formatDateCell(o["SO DATE"]),
+    getSortValue: (o) => Number(o["SO DATE"]) || 0
+  },
+  {
+    key: "material",
+    label: "MATERIAL",
+    width: 145,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o["MATERIAL"] ?? "")
+  },
+  {
+    key: "materialDesc",
+    label: "Material Description",
+    width: 220,
+    type: "text",
+    getValue: (o) => String(o["Material Description"] ?? "")
+  },
+  {
+    key: "itemQty",
+    label: "ITEM QTY",
+    width: 96,
+    align: "right",
+    essential: true,
+    type: "number",
+    getValue: (o) => Number(o["ITEM QTY"]) || 0,
+    getSortValue: (o) => Number(o["ITEM QTY"]) || 0
+  },
+  {
+    key: "invoiceNo",
+    label: "Invoice Number",
+    width: 130,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o["Invoice Number"] ?? "")
+  },
+  {
+    key: "invDate",
+    label: "INV DATE",
+    width: 105,
+    align: "center",
+    type: "date",
+    getValue: (o) => formatDateCell(o["INV DATE"]),
+    getSortValue: (o) => Number(o["INV DATE"]) || 0
+  },
+  {
+    key: "plant",
+    label: "Plant",
+    width: 90,
+    align: "center",
+    type: "text",
+    getValue: (o) => String(o["Plant"] ?? "")
+  },
+  {
+    key: "delivery",
+    label: "DELIVERY",
+    width: 120,
+    type: "text",
+    getValue: (o) => String(o["DELIVERY"] ?? "")
+  },
+  {
+    key: "delDate",
+    label: "DEL DATE",
+    width: 105,
+    align: "center",
+    type: "date",
+    getValue: (o) => formatDateCell(o["DEL DATE"]),
+    getSortValue: (o) => Number(o["DEL DATE"]) || 0
+  },
+  {
+    key: "delQty",
+    label: "DEL QTY",
+    width: 96,
+    align: "right",
+    type: "number",
+    getValue: (o) => o["DEL QTY"] !== void 0 && o["DEL QTY"] !== null ? Number(o["DEL QTY"]) : "",
+    getSortValue: (o) => Number(o["DEL QTY"]) || 0
+  },
+  {
+    key: "orderType",
+    label: "Order type",
+    width: 105,
+    align: "center",
+    type: "text",
+    getValue: (o) => String(o["Order type"] ?? "")
+  },
+  {
+    key: "valueOrdered",
+    label: "Value Ordered",
+    width: 130,
+    align: "right",
+    type: "number",
+    getValue: (o) => o["Value of Part ordered"] !== void 0 && o["Value of Part ordered"] !== null ? Number(o["Value of Part ordered"]) : "",
+    getSortValue: (o) => Number(o["Value of Part ordered"]) || 0
+  },
+  {
+    key: "lrNo",
+    label: "GC L/R No",
+    width: 130,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o["GC L/R No"] ?? "")
+  },
+  {
+    key: "lrDate",
+    label: "LR Date",
+    width: 105,
+    align: "center",
+    type: "date",
+    getValue: (o) => formatDateCell(o["LR Date"]),
+    getSortValue: (o) => Number(o["LR Date"]) || 0
+  },
+  {
+    key: "roadPermit",
+    label: "Road Permit",
+    width: 125,
+    type: "text",
+    getValue: (o) => String(o["Road Permit"] ?? "")
+  },
+  {
+    key: "truckNo",
+    label: "Truck No",
+    width: 130,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o["Truck No"] ?? "")
+  },
+  {
+    key: "note",
+    label: "Note",
+    width: 190,
+    essential: true,
+    type: "text",
+    getValue: (o) => String(o.note ?? "")
+  },
+  {
+    key: "attachments",
+    label: "Proof",
+    width: 82,
+    align: "center",
+    essential: true,
+    type: "attachments",
+    getValue: (o) => o.attachments && o.attachments.length > 0 ? o.attachments.length : "",
+    getSortValue: (o) => o.attachments ? o.attachments.length : 0
+  }
+];
 const OrdersList = ({ mode, onEdit }) => {
   const [searchTerm, setSearchTerm] = reactExports.useState("");
   const [filterCity, setFilterCity] = reactExports.useState("");
@@ -12714,6 +13400,16 @@ const OrdersList = ({ mode, onEdit }) => {
   const [startDate, setStartDate] = reactExports.useState("");
   const [endDate, setEndDate] = reactExports.useState("");
   const [isFilterExpanded, setIsFilterExpanded] = reactExports.useState(false);
+  const [showAllColumns, setShowAllColumns] = reactExports.useState(true);
+  const [sortConfig, setSortConfig] = reactExports.useState({
+    key: "soDate",
+    dir: "desc"
+  });
+  const [activeCell, setActiveCell] = reactExports.useState(null);
+  const [copiedNotice, setCopiedNotice] = reactExports.useState(false);
+  const [deleteTarget, setDeleteTarget] = reactExports.useState(null);
+  const [isDeleting, setIsDeleting] = reactExports.useState(false);
+  const [inlineError, setInlineError] = reactExports.useState(null);
   const [onlineOrders, setOnlineOrders] = reactExports.useState([]);
   const [isLoading, setIsLoading] = reactExports.useState(false);
   const [isRealtimeActive, setIsRealtimeActive] = reactExports.useState(false);
@@ -12722,7 +13418,7 @@ const OrdersList = ({ mode, onEdit }) => {
     const all = await db.orders.toArray();
     return all.sort((a, b) => (b["SO DATE"] || 0) - (a["SO DATE"] || 0));
   });
-  const fetchOnline = async () => {
+  const fetchOnline = reactExports.useCallback(async () => {
     if (mode !== StorageMode.ONLINE) return;
     setIsLoading(true);
     try {
@@ -12730,10 +13426,11 @@ const OrdersList = ({ mode, onEdit }) => {
       setOnlineOrders(ordersData);
     } catch (err) {
       console.error("Fetch Online Error:", err);
+      setInlineError((err == null ? void 0 : err.message) || "Failed to load remote orders.");
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [mode]);
   reactExports.useEffect(() => {
     if (mode === StorageMode.ONLINE) {
       fetchOnline();
@@ -12750,212 +13447,672 @@ const OrdersList = ({ mode, onEdit }) => {
       setOnlineOrders([]);
       setIsRealtimeActive(false);
     }
-  }, [mode]);
+  }, [mode, fetchOnline]);
+  reactExports.useEffect(() => {
+    if (!inlineError) return;
+    const t = setTimeout(() => setInlineError(null), 5e3);
+    return () => clearTimeout(t);
+  }, [inlineError]);
   const activeOrders = mode === StorageMode.OFFLINE ? localOrders || [] : onlineOrders;
-  const cities = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o.customerCity || "").trim()))).sort(), [activeOrders]);
-  const customers = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o.customerName || "").trim()))).sort(), [activeOrders]);
-  const materials = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o["MATERIAL"] || "").trim()))).sort(), [activeOrders]);
-  const filteredOrders = reactExports.useMemo(() => {
-    return activeOrders.filter((o) => {
-      const searchStr = searchTerm.toLowerCase().trim();
-      const matchesSearch = !searchStr || o.customerName.toLowerCase().includes(searchStr) || o.customerCity.toLowerCase().includes(searchStr) || o["MATERIAL"].toLowerCase().includes(searchStr) || o["GC L/R No"] && o["GC L/R No"].toLowerCase().includes(searchStr) || o["Truck No"] && o["Truck No"].toLowerCase().includes(searchStr) || o["SALES ORDER"] && o["SALES ORDER"].toLowerCase().includes(searchStr) || o["Invoice Number"] && o["Invoice Number"].toLowerCase().includes(searchStr);
-      const matchesCity = !filterCity || o.customerCity.trim() === filterCity;
-      const matchesCustomer = !filterCustomer || o.customerName.trim() === filterCustomer;
-      const matchesMaterial = !filterMaterial || o["MATERIAL"].trim() === filterMaterial;
+  const visibleColumns = reactExports.useMemo(
+    () => showAllColumns ? SHEET_COLUMNS : SHEET_COLUMNS.filter((c) => c.essential),
+    [showAllColumns]
+  );
+  const cities = reactExports.useMemo(
+    () => Array.from(new Set(activeOrders.map(getDestination).filter(Boolean))).sort(),
+    [activeOrders]
+  );
+  const customers = reactExports.useMemo(
+    () => Array.from(new Set(activeOrders.map(getPartyName).filter(Boolean))).sort(),
+    [activeOrders]
+  );
+  const materials = reactExports.useMemo(
+    () => Array.from(
+      new Set(activeOrders.map((o) => String(o["MATERIAL"] ?? "").trim()).filter(Boolean))
+    ).sort(),
+    [activeOrders]
+  );
+  const filteredAndSortedOrders = reactExports.useMemo(() => {
+    const searchStr = searchTerm.toLowerCase().trim();
+    const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
+    const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
+    const filtered = activeOrders.filter((o) => {
+      const partyName = getPartyName(o);
+      const partyCode = getPartyCode(o);
+      const destination = getDestination(o);
+      const mat = String(o["MATERIAL"] ?? "");
+      const matDesc = String(o["Material Description"] ?? "");
+      const lrNo = String(o["GC L/R No"] ?? "");
+      const truckNo = String(o["Truck No"] ?? "");
+      const salesOrder = String(o["SALES ORDER"] ?? "");
+      const invoiceNo = String(o["Invoice Number"] ?? "");
+      const plant = String(o["Plant"] ?? "");
+      const note = String(o.note ?? "");
+      const matchesSearch = !searchStr || partyName.toLowerCase().includes(searchStr) || partyCode.toLowerCase().includes(searchStr) || destination.toLowerCase().includes(searchStr) || mat.toLowerCase().includes(searchStr) || matDesc.toLowerCase().includes(searchStr) || lrNo.toLowerCase().includes(searchStr) || truckNo.toLowerCase().includes(searchStr) || salesOrder.toLowerCase().includes(searchStr) || invoiceNo.toLowerCase().includes(searchStr) || plant.toLowerCase().includes(searchStr) || note.toLowerCase().includes(searchStr);
+      const matchesCity = !filterCity || destination === filterCity;
+      const matchesCustomer = !filterCustomer || partyName === filterCustomer;
+      const matchesMaterial = !filterMaterial || mat.trim() === filterMaterial;
       const matchesStatus = !filterStatus || o.status === filterStatus;
-      const orderDate = new Date(o["SO DATE"]).setHours(0, 0, 0, 0);
-      const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
-      const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
-      const matchesStart = !start || orderDate >= start;
-      const matchesEnd = !end || orderDate <= end;
+      const soDateVal = o["SO DATE"] ? new Date(o["SO DATE"]).setHours(0, 0, 0, 0) : NaN;
+      const matchesStart = !start || !isNaN(soDateVal) && soDateVal >= start;
+      const matchesEnd = !end || !isNaN(soDateVal) && soDateVal <= end;
       return matchesSearch && matchesCity && matchesCustomer && matchesMaterial && matchesStatus && matchesStart && matchesEnd;
     });
-  }, [activeOrders, searchTerm, filterCity, filterCustomer, filterMaterial, filterStatus, startDate, endDate]);
-  const hasActiveFilters = filterCity || filterCustomer || filterMaterial || filterStatus || startDate || endDate;
-  const handleDelete = async (order) => {
-    if (confirm(`Delete record for ${order.customerName}?`)) {
-      try {
-        await deleteOrder(mode, order.id, order.uuid);
-        if (mode === StorageMode.ONLINE) fetchOnline();
-      } catch (err) {
-        alert("Delete failed: " + err.message);
+    const col = SHEET_COLUMNS.find((c) => c.key === sortConfig.key);
+    if (!col) return filtered;
+    return [...filtered].sort((a, b) => {
+      const av = col.getSortValue ? col.getSortValue(a) : col.getValue(a);
+      const bv = col.getSortValue ? col.getSortValue(b) : col.getValue(b);
+      if (typeof av === "number" && typeof bv === "number") {
+        return sortConfig.dir === "asc" ? av - bv : bv - av;
       }
+      const as = String(av ?? "").toLowerCase();
+      const bs = String(bv ?? "").toLowerCase();
+      if (as < bs) return sortConfig.dir === "asc" ? -1 : 1;
+      if (as > bs) return sortConfig.dir === "asc" ? 1 : -1;
+      return 0;
+    });
+  }, [
+    activeOrders,
+    searchTerm,
+    filterCity,
+    filterCustomer,
+    filterMaterial,
+    filterStatus,
+    startDate,
+    endDate,
+    sortConfig
+  ]);
+  const totals = reactExports.useMemo(() => {
+    return filteredAndSortedOrders.reduce(
+      (acc, o) => {
+        acc.itemQty += Number(o["ITEM QTY"]) || 0;
+        acc.delQty += Number(o["DEL QTY"]) || 0;
+        acc.value += Number(o["Value of Part ordered"]) || 0;
+        return acc;
+      },
+      { itemQty: 0, delQty: 0, value: 0 }
+    );
+  }, [filteredAndSortedOrders]);
+  const hasActiveFilters = Boolean(
+    filterCity || filterCustomer || filterMaterial || filterStatus || startDate || endDate
+  );
+  const clearFilters = () => {
+    setFilterCity("");
+    setFilterCustomer("");
+    setFilterMaterial("");
+    setFilterStatus("");
+    setStartDate("");
+    setEndDate("");
+    setSearchTerm("");
+  };
+  const handleSort = (colKey) => {
+    setSortConfig(
+      (prev) => prev.key === colKey ? { key: colKey, dir: prev.dir === "asc" ? "desc" : "asc" } : { key: colKey, dir: "asc" }
+    );
+  };
+  const confirmDelete = async () => {
+    if (!deleteTarget || deleteTarget.id === void 0) return;
+    setIsDeleting(true);
+    try {
+      await deleteOrder(mode, deleteTarget.id);
+      if (mode === StorageMode.ONLINE) await fetchOnline();
+      setDeleteTarget(null);
+      setActiveCell(null);
+    } catch (err) {
+      setInlineError("Delete failed: " + ((err == null ? void 0 : err.message) || "Unknown error"));
+    } finally {
+      setIsDeleting(false);
     }
   };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6", children: [
-    mode === StorageMode.ONLINE && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-center -mt-2", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-all ${isRealtimeActive ? "bg-blue-50 border-blue-100 text-blue-600" : "bg-red-50 border-red-100 text-red-600"}`, children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: `w-1.5 h-1.5 rounded-full ${isRealtimeActive ? "bg-blue-600 animate-pulse" : "bg-red-500"}` }),
-      isRealtimeActive ? "Live Supabase Connection" : "Realtime Disconnected"
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white p-4 md:p-6 rounded-[2rem] shadow-sm border border-gray-100 sticky top-[80px] z-30 space-y-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col md:flex-row gap-3 items-center", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex-1 w-full group", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors", children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2.5, d: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" }) }) }),
+  const handleExportSheet = () => {
+    if (filteredAndSortedOrders.length === 0) {
+      setInlineError("No rows available to export.");
+      return;
+    }
+    const rows = filteredAndSortedOrders.map((o) => ({
+      "Ship to Party Name": getPartyName(o),
+      "Ship To Party": getPartyCode(o),
+      "Ship to Party Destination": getDestination(o),
+      "Status": o.status || "",
+      "SALES ORDER": o["SALES ORDER"] || "",
+      "SO DATE": o["SO DATE"],
+      "MATERIAL": o["MATERIAL"] || "",
+      "Material Description": o["Material Description"] || "",
+      "ITEM QTY": o["ITEM QTY"] ?? "",
+      "Invoice Number": o["Invoice Number"] || "",
+      "INV DATE": o["INV DATE"],
+      "Plant": o["Plant"] || "",
+      "DELIVERY": o["DELIVERY"] || "",
+      "DEL DATE": o["DEL DATE"],
+      "DEL QTY": o["DEL QTY"] ?? "",
+      "Order type": o["Order type"] || "",
+      "Value of Part ordered": o["Value of Part ordered"] ?? "",
+      "GC L/R No": o["GC L/R No"] || "",
+      "LR Date": o["LR Date"],
+      "Road Permit": o["Road Permit"] || "",
+      "Truck No": o["Truck No"] || "",
+      "Note": o.note || ""
+    }));
+    const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    exportToCSV(rows, `Order_History_Sheet_${today}.csv`);
+  };
+  reactExports.useEffect(() => {
+    if (!activeCell) return;
+    if (activeCell.row >= filteredAndSortedOrders.length || activeCell.col >= visibleColumns.length) {
+      setActiveCell(null);
+    }
+  }, [filteredAndSortedOrders.length, visibleColumns.length, activeCell]);
+  const activeCellInfo = reactExports.useMemo(() => {
+    if (!activeCell) return null;
+    const rowOrder = filteredAndSortedOrders[activeCell.row];
+    const colDef = visibleColumns[activeCell.col];
+    if (!rowOrder || !colDef) return null;
+    const coord = `${toExcelColLetter(activeCell.col)}${activeCell.row + 1}`;
+    const rawVal = colDef.getValue(rowOrder);
+    const displayVal = colDef.type === "attachments" ? rowOrder.attachments && rowOrder.attachments.length > 0 ? `${rowOrder.attachments.length} attachment${rowOrder.attachments.length === 1 ? "" : "s"}` : "" : String(rawVal ?? "");
+    return { coord, label: colDef.label, value: displayVal, order: rowOrder };
+  }, [activeCell, filteredAndSortedOrders, visibleColumns]);
+  const handleCopyActiveValue = async () => {
+    if (!(activeCellInfo == null ? void 0 : activeCellInfo.value)) return;
+    try {
+      await navigator.clipboard.writeText(activeCellInfo.value);
+      setCopiedNotice(true);
+      setTimeout(() => setCopiedNotice(false), 1600);
+    } catch {
+      setInlineError("Could not copy value.");
+    }
+  };
+  const handleGridKeyDown = (e) => {
+    if (!activeCell || filteredAndSortedOrders.length === 0) return;
+    const maxRow = filteredAndSortedOrders.length - 1;
+    const maxCol = visibleColumns.length - 1;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveCell({ row: Math.min(maxRow, activeCell.row + 1), col: activeCell.col });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveCell({ row: Math.max(0, activeCell.row - 1), col: activeCell.col });
+    } else if (e.key === "ArrowRight" || e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      setActiveCell({ row: activeCell.row, col: Math.min(maxCol, activeCell.col + 1) });
+    } else if (e.key === "ArrowLeft" || e.key === "Tab" && e.shiftKey) {
+      e.preventDefault();
+      setActiveCell({ row: activeCell.row, col: Math.max(0, activeCell.col - 1) });
+    } else if (e.key === "Enter") {
+      const order = filteredAndSortedOrders[activeCell.row];
+      if ((order == null ? void 0 : order.id) !== void 0) onEdit(order.id);
+    }
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+    inlineError && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-4 py-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: inlineError }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setInlineError(null), className: "font-black ml-4", children: "×" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white border border-gray-200 rounded-xl shadow-sm p-3 space-y-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex-1 min-w-[200px]", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute left-3 top-1/2 -translate-y-1/2 text-gray-400", children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-4 h-4", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" }) }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "input",
             {
               type: "text",
-              placeholder: `Search by Customer, LR, SO or Truck...`,
+              placeholder: "Search sheet (Ship to Party, SO, Material, Invoice, LR, Truck, Note)...",
               value: searchTerm,
               onChange: (e) => setSearchTerm(e.target.value),
-              className: "w-full pl-12 pr-4 py-3.5 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold text-gray-900"
+              className: "w-full pl-9 pr-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white font-medium text-gray-900"
             }
           )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2 w-full md:w-auto", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "button",
-            {
-              onClick: () => setIsFilterExpanded(!isFilterExpanded),
-              className: `flex-1 md:flex-none px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all border ${isFilterExpanded ? "bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-100" : "bg-white text-gray-500 border-gray-100 hover:bg-gray-50"}`,
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: `w-4 h-4 transition-transform duration-300 ${isFilterExpanded ? "rotate-180" : ""}`, fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M19 9l-7 7-7-7" }) }),
-                "Filters ",
-                hasActiveFilters && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-2 h-2 rounded-full bg-red-500" })
-              ]
-            }
-          ),
-          mode === StorageMode.ONLINE && /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              onClick: fetchOnline,
-              disabled: isLoading,
-              className: "p-3.5 bg-blue-50 text-blue-600 rounded-2xl hover:bg-blue-100 transition-colors disabled:opacity-50 border border-blue-100",
-              children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: `w-5 h-5 ${isLoading ? "animate-spin" : ""}`, fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 3, d: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" }) })
-            }
-          )
-        ] })
-      ] }),
-      isFilterExpanded && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 lg:grid-cols-6 gap-3 pt-4 border-t border-gray-50 animate-in slide-in-from-top-4 duration-300", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Customer" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterCustomer, onChange: (e) => setFilterCustomer(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Clients" }),
-            customers.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Status" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterStatus, onChange: (e) => setFilterStatus(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Statuses" }),
-            STATUS_OPTIONS$1.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: s, children: s }, s))
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Location" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterCity, onChange: (e) => setFilterCity(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Cities" }),
-            cities.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Material" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterMaterial, onChange: (e) => setFilterMaterial(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Materials" }),
-            materials.map((m) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: m, children: m }, m))
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "From" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "date", value: startDate, onChange: (e) => setStartDate(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "To" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "date", value: endDate, onChange: (e) => setEndDate(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none" })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6 pb-24", children: isLoading && onlineOrders.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "col-span-full py-24 text-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-blue-600 font-black uppercase tracking-widest text-sm", children: "Accessing Cloud Storage..." })
-    ] }) : filteredOrders.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "col-span-full py-24 text-center bg-white rounded-[3rem] border-2 border-dashed border-gray-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-300 font-black text-xl italic uppercase tracking-widest", children: "No Matches Found" }) }) : filteredOrders.map((order) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white p-6 rounded-[2.5rem] shadow-sm border border-gray-50 flex flex-col hover:shadow-2xl hover:shadow-indigo-100/40 transition-all duration-500 group relative overflow-hidden", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between items-start mb-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2 mb-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[9px] font-black uppercase tracking-widest bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-full", children: order.customerCity }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border ${getStatusColor(order.status)}`, children: order.status }),
-            order["SALES ORDER"] && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[9px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full border border-emerald-100 shadow-sm", children: [
-              "SO: ",
-              order["SALES ORDER"]
-            ] }),
-            order["GC L/R No"] && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[9px] font-black uppercase tracking-widest bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full border border-blue-100", children: [
-              "LR: ",
-              order["GC L/R No"]
-            ] })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-2xl font-black text-gray-900 leading-none group-hover:text-indigo-600 transition-colors", children: order.customerName })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `${mode === StorageMode.ONLINE ? "bg-blue-600 shadow-blue-100" : "bg-indigo-600 shadow-indigo-100"} rounded-2xl p-4 min-w-[70px] text-center shadow-lg transform group-hover:scale-110 transition-transform duration-500`, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[10px] opacity-70 text-white font-black uppercase tracking-tighter", children: "Qty" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-2xl font-black text-white leading-none mt-1", children: order["ITEM QTY"] })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-4 mb-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "col-span-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1.5 ml-1", children: "Material Details" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-bold text-gray-700 bg-gray-50 border border-gray-100 px-4 py-2.5 rounded-2xl", children: order["MATERIAL"] })
-        ] }),
-        order["Truck No"] && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1.5 ml-1", children: "Truck" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-black text-indigo-600 truncate", children: order["Truck No"] })
-        ] }),
-        order["Invoice Number"] && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1.5 ml-1", children: "Invoice" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-black text-blue-600 truncate", children: order["Invoice Number"] })
-        ] })
-      ] }),
-      order.note && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[10px] font-black text-indigo-400 uppercase tracking-widest block mb-1.5 ml-1 flex items-center gap-1.5", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3 h-3", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" }) }),
-          "Operational Note"
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium text-gray-600 bg-indigo-50/30 border border-indigo-100/50 px-4 py-2.5 rounded-2xl italic", children: order.note })
-      ] }),
-      order.attachments && order.attachments.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-5", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-2.5 overflow-x-auto pb-2 no-scrollbar", children: order.attachments.map((src, idx) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          onClick: () => setGalleryState({ images: order.attachments, index: idx }),
-          className: "relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-white shadow-md flex-shrink-0 group/img hover:scale-105 transition-all",
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src, className: "w-full h-full object-cover", alt: "attachment", loading: "lazy" })
-        },
-        idx
-      )) }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-auto pt-4 border-t border-gray-50 flex items-center justify-between", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[10px] font-black text-gray-300 uppercase tracking-widest flex items-center gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3 h-3", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" }) }),
-          new Date(order["SO DATE"]).toLocaleDateString()
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => onEdit(order.id), className: "p-3 bg-gray-50 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all shadow-sm hover:shadow-indigo-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2.5, d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }) }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => handleDelete(order), className: "p-3 bg-gray-50 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all shadow-sm hover:shadow-red-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2.5, d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" }) }) })
-        ] })
-      ] })
-    ] }, order.uuid)) }),
-    galleryState && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-[200] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-300", onClick: () => setGalleryState(null), children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full max-w-4xl flex flex-col items-center gap-6", onClick: (e) => e.stopPropagation(), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: galleryState.images[galleryState.index], className: "max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl animate-in zoom-in-95 duration-300", alt: "Proof" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "button",
           {
-            onClick: () => setGalleryState({ ...galleryState, index: (galleryState.index - 1 + galleryState.images.length) % galleryState.images.length }),
-            className: "p-4 bg-white/10 text-white rounded-full border border-white/20 hover:bg-white/20 transition-all",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-6 h-6", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M15 19l-7-7 7-7" }) })
+            onClick: () => setIsFilterExpanded(!isFilterExpanded),
+            className: `px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider border flex items-center gap-1.5 transition-colors ${isFilterExpanded || hasActiveFilters ? "bg-emerald-700 text-white border-emerald-700" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"}`,
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3.5 h-3.5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" }) }),
+              "Filters",
+              hasActiveFilters && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-amber-300" })
+            ]
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setGalleryState(null), className: "px-10 py-4 bg-white text-gray-900 rounded-full font-black uppercase tracking-widest text-xs hover:bg-gray-100 transition-all shadow-xl", children: "Close Viewer" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
-            onClick: () => setGalleryState({ ...galleryState, index: (galleryState.index + 1) % galleryState.images.length }),
-            className: "p-4 bg-white/10 text-white rounded-full border border-white/20 hover:bg-white/20 transition-all",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-6 h-6", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M9 5l7 7-7 7" }) })
+            onClick: () => setShowAllColumns((v) => !v),
+            className: `px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider border transition-colors ${showAllColumns ? "bg-gray-100 text-gray-800 border-gray-300 hover:bg-gray-200" : "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"}`,
+            title: "Switch between Key Dispatch Columns and All Columns",
+            children: showAllColumns ? "All Columns" : "Key Columns"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            onClick: handleExportSheet,
+            className: "px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider border border-emerald-700 bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-1.5",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3.5 h-3.5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" }) }),
+              "Export CSV"
+            ]
+          }
+        ),
+        mode === StorageMode.ONLINE && /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: fetchOnline,
+            disabled: isLoading,
+            className: "p-2 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50 border border-blue-200",
+            title: "Refresh from Cloud",
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "svg",
+              {
+                className: `w-4 h-4 ${isLoading ? "animate-spin" : ""}`,
+                fill: "none",
+                viewBox: "0 0 24 24",
+                stroke: "currentColor",
+                strokeWidth: 2.5,
+                children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" })
+              }
+            )
+          }
+        )
+      ] }),
+      isFilterExpanded && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-2 pt-3 border-t border-gray-100", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "Ship to Party" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "select",
+            {
+              value: filterCustomer,
+              onChange: (e) => setFilterCustomer(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Parties" }),
+                customers.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "Status" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "select",
+            {
+              value: filterStatus,
+              onChange: (e) => setFilterStatus(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Statuses" }),
+                STATUS_OPTIONS$1.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: s, children: s }, s))
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "Destination" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "select",
+            {
+              value: filterCity,
+              onChange: (e) => setFilterCity(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Destinations" }),
+                cities.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "Material" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "select",
+            {
+              value: filterMaterial,
+              onChange: (e) => setFilterMaterial(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Materials" }),
+                materials.map((m) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: m, children: m }, m))
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "SO Date From" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              type: "date",
+              value: startDate,
+              onChange: (e) => setStartDate(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-bold text-gray-500 uppercase mb-1", children: "SO Date To" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              type: "date",
+              value: endDate,
+              onChange: (e) => setEndDate(e.target.value),
+              className: "px-2 py-1.5 bg-gray-50 border border-gray-200 rounded text-[11px] font-medium outline-none focus:ring-1 focus:ring-emerald-600"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-col justify-end", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: clearFilters,
+            className: "px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded text-[11px] font-bold uppercase tracking-wider border border-gray-200 transition-colors",
+            children: "Reset All"
+          }
+        ) })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        className: "bg-white border border-gray-300 rounded-lg shadow-sm overflow-hidden flex flex-col focus:outline-none",
+        tabIndex: 0,
+        onKeyDown: handleGridKeyDown,
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center border-b border-gray-300 bg-[#f8f9fa] text-xs min-h-[34px]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-[74px] px-2 py-1.5 font-mono font-bold text-gray-800 text-center border-r border-gray-300 bg-white flex-shrink-0 select-none", children: activeCellInfo ? activeCellInfo.coord : "A1" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-2.5 py-1.5 border-r border-gray-300 text-emerald-700 font-serif italic font-bold select-none flex-shrink-0", children: "fx" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-1 px-3 py-1.5 text-gray-800 truncate font-medium min-w-0", children: activeCellInfo ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-gray-400 font-semibold mr-2", children: [
+                "[",
+                activeCellInfo.label,
+                "]"
+              ] }),
+              activeCellInfo.value || /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-300 italic", children: "(empty)" })
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-400 text-[11px]", children: "Click any cell to inspect full value · Use arrow keys to move · Double-click a row to edit" }) }),
+            (activeCellInfo == null ? void 0 : activeCellInfo.value) && /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: handleCopyActiveValue,
+                className: "px-3 py-1.5 border-l border-gray-300 text-[10px] font-bold uppercase tracking-wider text-emerald-700 hover:bg-emerald-50 transition-colors flex-shrink-0",
+                children: copiedNotice ? "Copied" : "Copy"
+              }
+            ),
+            mode === StorageMode.ONLINE && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "div",
+              {
+                className: `px-2.5 py-1.5 border-l border-gray-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 flex-shrink-0 ${isRealtimeActive ? "text-blue-700 bg-blue-50/60" : "text-red-600 bg-red-50/60"}`,
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "span",
+                    {
+                      className: `w-1.5 h-1.5 rounded-full ${isRealtimeActive ? "bg-blue-600 animate-pulse" : "bg-red-500"}`
+                    }
+                  ),
+                  isRealtimeActive ? "Live" : "Offline"
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-auto max-h-[65vh] relative", children: isLoading && onlineOrders.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "py-20 text-center", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-emerald-700 font-bold uppercase tracking-widest text-xs", children: "Loading Sheet Data..." })
+          ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "border-collapse w-max min-w-full text-[12px] leading-tight", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("thead", { className: "sticky top-0 z-20 select-none", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "bg-[#f3f4f6]", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "sticky left-0 z-30 w-[44px] min-w-[44px] h-[22px] bg-[#e5e7eb] border-r border-b border-gray-300 text-[10px] text-gray-500 font-semibold" }),
+                visibleColumns.map((col, colIdx) => {
+                  const isColActive = (activeCell == null ? void 0 : activeCell.col) === colIdx;
+                  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "th",
+                    {
+                      style: { minWidth: col.width, width: col.width },
+                      className: `h-[22px] border-r border-b border-gray-300 text-[10px] font-bold text-center transition-colors ${isColActive ? "bg-emerald-100 text-emerald-800 border-b-emerald-600" : "bg-[#f3f4f6] text-gray-500"}`,
+                      children: toExcelColLetter(colIdx)
+                    },
+                    `letter-${col.key}`
+                  );
+                }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "sticky right-0 z-30 w-[76px] min-w-[76px] h-[22px] bg-[#f3f4f6] border-l border-b border-gray-300 text-[10px] font-bold text-gray-500 text-center", children: toExcelColLetter(visibleColumns.length) })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "bg-[#f8f9fa]", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "sticky left-0 z-30 w-[44px] min-w-[44px] px-1 py-2 bg-[#e5e7eb] border-r border-b-2 border-gray-300 text-[10px] font-bold text-gray-600 text-center", children: "#" }),
+                visibleColumns.map((col, colIdx) => {
+                  const isSorted = sortConfig.key === col.key;
+                  const isColActive = (activeCell == null ? void 0 : activeCell.col) === colIdx;
+                  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "th",
+                    {
+                      onClick: () => handleSort(col.key),
+                      style: { minWidth: col.width, width: col.width },
+                      className: `px-2.5 py-2 border-r border-b-2 border-gray-300 text-[11px] font-bold cursor-pointer hover:bg-emerald-50/70 transition-colors whitespace-nowrap ${col.align === "right" ? "text-right" : col.align === "center" ? "text-center" : "text-left"} ${isColActive ? "bg-emerald-50 text-emerald-900" : "text-gray-700 bg-[#f8f9fa]"}`,
+                      title: `Sort by ${col.label}`,
+                      children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                        "div",
+                        {
+                          className: `flex items-center gap-1 ${col.align === "right" ? "justify-end" : col.align === "center" ? "justify-center" : "justify-between"}`,
+                          children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate", children: col.label }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `text-[9px] ${isSorted ? "text-emerald-700" : "text-gray-300"}`, children: isSorted ? sortConfig.dir === "asc" ? "▲" : "▼" : "⇅" })
+                          ]
+                        }
+                      )
+                    },
+                    col.key
+                  );
+                }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "sticky right-0 z-30 w-[76px] min-w-[76px] px-2 py-2 bg-[#f8f9fa] border-l border-b-2 border-gray-300 text-[11px] font-bold text-gray-700 text-center", children: "Actions" })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: filteredAndSortedOrders.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("tr", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "td",
+              {
+                colSpan: visibleColumns.length + 2,
+                className: "py-16 text-center text-gray-400 font-bold uppercase tracking-widest text-xs border-b border-gray-200",
+                children: "No matching rows found"
+              }
+            ) }) : filteredAndSortedOrders.map((order, rowIdx) => {
+              const isRowActive = (activeCell == null ? void 0 : activeCell.row) === rowIdx;
+              return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "tr",
+                {
+                  onDoubleClick: () => order.id !== void 0 && onEdit(order.id),
+                  className: `${rowIdx % 2 === 1 ? "bg-[#fafbfc]" : "bg-white"} hover:bg-emerald-50/40 transition-colors`,
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "td",
+                      {
+                        onClick: () => setActiveCell({ row: rowIdx, col: 0 }),
+                        className: `sticky left-0 z-10 w-[44px] min-w-[44px] px-1 py-1.5 border-r border-b border-gray-300 text-[10px] font-mono text-center select-none cursor-pointer ${isRowActive ? "bg-emerald-100 text-emerald-900 font-bold border-r-emerald-600" : "bg-[#f3f4f6] text-gray-500 font-medium"}`,
+                        children: rowIdx + 1
+                      }
+                    ),
+                    visibleColumns.map((col, colIdx) => {
+                      const isCellActive = (activeCell == null ? void 0 : activeCell.row) === rowIdx && (activeCell == null ? void 0 : activeCell.col) === colIdx;
+                      const raw = col.getValue(order);
+                      return /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        "td",
+                        {
+                          onClick: () => setActiveCell({ row: rowIdx, col: colIdx }),
+                          style: { maxWidth: col.width },
+                          className: `px-2 py-1.5 border-r border-b border-gray-200 truncate cursor-cell select-text ${col.align === "right" ? "text-right font-mono tabular-nums" : col.align === "center" ? "text-center" : "text-left"} ${isCellActive ? "ring-2 ring-inset ring-emerald-600 bg-emerald-50/60 relative z-[1]" : ""} ${col.key === "shipToPartyName" ? "font-semibold text-gray-900" : "text-gray-800"}`,
+                          children: col.type === "status" ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "span",
+                            {
+                              className: `inline-block px-2 py-0.5 text-[10px] font-bold rounded border ${getStatusBadgeStyle(
+                                String(raw)
+                              )}`,
+                              children: raw || "—"
+                            }
+                          ) : col.type === "number" ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: formatNumberCell(raw) }) : col.type === "attachments" ? order.attachments && order.attachments.length > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "button",
+                            {
+                              type: "button",
+                              onClick: (e) => {
+                                e.stopPropagation();
+                                setGalleryState({ images: order.attachments, index: 0 });
+                              },
+                              className: "px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-[10px] font-bold transition-colors",
+                              children: [
+                                order.attachments.length,
+                                " img"
+                              ]
+                            }
+                          ) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-300", children: "—" }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: raw })
+                        },
+                        `${order.id ?? rowIdx}-${col.key}`
+                      );
+                    }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "td",
+                      {
+                        className: `sticky right-0 z-10 w-[76px] min-w-[76px] px-1.5 py-1 border-l border-b border-gray-300 text-center ${rowIdx % 2 === 1 ? "bg-[#f8f9fb]" : "bg-white"}`,
+                        children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-center gap-1", children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "button",
+                            {
+                              type: "button",
+                              onClick: () => order.id !== void 0 && onEdit(order.id),
+                              className: "p-1 text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 rounded transition-colors",
+                              title: "Edit Row",
+                              children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3.5 h-3.5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }) })
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "button",
+                            {
+                              type: "button",
+                              onClick: () => setDeleteTarget(order),
+                              className: "p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors",
+                              title: "Delete Row",
+                              children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3.5 h-3.5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" }) })
+                            }
+                          )
+                        ] })
+                      }
+                    )
+                  ]
+                },
+                order.id ?? `row-${rowIdx}`
+              );
+            }) })
+          ] }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#f3f4f6] border-t border-gray-300 text-[11px] font-semibold text-gray-700", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-3 py-0.5 bg-white border border-gray-300 border-t-2 border-t-emerald-600 rounded-b text-emerald-800 font-bold text-[10px] uppercase tracking-wider shadow-xs -mt-2 pt-1", children: [
+              "Sheet1: Orders (",
+              filteredAndSortedOrders.length,
+              filteredAndSortedOrders.length !== activeOrders.length ? ` / ${activeOrders.length}` : "",
+              ")"
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-4 font-mono tabular-nums text-[11px]", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500 font-sans font-semibold mr-1", children: "ITEM QTY:" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-900 font-bold", children: totals.itemQty.toLocaleString("en-IN") })
+              ] }),
+              showAllColumns && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500 font-sans font-semibold mr-1", children: "DEL QTY:" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-900 font-bold", children: totals.delQty.toLocaleString("en-IN") })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500 font-sans font-semibold mr-1", children: "VALUE:" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-emerald-800 font-bold", children: totals.value.toLocaleString("en-IN") })
+                ] })
+              ] })
+            ] })
+          ] })
+        ]
+      }
+    ),
+    deleteTarget && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-base font-bold text-gray-900", children: "Delete Order Row?" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-gray-600", children: [
+        "Delete record for",
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-gray-900", children: getPartyName(deleteTarget) || deleteTarget["SALES ORDER"] || "this order" }),
+        deleteTarget["SALES ORDER"] ? ` (SO: ${deleteTarget["SALES ORDER"]})` : "",
+        "? This cannot be undone."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-end gap-2 pt-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => setDeleteTarget(null),
+            disabled: isDeleting,
+            className: "px-4 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg",
+            children: "Cancel"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: confirmDelete,
+            disabled: isDeleting,
+            className: "px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg disabled:opacity-50",
+            children: isDeleting ? "Deleting..." : "Delete"
           }
         )
       ] })
-    ] }) })
+    ] }) }),
+    galleryState && /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        className: "fixed inset-0 z-[200] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-300",
+        onClick: () => setGalleryState(null),
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "relative w-full max-w-4xl flex flex-col items-center gap-6",
+            onClick: (e) => e.stopPropagation(),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "img",
+                {
+                  src: galleryState.images[galleryState.index],
+                  className: "max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl animate-in zoom-in-95 duration-300",
+                  alt: "Proof"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-4", children: [
+                galleryState.images.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => setGalleryState({
+                      ...galleryState,
+                      index: (galleryState.index - 1 + galleryState.images.length) % galleryState.images.length
+                    }),
+                    className: "p-4 bg-white/10 text-white rounded-full border border-white/20 hover:bg-white/20 transition-all",
+                    children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-6 h-6", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M15 19l-7-7 7-7" }) })
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => setGalleryState(null),
+                    className: "px-10 py-4 bg-white text-gray-900 rounded-full font-black uppercase tracking-widest text-xs hover:bg-gray-100 transition-all shadow-xl",
+                    children: "Close Viewer"
+                  }
+                ),
+                galleryState.images.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => setGalleryState({
+                      ...galleryState,
+                      index: (galleryState.index + 1) % galleryState.images.length
+                    }),
+                    className: "p-4 bg-white/10 text-white rounded-full border border-white/20 hover:bg-white/20 transition-all",
+                    children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-6 h-6", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M9 5l7 7-7 7" }) })
+                  }
+                )
+              ] })
+            ]
+          }
+        )
+      }
+    )
   ] });
 };
-const STATUS_OPTIONS = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+const STATUS_OPTIONS = ["Pending", "Processing", "Ready", "Shipped", "Delivered", "Cancelled"];
 const Summary = ({ mode }) => {
   const [filterCity, setFilterCity] = reactExports.useState("");
   const [filterCustomer, setFilterCustomer] = reactExports.useState("");
@@ -13002,26 +14159,28 @@ const Summary = ({ mode }) => {
     }
   }, [mode]);
   const activeOrders = mode === StorageMode.OFFLINE ? localOrders || [] : onlineOrders;
+  const getPartyName2 = (o) => String(o["Ship to Party Name"] || o.customerName || o["Ship To Party"] || "").trim();
+  const getDestination2 = (o) => String(o["Ship to Party Destination"] || o.customerCity || "").trim();
   const filteredOrders = reactExports.useMemo(() => {
+    const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
+    const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
     return activeOrders.filter((o) => {
-      const cityMatch = !filterCity || (o.customerCity || "").trim() === filterCity;
-      const customerMatch = !filterCustomer || (o.customerName || "").trim() === filterCustomer;
-      const materialMatch = !filterMaterial || (o["MATERIAL"] || "").trim() === filterMaterial;
+      const cityMatch = !filterCity || getDestination2(o) === filterCity;
+      const customerMatch = !filterCustomer || getPartyName2(o) === filterCustomer;
+      const materialMatch = !filterMaterial || String(o["MATERIAL"] ?? "").trim() === filterMaterial;
       const statusMatch = !filterStatus || o.status === filterStatus;
-      const orderDate = new Date(o["SO DATE"]).setHours(0, 0, 0, 0);
-      const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
-      const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
-      const matchesStart = !start || orderDate >= start;
-      const matchesEnd = !end || orderDate <= end;
+      const orderDate = o["SO DATE"] ? new Date(o["SO DATE"]).setHours(0, 0, 0, 0) : NaN;
+      const matchesStart = !start || !isNaN(orderDate) && orderDate >= start;
+      const matchesEnd = !end || !isNaN(orderDate) && orderDate <= end;
       return cityMatch && customerMatch && materialMatch && statusMatch && matchesStart && matchesEnd;
     });
   }, [activeOrders, filterCity, filterCustomer, filterMaterial, filterStatus, startDate, endDate]);
   const summaryData = reactExports.useMemo(() => {
     const groups = {};
     filteredOrders.forEach((o) => {
-      const cCity = (o.customerCity || "").trim();
-      const cName = (o.customerName || "").trim();
-      const cMat = (o["MATERIAL"] || "").trim();
+      const cCity = getDestination2(o);
+      const cName = getPartyName2(o);
+      const cMat = String(o["MATERIAL"] ?? "").trim();
       const key = `${cCity}|${cName}|${cMat}`;
       if (!groups[key]) {
         groups[key] = {
@@ -13033,20 +14192,20 @@ const Summary = ({ mode }) => {
         };
       }
       groups[key].orderCount += 1;
-      groups[key].totalQty += o["ITEM QTY"];
+      groups[key].totalQty += Number(o["ITEM QTY"]) || 0;
     });
     return Object.values(groups).sort((a, b) => b.totalQty - a.totalQty);
   }, [filteredOrders]);
   const stats = reactExports.useMemo(() => {
     return {
       totalOrders: filteredOrders.length,
-      totalQty: filteredOrders.reduce((sum, o) => sum + o["ITEM QTY"], 0),
-      uniqueCustomers: new Set(filteredOrders.map((o) => (o.customerName || "").trim())).size
+      totalQty: filteredOrders.reduce((sum, o) => sum + (Number(o["ITEM QTY"]) || 0), 0),
+      uniqueCustomers: new Set(filteredOrders.map(getPartyName2).filter(Boolean)).size
     };
   }, [filteredOrders]);
-  const cities = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o.customerCity || "").trim()))).sort(), [activeOrders]);
-  const customers = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o.customerName || "").trim()))).sort(), [activeOrders]);
-  const materials = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => (o["MATERIAL"] || "").trim()))).sort(), [activeOrders]);
+  const cities = reactExports.useMemo(() => Array.from(new Set(activeOrders.map(getDestination2).filter(Boolean))).sort(), [activeOrders]);
+  const customers = reactExports.useMemo(() => Array.from(new Set(activeOrders.map(getPartyName2).filter(Boolean))).sort(), [activeOrders]);
+  const materials = reactExports.useMemo(() => Array.from(new Set(activeOrders.map((o) => String(o["MATERIAL"] ?? "").trim()).filter(Boolean))).sort(), [activeOrders]);
   const hasActiveFilters = filterCity || filterCustomer || filterMaterial || filterStatus || startDate || endDate;
   if (isLoading && onlineOrders.length === 0) return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-12 text-center text-blue-600 font-black animate-pulse", children: "Calculating Cloud Realtime Stats..." });
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6 animate-in fade-in duration-500", children: [
@@ -13064,7 +14223,7 @@ const Summary = ({ mode }) => {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: `text-xl md:text-3xl font-black leading-none ${mode === StorageMode.ONLINE ? "text-blue-600" : "text-indigo-600"}`, children: stats.totalQty >= 1e6 ? (stats.totalQty / 1e6).toFixed(1) + "M" : stats.totalQty.toLocaleString() })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white p-3 md:p-5 rounded-2xl md:rounded-3xl shadow-sm border border-gray-50 transition-all hover:shadow-lg flex flex-col justify-center", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 md:mb-1", children: "Clients" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 md:mb-1", children: "Parties" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: `text-xl md:text-3xl font-black leading-none ${mode === StorageMode.ONLINE ? "text-blue-600" : "text-indigo-600"}`, children: stats.uniqueCustomers })
       ] })
     ] }),
@@ -13100,9 +14259,9 @@ const Summary = ({ mode }) => {
       ] }),
       isFilterExpanded && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 lg:grid-cols-6 gap-3 pt-4 border-t border-gray-50 animate-in slide-in-from-top-4 duration-300", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Customer" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Ship to Party" }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterCustomer, onChange: (e) => setFilterCustomer(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Clients" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Parties" }),
             customers.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
           ] })
         ] }),
@@ -13114,9 +14273,9 @@ const Summary = ({ mode }) => {
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Location" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest", children: "Destination" }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("select", { value: filterCity, onChange: (e) => setFilterCity(e.target.value), className: "px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Cities" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: "All Destinations" }),
             cities.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c }, c))
           ] })
         ] }),
@@ -13139,8 +14298,8 @@ const Summary = ({ mode }) => {
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-white p-6 rounded-[2.5rem] shadow-xl shadow-gray-200/30 border border-gray-100 overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-left", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-gray-50", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400", children: "Location" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400", children: "Customer" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400", children: "Destination" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400", children: "Ship to Party" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center", children: "Material" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center", children: "Orders" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right", children: "Qty" })
@@ -13155,8996 +14314,6 @@ const Summary = ({ mode }) => {
     ] }) }) })
   ] });
 };
-const getShipments = async (mode) => {
-  if (mode === StorageMode.OFFLINE) {
-    return await db.shipments.toArray();
-  } else {
-    const supabase2 = initSupabase();
-    if (!supabase2) return [];
-    const { data, error } = await supabase2.from("shipments").select("*").order("dispatchDate", { ascending: false });
-    if (error) throw error;
-    return data || [];
-  }
-};
-const saveShipment = async (mode, shipment) => {
-  if (mode === StorageMode.OFFLINE) {
-    await db.shipments.put(shipment);
-  } else {
-    const supabase2 = initSupabase();
-    if (!supabase2) throw new Error("Supabase not initialized");
-    const { error } = await supabase2.from("shipments").upsert(shipment);
-    if (error) throw error;
-  }
-};
-const deleteShipment = async (mode, id2, uuid) => {
-  if (mode === StorageMode.OFFLINE) {
-    await db.shipments.delete(id2);
-  } else {
-    const supabase2 = initSupabase();
-    if (!supabase2) throw new Error("Supabase not initialized");
-    const { error } = await supabase2.from("shipments").delete().eq("uuid", uuid);
-    if (error) throw error;
-  }
-};
-const formatDateToCustom = (timestamp) => {
-  if (!timestamp) return "";
-  const d = new Date(isNaN(timestamp) ? timestamp : Number(timestamp));
-  if (isNaN(d.getTime())) return String(timestamp);
-  const day = String(d.getDate()).padStart(2, "0");
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${day}.${month}.${year}`;
-};
-const exportToCSV = (data, filename) => {
-  if (typeof Papa === "undefined") {
-    alert("CSV Library (PapaParse) is not available. Please check your internet connection.");
-    return;
-  }
-  const processedData = data.map((item) => {
-    const newItem = { ...item };
-    const dateFields = [
-      "SO DATE",
-      "INV DATE",
-      "DEL DATE",
-      "LR Date",
-      "createdAt",
-      "updatedAt",
-      "so_date",
-      "inv_date",
-      "del_date",
-      "lr_date",
-      "created_at",
-      "updated_at"
-    ];
-    dateFields.forEach((field) => {
-      if (newItem[field]) {
-        newItem[field] = formatDateToCustom(newItem[field]);
-      }
-    });
-    if (newItem.attachments && Array.isArray(newItem.attachments)) {
-      newItem.attachments = JSON.stringify(newItem.attachments);
-    }
-    if (newItem.orderUuids && Array.isArray(newItem.orderUuids)) {
-      newItem.orderUuids = JSON.stringify(newItem.orderUuids);
-    }
-    return newItem;
-  });
-  try {
-    const csv = Papa.unparse(processedData);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", filename);
-    link.style.visibility = "hidden";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 100);
-  } catch (error) {
-    console.error("Export error:", error);
-    alert("Error generating CSV.");
-  }
-};
-const parseCSV = (file, hasHeader = true) => {
-  return new Promise((resolve, reject) => {
-    if (typeof Papa === "undefined") {
-      reject(new Error("PapaParse not loaded"));
-      return;
-    }
-    Papa.parse(file, {
-      header: hasHeader,
-      dynamicTyping: true,
-      skipEmptyLines: true,
-      complete: (results) => resolve(results.data),
-      error: (error) => reject(error)
-    });
-  });
-};
-function ArchiveBoxIcon$1({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-  }));
-}
-const ForwardRef$8 = /* @__PURE__ */ reactExports.forwardRef(ArchiveBoxIcon$1);
-function ArrowDownTrayIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
-  }));
-}
-const ForwardRef$7 = /* @__PURE__ */ reactExports.forwardRef(ArrowDownTrayIcon);
-function ChevronRightIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "m8.25 4.5 7.5 7.5-7.5 7.5"
-  }));
-}
-const ForwardRef$6 = /* @__PURE__ */ reactExports.forwardRef(ChevronRightIcon);
-function DocumentDuplicateIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"
-  }));
-}
-const ForwardRef$5 = /* @__PURE__ */ reactExports.forwardRef(DocumentDuplicateIcon);
-function MagnifyingGlassIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-  }));
-}
-const ForwardRef$4 = /* @__PURE__ */ reactExports.forwardRef(MagnifyingGlassIcon);
-function PlusIcon$1({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M12 4.5v15m7.5-7.5h-15"
-  }));
-}
-const ForwardRef$3 = /* @__PURE__ */ reactExports.forwardRef(PlusIcon$1);
-function PrinterIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z"
-  }));
-}
-const ForwardRef$2 = /* @__PURE__ */ reactExports.forwardRef(PrinterIcon);
-function TrashIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
-  }));
-}
-const ForwardRef$1 = /* @__PURE__ */ reactExports.forwardRef(TrashIcon);
-function XMarkIcon({
-  title,
-  titleId,
-  ...props
-}, svgRef) {
-  return /* @__PURE__ */ reactExports.createElement("svg", Object.assign({
-    xmlns: "http://www.w3.org/2000/svg",
-    fill: "none",
-    viewBox: "0 0 24 24",
-    strokeWidth: 1.5,
-    stroke: "currentColor",
-    "aria-hidden": "true",
-    "data-slot": "icon",
-    ref: svgRef,
-    "aria-labelledby": titleId
-  }, props), title ? /* @__PURE__ */ reactExports.createElement("title", {
-    id: titleId
-  }, title) : null, /* @__PURE__ */ reactExports.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M6 18 18 6M6 6l12 12"
-  }));
-}
-const ForwardRef = /* @__PURE__ */ reactExports.forwardRef(XMarkIcon);
-const LayoutGroupContext = reactExports.createContext({});
-function useConstant(init) {
-  const ref = reactExports.useRef(null);
-  if (ref.current === null) {
-    ref.current = init();
-  }
-  return ref.current;
-}
-const isBrowser$1 = typeof window !== "undefined";
-const useIsomorphicLayoutEffect = isBrowser$1 ? reactExports.useLayoutEffect : reactExports.useEffect;
-const PresenceContext = /* @__PURE__ */ reactExports.createContext(null);
-function addUniqueItem(arr, item) {
-  if (arr.indexOf(item) === -1)
-    arr.push(item);
-}
-function removeItem(arr, item) {
-  const index2 = arr.indexOf(item);
-  if (index2 > -1)
-    arr.splice(index2, 1);
-}
-const clamp = (min, max, v) => {
-  if (v > max)
-    return max;
-  if (v < min)
-    return min;
-  return v;
-};
-let invariant = () => {
-};
-const MotionGlobalConfig = {};
-const isNumericalString = (v) => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(v);
-function isObject(value) {
-  return typeof value === "object" && value !== null;
-}
-const isZeroValueString = (v) => /^0[^.\s]+$/u.test(v);
-// @__NO_SIDE_EFFECTS__
-function memo(callback) {
-  let result;
-  return () => {
-    if (result === void 0)
-      result = callback();
-    return result;
-  };
-}
-const noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
-const combineFunctions = (a, b) => (v) => b(a(v));
-const pipe = (...transformers) => transformers.reduce(combineFunctions);
-const progress = /* @__NO_SIDE_EFFECTS__ */ (from, to, value) => {
-  const toFromDifference = to - from;
-  return toFromDifference === 0 ? 1 : (value - from) / toFromDifference;
-};
-class SubscriptionManager {
-  constructor() {
-    this.subscriptions = [];
-  }
-  add(handler) {
-    addUniqueItem(this.subscriptions, handler);
-    return () => removeItem(this.subscriptions, handler);
-  }
-  notify(a, b, c) {
-    const numSubscriptions = this.subscriptions.length;
-    if (!numSubscriptions)
-      return;
-    if (numSubscriptions === 1) {
-      this.subscriptions[0](a, b, c);
-    } else {
-      for (let i = 0; i < numSubscriptions; i++) {
-        const handler = this.subscriptions[i];
-        handler && handler(a, b, c);
-      }
-    }
-  }
-  getSize() {
-    return this.subscriptions.length;
-  }
-  clear() {
-    this.subscriptions.length = 0;
-  }
-}
-const secondsToMilliseconds = /* @__NO_SIDE_EFFECTS__ */ (seconds) => seconds * 1e3;
-const millisecondsToSeconds = /* @__NO_SIDE_EFFECTS__ */ (milliseconds) => milliseconds / 1e3;
-function velocityPerSecond(velocity, frameDuration) {
-  return frameDuration ? velocity * (1e3 / frameDuration) : 0;
-}
-const calcBezier = (t, a1, a2) => (((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t + 3 * a1) * t;
-const subdivisionPrecision = 1e-7;
-const subdivisionMaxIterations = 12;
-function binarySubdivide(x, lowerBound, upperBound, mX1, mX2) {
-  let currentX;
-  let currentT;
-  let i = 0;
-  do {
-    currentT = lowerBound + (upperBound - lowerBound) / 2;
-    currentX = calcBezier(currentT, mX1, mX2) - x;
-    if (currentX > 0) {
-      upperBound = currentT;
-    } else {
-      lowerBound = currentT;
-    }
-  } while (Math.abs(currentX) > subdivisionPrecision && ++i < subdivisionMaxIterations);
-  return currentT;
-}
-function cubicBezier(mX1, mY1, mX2, mY2) {
-  if (mX1 === mY1 && mX2 === mY2)
-    return noop;
-  const getTForX = (aX) => binarySubdivide(aX, 0, 1, mX1, mX2);
-  return (t) => t === 0 || t === 1 ? t : calcBezier(getTForX(t), mY1, mY2);
-}
-const mirrorEasing = (easing) => (p) => p <= 0.5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
-const reverseEasing = (easing) => (p) => 1 - easing(1 - p);
-const backOut = /* @__PURE__ */ cubicBezier(0.33, 1.53, 0.69, 0.99);
-const backIn = /* @__PURE__ */ reverseEasing(backOut);
-const backInOut = /* @__PURE__ */ mirrorEasing(backIn);
-const anticipate = (p) => p >= 1 ? 1 : (p *= 2) < 1 ? 0.5 * backIn(p) : 0.5 * (2 - Math.pow(2, -10 * (p - 1)));
-const circIn = (p) => 1 - Math.sin(Math.acos(p));
-const circOut = reverseEasing(circIn);
-const circInOut = mirrorEasing(circIn);
-const easeIn = /* @__PURE__ */ cubicBezier(0.42, 0, 1, 1);
-const easeOut = /* @__PURE__ */ cubicBezier(0, 0, 0.58, 1);
-const easeInOut = /* @__PURE__ */ cubicBezier(0.42, 0, 0.58, 1);
-const isEasingArray = (ease2) => {
-  return Array.isArray(ease2) && typeof ease2[0] !== "number";
-};
-const isBezierDefinition = (easing) => Array.isArray(easing) && typeof easing[0] === "number";
-const easingLookup = {
-  linear: noop,
-  easeIn,
-  easeInOut,
-  easeOut,
-  circIn,
-  circInOut,
-  circOut,
-  backIn,
-  backInOut,
-  backOut,
-  anticipate
-};
-const isValidEasing = (easing) => {
-  return typeof easing === "string";
-};
-const easingDefinitionToFunction = (definition) => {
-  if (isBezierDefinition(definition)) {
-    invariant(definition.length === 4);
-    const [x1, y1, x2, y2] = definition;
-    return cubicBezier(x1, y1, x2, y2);
-  } else if (isValidEasing(definition)) {
-    return easingLookup[definition];
-  }
-  return definition;
-};
-const stepsOrder = [
-  "setup",
-  // Compute
-  "read",
-  // Read
-  "resolveKeyframes",
-  // Write/Read/Write/Read
-  "preUpdate",
-  // Compute
-  "update",
-  // Compute
-  "preRender",
-  // Compute
-  "render",
-  // Write
-  "postRender"
-  // Compute
-];
-function createRenderStep(runNextFrame, stepName) {
-  let thisFrame = /* @__PURE__ */ new Set();
-  let nextFrame = /* @__PURE__ */ new Set();
-  let isProcessing = false;
-  let flushNextFrame = false;
-  const toKeepAlive = /* @__PURE__ */ new WeakSet();
-  let latestFrameData = {
-    delta: 0,
-    timestamp: 0,
-    isProcessing: false
-  };
-  function triggerCallback(callback) {
-    if (toKeepAlive.has(callback)) {
-      step.schedule(callback);
-      runNextFrame();
-    }
-    callback(latestFrameData);
-  }
-  const step = {
-    /**
-     * Schedule a process to run on the next frame.
-     */
-    schedule: (callback, keepAlive = false, immediate = false) => {
-      const addToCurrentFrame = immediate && isProcessing;
-      const queue = addToCurrentFrame ? thisFrame : nextFrame;
-      if (keepAlive)
-        toKeepAlive.add(callback);
-      queue.add(callback);
-      return callback;
-    },
-    /**
-     * Cancel the provided callback from running on the next frame.
-     */
-    cancel: (callback) => {
-      nextFrame.delete(callback);
-      toKeepAlive.delete(callback);
-    },
-    /**
-     * Execute all schedule callbacks.
-     */
-    process: (frameData2) => {
-      latestFrameData = frameData2;
-      if (isProcessing) {
-        flushNextFrame = true;
-        return;
-      }
-      isProcessing = true;
-      const prevFrame = thisFrame;
-      thisFrame = nextFrame;
-      nextFrame = prevFrame;
-      thisFrame.forEach(triggerCallback);
-      thisFrame.clear();
-      isProcessing = false;
-      if (flushNextFrame) {
-        flushNextFrame = false;
-        step.process(frameData2);
-      }
-    }
-  };
-  return step;
-}
-const maxElapsed = 40;
-function createRenderBatcher(scheduleNextBatch, allowKeepAlive) {
-  let runNextFrame = false;
-  let useDefaultElapsed = true;
-  const state = {
-    delta: 0,
-    timestamp: 0,
-    isProcessing: false
-  };
-  const flagRunNextFrame = () => runNextFrame = true;
-  const steps = stepsOrder.reduce((acc, key) => {
-    acc[key] = createRenderStep(flagRunNextFrame);
-    return acc;
-  }, {});
-  const { setup, read, resolveKeyframes, preUpdate, update, preRender, render, postRender } = steps;
-  const processBatch = () => {
-    const useManualTiming = MotionGlobalConfig.useManualTiming;
-    const timestamp = useManualTiming ? state.timestamp : performance.now();
-    runNextFrame = false;
-    if (!useManualTiming) {
-      state.delta = useDefaultElapsed ? 1e3 / 60 : Math.max(Math.min(timestamp - state.timestamp, maxElapsed), 1);
-    }
-    state.timestamp = timestamp;
-    state.isProcessing = true;
-    setup.process(state);
-    read.process(state);
-    resolveKeyframes.process(state);
-    preUpdate.process(state);
-    update.process(state);
-    preRender.process(state);
-    render.process(state);
-    postRender.process(state);
-    state.isProcessing = false;
-    if (runNextFrame && allowKeepAlive) {
-      useDefaultElapsed = false;
-      scheduleNextBatch(processBatch);
-    }
-  };
-  const wake = () => {
-    runNextFrame = true;
-    useDefaultElapsed = true;
-    if (!state.isProcessing) {
-      scheduleNextBatch(processBatch);
-    }
-  };
-  const schedule = stepsOrder.reduce((acc, key) => {
-    const step = steps[key];
-    acc[key] = (process2, keepAlive = false, immediate = false) => {
-      if (!runNextFrame)
-        wake();
-      return step.schedule(process2, keepAlive, immediate);
-    };
-    return acc;
-  }, {});
-  const cancel = (process2) => {
-    for (let i = 0; i < stepsOrder.length; i++) {
-      steps[stepsOrder[i]].cancel(process2);
-    }
-  };
-  return { schedule, cancel, state, steps };
-}
-const { schedule: frame, cancel: cancelFrame, state: frameData, steps: frameSteps } = /* @__PURE__ */ createRenderBatcher(typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : noop, true);
-let now;
-function clearTime() {
-  now = void 0;
-}
-const time = {
-  now: () => {
-    if (now === void 0) {
-      time.set(frameData.isProcessing || MotionGlobalConfig.useManualTiming ? frameData.timestamp : performance.now());
-    }
-    return now;
-  },
-  set: (newTime) => {
-    now = newTime;
-    queueMicrotask(clearTime);
-  }
-};
-const checkStringStartsWith = (token) => (key) => typeof key === "string" && key.startsWith(token);
-const isCSSVariableName = /* @__PURE__ */ checkStringStartsWith("--");
-const startsAsVariableToken = /* @__PURE__ */ checkStringStartsWith("var(--");
-const isCSSVariableToken = (value) => {
-  const startsWithToken = startsAsVariableToken(value);
-  if (!startsWithToken)
-    return false;
-  return singleCssVariableRegex.test(value.split("/*")[0].trim());
-};
-const singleCssVariableRegex = /var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu;
-function containsCSSVariable(value) {
-  if (typeof value !== "string")
-    return false;
-  return value.split("/*")[0].includes("var(--");
-}
-const number = {
-  test: (v) => typeof v === "number",
-  parse: parseFloat,
-  transform: (v) => v
-};
-const alpha = {
-  ...number,
-  transform: (v) => clamp(0, 1, v)
-};
-const scale = {
-  ...number,
-  default: 1
-};
-const sanitize = (v) => Math.round(v * 1e5) / 1e5;
-const floatRegex = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
-function isNullish(v) {
-  return v == null;
-}
-const singleColorRegex = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu;
-const isColorString = (type, testProp) => (v) => {
-  return Boolean(typeof v === "string" && singleColorRegex.test(v) && v.startsWith(type) || testProp && !isNullish(v) && Object.prototype.hasOwnProperty.call(v, testProp));
-};
-const splitColor = (aName, bName, cName) => (v) => {
-  if (typeof v !== "string")
-    return v;
-  const [a, b, c, alpha2] = v.match(floatRegex);
-  return {
-    [aName]: parseFloat(a),
-    [bName]: parseFloat(b),
-    [cName]: parseFloat(c),
-    alpha: alpha2 !== void 0 ? parseFloat(alpha2) : 1
-  };
-};
-const clampRgbUnit = (v) => clamp(0, 255, v);
-const rgbUnit = {
-  ...number,
-  transform: (v) => Math.round(clampRgbUnit(v))
-};
-const rgba = {
-  test: /* @__PURE__ */ isColorString("rgb", "red"),
-  parse: /* @__PURE__ */ splitColor("red", "green", "blue"),
-  transform: ({ red, green, blue, alpha: alpha$1 = 1 }) => "rgba(" + rgbUnit.transform(red) + ", " + rgbUnit.transform(green) + ", " + rgbUnit.transform(blue) + ", " + sanitize(alpha.transform(alpha$1)) + ")"
-};
-function parseHex(v) {
-  let r = "";
-  let g = "";
-  let b = "";
-  let a = "";
-  if (v.length > 5) {
-    r = v.substring(1, 3);
-    g = v.substring(3, 5);
-    b = v.substring(5, 7);
-    a = v.substring(7, 9);
-  } else {
-    r = v.substring(1, 2);
-    g = v.substring(2, 3);
-    b = v.substring(3, 4);
-    a = v.substring(4, 5);
-    r += r;
-    g += g;
-    b += b;
-    a += a;
-  }
-  return {
-    red: parseInt(r, 16),
-    green: parseInt(g, 16),
-    blue: parseInt(b, 16),
-    alpha: a ? parseInt(a, 16) / 255 : 1
-  };
-}
-const hex = {
-  test: /* @__PURE__ */ isColorString("#"),
-  parse: parseHex,
-  transform: rgba.transform
-};
-const createUnitType = /* @__NO_SIDE_EFFECTS__ */ (unit) => ({
-  test: (v) => typeof v === "string" && v.endsWith(unit) && v.split(" ").length === 1,
-  parse: parseFloat,
-  transform: (v) => `${v}${unit}`
-});
-const degrees = /* @__PURE__ */ createUnitType("deg");
-const percent = /* @__PURE__ */ createUnitType("%");
-const px = /* @__PURE__ */ createUnitType("px");
-const vh = /* @__PURE__ */ createUnitType("vh");
-const vw = /* @__PURE__ */ createUnitType("vw");
-const progressPercentage = /* @__PURE__ */ (() => ({
-  ...percent,
-  parse: (v) => percent.parse(v) / 100,
-  transform: (v) => percent.transform(v * 100)
-}))();
-const hsla = {
-  test: /* @__PURE__ */ isColorString("hsl", "hue"),
-  parse: /* @__PURE__ */ splitColor("hue", "saturation", "lightness"),
-  transform: ({ hue, saturation, lightness, alpha: alpha$1 = 1 }) => {
-    return "hsla(" + Math.round(hue) + ", " + percent.transform(sanitize(saturation)) + ", " + percent.transform(sanitize(lightness)) + ", " + sanitize(alpha.transform(alpha$1)) + ")";
-  }
-};
-const color = {
-  test: (v) => rgba.test(v) || hex.test(v) || hsla.test(v),
-  parse: (v) => {
-    if (rgba.test(v)) {
-      return rgba.parse(v);
-    } else if (hsla.test(v)) {
-      return hsla.parse(v);
-    } else {
-      return hex.parse(v);
-    }
-  },
-  transform: (v) => {
-    return typeof v === "string" ? v : v.hasOwnProperty("red") ? rgba.transform(v) : hsla.transform(v);
-  },
-  getAnimatableNone: (v) => {
-    const parsed = color.parse(v);
-    parsed.alpha = 0;
-    return color.transform(parsed);
-  }
-};
-const colorRegex = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
-function test(v) {
-  var _a, _b;
-  return isNaN(v) && typeof v === "string" && (((_a = v.match(floatRegex)) == null ? void 0 : _a.length) || 0) + (((_b = v.match(colorRegex)) == null ? void 0 : _b.length) || 0) > 0;
-}
-const NUMBER_TOKEN = "number";
-const COLOR_TOKEN = "color";
-const VAR_TOKEN = "var";
-const VAR_FUNCTION_TOKEN = "var(";
-const SPLIT_TOKEN = "${}";
-const complexRegex = /var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;
-function analyseComplexValue(value) {
-  const originalValue = value.toString();
-  const values = [];
-  const indexes = {
-    color: [],
-    number: [],
-    var: []
-  };
-  const types = [];
-  let i = 0;
-  const tokenised = originalValue.replace(complexRegex, (parsedValue) => {
-    if (color.test(parsedValue)) {
-      indexes.color.push(i);
-      types.push(COLOR_TOKEN);
-      values.push(color.parse(parsedValue));
-    } else if (parsedValue.startsWith(VAR_FUNCTION_TOKEN)) {
-      indexes.var.push(i);
-      types.push(VAR_TOKEN);
-      values.push(parsedValue);
-    } else {
-      indexes.number.push(i);
-      types.push(NUMBER_TOKEN);
-      values.push(parseFloat(parsedValue));
-    }
-    ++i;
-    return SPLIT_TOKEN;
-  });
-  const split = tokenised.split(SPLIT_TOKEN);
-  return { values, split, indexes, types };
-}
-function parseComplexValue(v) {
-  return analyseComplexValue(v).values;
-}
-function buildTransformer({ split, types }) {
-  const numSections = split.length;
-  return (v) => {
-    let output = "";
-    for (let i = 0; i < numSections; i++) {
-      output += split[i];
-      if (v[i] !== void 0) {
-        const type = types[i];
-        if (type === NUMBER_TOKEN) {
-          output += sanitize(v[i]);
-        } else if (type === COLOR_TOKEN) {
-          output += color.transform(v[i]);
-        } else {
-          output += v[i];
-        }
-      }
-    }
-    return output;
-  };
-}
-function createTransformer(source) {
-  return buildTransformer(analyseComplexValue(source));
-}
-const convertNumbersToZero = (v) => typeof v === "number" ? 0 : color.test(v) ? color.getAnimatableNone(v) : v;
-const convertToZero = (value, splitBefore) => {
-  if (typeof value === "number") {
-    return (splitBefore == null ? void 0 : splitBefore.trim().endsWith("/")) ? value : 0;
-  }
-  return convertNumbersToZero(value);
-};
-function getAnimatableNone$1(v) {
-  const info = analyseComplexValue(v);
-  const transformer = buildTransformer(info);
-  return transformer(info.values.map((value, i) => convertToZero(value, info.split[i])));
-}
-const complex = {
-  test,
-  parse: parseComplexValue,
-  createTransformer,
-  getAnimatableNone: getAnimatableNone$1
-};
-function hueToRgb(p, q, t) {
-  if (t < 0)
-    t += 1;
-  if (t > 1)
-    t -= 1;
-  if (t < 1 / 6)
-    return p + (q - p) * 6 * t;
-  if (t < 1 / 2)
-    return q;
-  if (t < 2 / 3)
-    return p + (q - p) * (2 / 3 - t) * 6;
-  return p;
-}
-function hslaToRgba({ hue, saturation, lightness, alpha: alpha2 }) {
-  hue /= 360;
-  saturation /= 100;
-  lightness /= 100;
-  let red = 0;
-  let green = 0;
-  let blue = 0;
-  if (!saturation) {
-    red = green = blue = lightness;
-  } else {
-    const q = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
-    const p = 2 * lightness - q;
-    red = hueToRgb(p, q, hue + 1 / 3);
-    green = hueToRgb(p, q, hue);
-    blue = hueToRgb(p, q, hue - 1 / 3);
-  }
-  return {
-    red: Math.round(red * 255),
-    green: Math.round(green * 255),
-    blue: Math.round(blue * 255),
-    alpha: alpha2
-  };
-}
-function mixImmediate(a, b) {
-  return (p) => p > 0 ? b : a;
-}
-const mixNumber$1 = (from, to, progress2) => {
-  return from + (to - from) * progress2;
-};
-const mixLinearColor = (from, to, v) => {
-  const fromExpo = from * from;
-  const expo = v * (to * to - fromExpo) + fromExpo;
-  return expo < 0 ? 0 : Math.sqrt(expo);
-};
-const colorTypes = [hex, rgba, hsla];
-const getColorType = (v) => colorTypes.find((type) => type.test(v));
-function asRGBA(color2) {
-  const type = getColorType(color2);
-  if (!Boolean(type))
-    return false;
-  let model = type.parse(color2);
-  if (type === hsla) {
-    model = hslaToRgba(model);
-  }
-  return model;
-}
-const mixColor = (from, to) => {
-  const fromRGBA = asRGBA(from);
-  const toRGBA = asRGBA(to);
-  if (!fromRGBA || !toRGBA) {
-    return mixImmediate(from, to);
-  }
-  const blended = { ...fromRGBA };
-  return (v) => {
-    blended.red = mixLinearColor(fromRGBA.red, toRGBA.red, v);
-    blended.green = mixLinearColor(fromRGBA.green, toRGBA.green, v);
-    blended.blue = mixLinearColor(fromRGBA.blue, toRGBA.blue, v);
-    blended.alpha = mixNumber$1(fromRGBA.alpha, toRGBA.alpha, v);
-    return rgba.transform(blended);
-  };
-};
-const invisibleValues = /* @__PURE__ */ new Set(["none", "hidden"]);
-function mixVisibility(origin, target) {
-  if (invisibleValues.has(origin)) {
-    return (p) => p <= 0 ? origin : target;
-  } else {
-    return (p) => p >= 1 ? target : origin;
-  }
-}
-function mixNumber(a, b) {
-  return (p) => mixNumber$1(a, b, p);
-}
-function getMixer(a) {
-  if (typeof a === "number") {
-    return mixNumber;
-  } else if (typeof a === "string") {
-    return isCSSVariableToken(a) ? mixImmediate : color.test(a) ? mixColor : mixComplex;
-  } else if (Array.isArray(a)) {
-    return mixArray;
-  } else if (typeof a === "object") {
-    return color.test(a) ? mixColor : mixObject;
-  }
-  return mixImmediate;
-}
-function mixArray(a, b) {
-  const output = [...a];
-  const numValues = output.length;
-  const blendValue = a.map((v, i) => getMixer(v)(v, b[i]));
-  return (p) => {
-    for (let i = 0; i < numValues; i++) {
-      output[i] = blendValue[i](p);
-    }
-    return output;
-  };
-}
-function mixObject(a, b) {
-  const output = { ...a, ...b };
-  const blendValue = {};
-  for (const key in output) {
-    if (a[key] !== void 0 && b[key] !== void 0) {
-      blendValue[key] = getMixer(a[key])(a[key], b[key]);
-    }
-  }
-  return (v) => {
-    for (const key in blendValue) {
-      output[key] = blendValue[key](v);
-    }
-    return output;
-  };
-}
-function matchOrder(origin, target) {
-  const orderedOrigin = [];
-  const pointers = { color: 0, var: 0, number: 0 };
-  for (let i = 0; i < target.values.length; i++) {
-    const type = target.types[i];
-    const originIndex = origin.indexes[type][pointers[type]];
-    const originValue = origin.values[originIndex] ?? 0;
-    orderedOrigin[i] = originValue;
-    pointers[type]++;
-  }
-  return orderedOrigin;
-}
-const mixComplex = (origin, target) => {
-  const template = complex.createTransformer(target);
-  const originStats = analyseComplexValue(origin);
-  const targetStats = analyseComplexValue(target);
-  const canInterpolate = originStats.indexes.var.length === targetStats.indexes.var.length && originStats.indexes.color.length === targetStats.indexes.color.length && originStats.indexes.number.length >= targetStats.indexes.number.length;
-  if (canInterpolate) {
-    if (invisibleValues.has(origin) && !targetStats.values.length || invisibleValues.has(target) && !originStats.values.length) {
-      return mixVisibility(origin, target);
-    }
-    return pipe(mixArray(matchOrder(originStats, targetStats), targetStats.values), template);
-  } else {
-    return mixImmediate(origin, target);
-  }
-};
-function mix(from, to, p) {
-  if (typeof from === "number" && typeof to === "number" && typeof p === "number") {
-    return mixNumber$1(from, to, p);
-  }
-  const mixer = getMixer(from);
-  return mixer(from, to);
-}
-const frameloopDriver = (update) => {
-  const passTimestamp = ({ timestamp }) => update(timestamp);
-  return {
-    start: (keepAlive = true) => frame.update(passTimestamp, keepAlive),
-    stop: () => cancelFrame(passTimestamp),
-    /**
-     * If we're processing this frame we can use the
-     * framelocked timestamp to keep things in sync.
-     */
-    now: () => frameData.isProcessing ? frameData.timestamp : time.now()
-  };
-};
-const generateLinearEasing = (easing, duration, resolution = 10) => {
-  let points = "";
-  const numPoints = Math.max(Math.round(duration / resolution), 2);
-  for (let i = 0; i < numPoints; i++) {
-    points += Math.round(easing(i / (numPoints - 1)) * 1e4) / 1e4 + ", ";
-  }
-  return `linear(${points.substring(0, points.length - 2)})`;
-};
-const maxGeneratorDuration = 2e4;
-function calcGeneratorDuration(generator) {
-  let duration = 0;
-  const timeStep = 50;
-  let state = generator.next(duration);
-  while (!state.done && duration < maxGeneratorDuration) {
-    duration += timeStep;
-    state = generator.next(duration);
-  }
-  return duration >= maxGeneratorDuration ? Infinity : duration;
-}
-function createGeneratorEasing(options, scale2 = 100, createGenerator) {
-  const generator = createGenerator({ ...options, keyframes: [0, scale2] });
-  const duration = Math.min(calcGeneratorDuration(generator), maxGeneratorDuration);
-  return {
-    type: "keyframes",
-    ease: (progress2) => {
-      return generator.next(duration * progress2).value / scale2;
-    },
-    duration: /* @__PURE__ */ millisecondsToSeconds(duration)
-  };
-}
-const springDefaults = {
-  // Default spring physics
-  stiffness: 100,
-  damping: 10,
-  mass: 1,
-  velocity: 0,
-  // Default duration/bounce-based options
-  duration: 800,
-  // in ms
-  bounce: 0.3,
-  visualDuration: 0.3,
-  // in seconds
-  // Rest thresholds
-  restSpeed: {
-    granular: 0.01,
-    default: 2
-  },
-  restDelta: {
-    granular: 5e-3,
-    default: 0.5
-  },
-  // Limits
-  minDuration: 0.01,
-  // in seconds
-  maxDuration: 10,
-  // in seconds
-  minDamping: 0.05,
-  maxDamping: 1
-};
-function calcAngularFreq(undampedFreq, dampingRatio) {
-  return undampedFreq * Math.sqrt(1 - dampingRatio * dampingRatio);
-}
-const rootIterations = 12;
-function approximateRoot(envelope, derivative, initialGuess) {
-  let result = initialGuess;
-  for (let i = 1; i < rootIterations; i++) {
-    result = result - envelope(result) / derivative(result);
-  }
-  return result;
-}
-const safeMin = 1e-3;
-function findSpring({ duration = springDefaults.duration, bounce = springDefaults.bounce, velocity = springDefaults.velocity, mass = springDefaults.mass }) {
-  let envelope;
-  let derivative;
-  let dampingRatio = 1 - bounce;
-  dampingRatio = clamp(springDefaults.minDamping, springDefaults.maxDamping, dampingRatio);
-  duration = clamp(springDefaults.minDuration, springDefaults.maxDuration, /* @__PURE__ */ millisecondsToSeconds(duration));
-  if (dampingRatio < 1) {
-    envelope = (undampedFreq2) => {
-      const exponentialDecay = undampedFreq2 * dampingRatio;
-      const delta = exponentialDecay * duration;
-      const a = exponentialDecay - velocity;
-      const b = calcAngularFreq(undampedFreq2, dampingRatio);
-      const c = Math.exp(-delta);
-      return safeMin - a / b * c;
-    };
-    derivative = (undampedFreq2) => {
-      const exponentialDecay = undampedFreq2 * dampingRatio;
-      const delta = exponentialDecay * duration;
-      const d = delta * velocity + velocity;
-      const e = Math.pow(dampingRatio, 2) * Math.pow(undampedFreq2, 2) * duration;
-      const f = Math.exp(-delta);
-      const g = calcAngularFreq(Math.pow(undampedFreq2, 2), dampingRatio);
-      const factor = -envelope(undampedFreq2) + safeMin > 0 ? -1 : 1;
-      return factor * ((d - e) * f) / g;
-    };
-  } else {
-    envelope = (undampedFreq2) => {
-      const a = Math.exp(-undampedFreq2 * duration);
-      const b = (undampedFreq2 - velocity) * duration + 1;
-      return -safeMin + a * b;
-    };
-    derivative = (undampedFreq2) => {
-      const a = Math.exp(-undampedFreq2 * duration);
-      const b = (velocity - undampedFreq2) * (duration * duration);
-      return a * b;
-    };
-  }
-  const initialGuess = 5 / duration;
-  const undampedFreq = approximateRoot(envelope, derivative, initialGuess);
-  duration = /* @__PURE__ */ secondsToMilliseconds(duration);
-  if (isNaN(undampedFreq)) {
-    return {
-      stiffness: springDefaults.stiffness,
-      damping: springDefaults.damping,
-      duration
-    };
-  } else {
-    const stiffness = Math.pow(undampedFreq, 2) * mass;
-    return {
-      stiffness,
-      damping: dampingRatio * 2 * Math.sqrt(mass * stiffness),
-      duration
-    };
-  }
-}
-const durationKeys = ["duration", "bounce"];
-const physicsKeys = ["stiffness", "damping", "mass"];
-function isSpringType(options, keys) {
-  return keys.some((key) => options[key] !== void 0);
-}
-function getSpringOptions(options) {
-  let springOptions = {
-    velocity: springDefaults.velocity,
-    stiffness: springDefaults.stiffness,
-    damping: springDefaults.damping,
-    mass: springDefaults.mass,
-    isResolvedFromDuration: false,
-    ...options
-  };
-  if (!isSpringType(options, physicsKeys) && isSpringType(options, durationKeys)) {
-    springOptions.velocity = 0;
-    if (options.visualDuration) {
-      const visualDuration = options.visualDuration;
-      const root2 = 2 * Math.PI / (visualDuration * 1.2);
-      const stiffness = root2 * root2;
-      const damping = 2 * clamp(0.05, 1, 1 - (options.bounce || 0)) * Math.sqrt(stiffness);
-      springOptions = {
-        ...springOptions,
-        mass: springDefaults.mass,
-        stiffness,
-        damping
-      };
-    } else {
-      const derived = findSpring({ ...options, velocity: 0 });
-      springOptions = {
-        ...springOptions,
-        ...derived,
-        mass: springDefaults.mass
-      };
-      springOptions.isResolvedFromDuration = true;
-    }
-  }
-  return springOptions;
-}
-function spring(optionsOrVisualDuration = springDefaults.visualDuration, bounce = springDefaults.bounce) {
-  const options = typeof optionsOrVisualDuration !== "object" ? {
-    visualDuration: optionsOrVisualDuration,
-    keyframes: [0, 1],
-    bounce
-  } : optionsOrVisualDuration;
-  let { restSpeed, restDelta } = options;
-  const origin = options.keyframes[0];
-  const target = options.keyframes[options.keyframes.length - 1];
-  const state = { done: false, value: origin };
-  const { stiffness, damping, mass, duration, velocity, isResolvedFromDuration } = getSpringOptions({
-    ...options,
-    velocity: -/* @__PURE__ */ millisecondsToSeconds(options.velocity || 0)
-  });
-  const initialVelocity = velocity || 0;
-  const dampingRatio = damping / (2 * Math.sqrt(stiffness * mass));
-  const initialDelta = target - origin;
-  const undampedAngularFreq = /* @__PURE__ */ millisecondsToSeconds(Math.sqrt(stiffness / mass));
-  const isGranularScale = Math.abs(initialDelta) < 5;
-  restSpeed || (restSpeed = isGranularScale ? springDefaults.restSpeed.granular : springDefaults.restSpeed.default);
-  restDelta || (restDelta = isGranularScale ? springDefaults.restDelta.granular : springDefaults.restDelta.default);
-  let resolveSpring;
-  let resolveVelocity;
-  let angularFreq;
-  let A;
-  let sinCoeff;
-  let cosCoeff;
-  if (dampingRatio < 1) {
-    angularFreq = calcAngularFreq(undampedAngularFreq, dampingRatio);
-    A = (initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) / angularFreq;
-    resolveSpring = (t) => {
-      const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
-      return target - envelope * (A * Math.sin(angularFreq * t) + initialDelta * Math.cos(angularFreq * t));
-    };
-    sinCoeff = dampingRatio * undampedAngularFreq * A + initialDelta * angularFreq;
-    cosCoeff = dampingRatio * undampedAngularFreq * initialDelta - A * angularFreq;
-    resolveVelocity = (t) => {
-      const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
-      return envelope * (sinCoeff * Math.sin(angularFreq * t) + cosCoeff * Math.cos(angularFreq * t));
-    };
-  } else if (dampingRatio === 1) {
-    resolveSpring = (t) => target - Math.exp(-undampedAngularFreq * t) * (initialDelta + (initialVelocity + undampedAngularFreq * initialDelta) * t);
-    const C = initialVelocity + undampedAngularFreq * initialDelta;
-    resolveVelocity = (t) => Math.exp(-undampedAngularFreq * t) * (undampedAngularFreq * C * t - initialVelocity);
-  } else {
-    const dampedAngularFreq = undampedAngularFreq * Math.sqrt(dampingRatio * dampingRatio - 1);
-    resolveSpring = (t) => {
-      const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
-      const freqForT = Math.min(dampedAngularFreq * t, 300);
-      return target - envelope * ((initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) * Math.sinh(freqForT) + dampedAngularFreq * initialDelta * Math.cosh(freqForT)) / dampedAngularFreq;
-    };
-    const P = (initialVelocity + dampingRatio * undampedAngularFreq * initialDelta) / dampedAngularFreq;
-    const sinhCoeff = dampingRatio * undampedAngularFreq * P - initialDelta * dampedAngularFreq;
-    const coshCoeff = dampingRatio * undampedAngularFreq * initialDelta - P * dampedAngularFreq;
-    resolveVelocity = (t) => {
-      const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
-      const freqForT = Math.min(dampedAngularFreq * t, 300);
-      return envelope * (sinhCoeff * Math.sinh(freqForT) + coshCoeff * Math.cosh(freqForT));
-    };
-  }
-  const generator = {
-    calculatedDuration: isResolvedFromDuration ? duration || null : null,
-    velocity: (t) => /* @__PURE__ */ secondsToMilliseconds(resolveVelocity(t)),
-    next: (t) => {
-      if (!isResolvedFromDuration && dampingRatio < 1) {
-        const envelope = Math.exp(-dampingRatio * undampedAngularFreq * t);
-        const sin = Math.sin(angularFreq * t);
-        const cos = Math.cos(angularFreq * t);
-        const current2 = target - envelope * (A * sin + initialDelta * cos);
-        const currentVelocity = /* @__PURE__ */ secondsToMilliseconds(envelope * (sinCoeff * sin + cosCoeff * cos));
-        state.done = Math.abs(currentVelocity) <= restSpeed && Math.abs(target - current2) <= restDelta;
-        state.value = state.done ? target : current2;
-        return state;
-      }
-      const current = resolveSpring(t);
-      if (!isResolvedFromDuration) {
-        const currentVelocity = /* @__PURE__ */ secondsToMilliseconds(resolveVelocity(t));
-        state.done = Math.abs(currentVelocity) <= restSpeed && Math.abs(target - current) <= restDelta;
-      } else {
-        state.done = t >= duration;
-      }
-      state.value = state.done ? target : current;
-      return state;
-    },
-    toString: () => {
-      const calculatedDuration = Math.min(calcGeneratorDuration(generator), maxGeneratorDuration);
-      const easing = generateLinearEasing((progress2) => generator.next(calculatedDuration * progress2).value, calculatedDuration, 30);
-      return calculatedDuration + "ms " + easing;
-    },
-    toTransition: () => {
-    }
-  };
-  return generator;
-}
-spring.applyToOptions = (options) => {
-  const generatorOptions = createGeneratorEasing(options, 100, spring);
-  options.ease = generatorOptions.ease;
-  options.duration = /* @__PURE__ */ secondsToMilliseconds(generatorOptions.duration);
-  options.type = "keyframes";
-  return options;
-};
-const velocitySampleDuration = 5;
-function getGeneratorVelocity(resolveValue, t, current) {
-  const prevT = Math.max(t - velocitySampleDuration, 0);
-  return velocityPerSecond(current - resolveValue(prevT), t - prevT);
-}
-function inertia({ keyframes: keyframes2, velocity = 0, power = 0.8, timeConstant = 325, bounceDamping = 10, bounceStiffness = 500, modifyTarget, min, max, restDelta = 0.5, restSpeed }) {
-  const origin = keyframes2[0];
-  const state = {
-    done: false,
-    value: origin
-  };
-  const isOutOfBounds = (v) => min !== void 0 && v < min || max !== void 0 && v > max;
-  const nearestBoundary = (v) => {
-    if (min === void 0)
-      return max;
-    if (max === void 0)
-      return min;
-    return Math.abs(min - v) < Math.abs(max - v) ? min : max;
-  };
-  let amplitude = power * velocity;
-  const ideal = origin + amplitude;
-  const target = modifyTarget === void 0 ? ideal : modifyTarget(ideal);
-  if (target !== ideal)
-    amplitude = target - origin;
-  const calcDelta = (t) => -amplitude * Math.exp(-t / timeConstant);
-  const calcLatest = (t) => target + calcDelta(t);
-  const applyFriction = (t) => {
-    const delta = calcDelta(t);
-    const latest = calcLatest(t);
-    state.done = Math.abs(delta) <= restDelta;
-    state.value = state.done ? target : latest;
-  };
-  let timeReachedBoundary;
-  let spring$1;
-  const checkCatchBoundary = (t) => {
-    if (!isOutOfBounds(state.value))
-      return;
-    timeReachedBoundary = t;
-    spring$1 = spring({
-      keyframes: [state.value, nearestBoundary(state.value)],
-      velocity: getGeneratorVelocity(calcLatest, t, state.value),
-      // TODO: This should be passing * 1000
-      damping: bounceDamping,
-      stiffness: bounceStiffness,
-      restDelta,
-      restSpeed
-    });
-  };
-  checkCatchBoundary(0);
-  return {
-    calculatedDuration: null,
-    next: (t) => {
-      let hasUpdatedFrame = false;
-      if (!spring$1 && timeReachedBoundary === void 0) {
-        hasUpdatedFrame = true;
-        applyFriction(t);
-        checkCatchBoundary(t);
-      }
-      if (timeReachedBoundary !== void 0 && t >= timeReachedBoundary) {
-        return spring$1.next(t - timeReachedBoundary);
-      } else {
-        !hasUpdatedFrame && applyFriction(t);
-        return state;
-      }
-    }
-  };
-}
-function createMixers(output, ease2, customMixer) {
-  const mixers = [];
-  const mixerFactory = customMixer || MotionGlobalConfig.mix || mix;
-  const numMixers = output.length - 1;
-  for (let i = 0; i < numMixers; i++) {
-    let mixer = mixerFactory(output[i], output[i + 1]);
-    if (ease2) {
-      const easingFunction = Array.isArray(ease2) ? ease2[i] || noop : ease2;
-      mixer = pipe(easingFunction, mixer);
-    }
-    mixers.push(mixer);
-  }
-  return mixers;
-}
-function interpolate(input, output, { clamp: isClamp = true, ease: ease2, mixer } = {}) {
-  const inputLength = input.length;
-  invariant(inputLength === output.length);
-  if (inputLength === 1)
-    return () => output[0];
-  if (inputLength === 2 && output[0] === output[1])
-    return () => output[1];
-  const isZeroDeltaRange = input[0] === input[1];
-  if (input[0] > input[inputLength - 1]) {
-    input = [...input].reverse();
-    output = [...output].reverse();
-  }
-  const mixers = createMixers(output, ease2, mixer);
-  const numMixers = mixers.length;
-  const interpolator = (v) => {
-    if (isZeroDeltaRange && v < input[0])
-      return output[0];
-    let i = 0;
-    if (numMixers > 1) {
-      for (; i < input.length - 2; i++) {
-        if (v < input[i + 1])
-          break;
-      }
-    }
-    const progressInRange = /* @__PURE__ */ progress(input[i], input[i + 1], v);
-    return mixers[i](progressInRange);
-  };
-  return isClamp ? (v) => interpolator(clamp(input[0], input[inputLength - 1], v)) : interpolator;
-}
-function fillOffset(offset, remaining) {
-  const min = offset[offset.length - 1];
-  for (let i = 1; i <= remaining; i++) {
-    const offsetProgress = /* @__PURE__ */ progress(0, remaining, i);
-    offset.push(mixNumber$1(min, 1, offsetProgress));
-  }
-}
-function defaultOffset(arr) {
-  const offset = [0];
-  fillOffset(offset, arr.length - 1);
-  return offset;
-}
-function convertOffsetToTimes(offset, duration) {
-  return offset.map((o) => o * duration);
-}
-function defaultEasing(values, easing) {
-  return values.map(() => easing || easeInOut).splice(0, values.length - 1);
-}
-function keyframes({ duration = 300, keyframes: keyframeValues, times, ease: ease2 = "easeInOut" }) {
-  const easingFunctions = isEasingArray(ease2) ? ease2.map(easingDefinitionToFunction) : easingDefinitionToFunction(ease2);
-  const state = {
-    done: false,
-    value: keyframeValues[0]
-  };
-  const absoluteTimes = convertOffsetToTimes(
-    // Only use the provided offsets if they're the correct length
-    // TODO Maybe we should warn here if there's a length mismatch
-    times && times.length === keyframeValues.length ? times : defaultOffset(keyframeValues),
-    duration
-  );
-  const mapTimeToKeyframe = interpolate(absoluteTimes, keyframeValues, {
-    ease: Array.isArray(easingFunctions) ? easingFunctions : defaultEasing(keyframeValues, easingFunctions)
-  });
-  return {
-    calculatedDuration: duration,
-    next: (t) => {
-      state.value = mapTimeToKeyframe(t);
-      state.done = t >= duration;
-      return state;
-    }
-  };
-}
-const isNotNull = (value) => value !== null;
-function getFinalKeyframe(keyframes2, { repeat, repeatType = "loop" }, finalKeyframe, speed = 1) {
-  const resolvedKeyframes = keyframes2.filter(isNotNull);
-  const useFirstKeyframe = speed < 0 || repeat && repeatType !== "loop" && repeat % 2 === 1;
-  const index2 = useFirstKeyframe ? 0 : resolvedKeyframes.length - 1;
-  return !index2 || finalKeyframe === void 0 ? resolvedKeyframes[index2] : finalKeyframe;
-}
-const transitionTypeMap = {
-  decay: inertia,
-  inertia,
-  tween: keyframes,
-  keyframes,
-  spring
-};
-function replaceTransitionType(transition) {
-  if (typeof transition.type === "string") {
-    transition.type = transitionTypeMap[transition.type];
-  }
-}
-class WithPromise {
-  constructor() {
-    this.updateFinished();
-  }
-  get finished() {
-    return this._finished;
-  }
-  updateFinished() {
-    this._finished = new Promise((resolve) => {
-      this.resolve = resolve;
-    });
-  }
-  notifyFinished() {
-    this.resolve();
-  }
-  /**
-   * Allows the animation to be awaited.
-   *
-   * @deprecated Use `finished` instead.
-   */
-  then(onResolve, onReject) {
-    return this.finished.then(onResolve, onReject);
-  }
-}
-const percentToProgress = (percent2) => percent2 / 100;
-class JSAnimation extends WithPromise {
-  constructor(options) {
-    super();
-    this.state = "idle";
-    this.startTime = null;
-    this.isStopped = false;
-    this.currentTime = 0;
-    this.holdTime = null;
-    this.playbackSpeed = 1;
-    this.delayState = {
-      done: false,
-      value: void 0
-    };
-    this.stop = () => {
-      var _a, _b;
-      const { motionValue: motionValue2 } = this.options;
-      if (motionValue2 && motionValue2.updatedAt !== time.now()) {
-        this.tick(time.now());
-      }
-      this.isStopped = true;
-      if (this.state === "idle")
-        return;
-      this.teardown();
-      (_b = (_a = this.options).onStop) == null ? void 0 : _b.call(_a);
-    };
-    this.options = options;
-    this.initAnimation();
-    this.play();
-    if (options.autoplay === false)
-      this.pause();
-  }
-  initAnimation() {
-    const { options } = this;
-    replaceTransitionType(options);
-    const { type = keyframes, repeat = 0, repeatDelay = 0, repeatType, velocity = 0 } = options;
-    let { keyframes: keyframes$1 } = options;
-    const generatorFactory = type || keyframes;
-    if (generatorFactory !== keyframes && typeof keyframes$1[0] !== "number") {
-      this.mixKeyframes = pipe(percentToProgress, mix(keyframes$1[0], keyframes$1[1]));
-      keyframes$1 = [0, 100];
-    }
-    const generator = generatorFactory({ ...options, keyframes: keyframes$1 });
-    if (repeatType === "mirror") {
-      this.mirroredGenerator = generatorFactory({
-        ...options,
-        keyframes: [...keyframes$1].reverse(),
-        velocity: -velocity
-      });
-    }
-    if (generator.calculatedDuration === null) {
-      generator.calculatedDuration = calcGeneratorDuration(generator);
-    }
-    const { calculatedDuration } = generator;
-    this.calculatedDuration = calculatedDuration;
-    this.resolvedDuration = calculatedDuration + repeatDelay;
-    this.totalDuration = this.resolvedDuration * (repeat + 1) - repeatDelay;
-    this.generator = generator;
-  }
-  updateTime(timestamp) {
-    const animationTime = Math.round(timestamp - this.startTime) * this.playbackSpeed;
-    if (this.holdTime !== null) {
-      this.currentTime = this.holdTime;
-    } else {
-      this.currentTime = animationTime;
-    }
-  }
-  tick(timestamp, sample = false) {
-    const { generator, totalDuration, mixKeyframes, mirroredGenerator, resolvedDuration, calculatedDuration } = this;
-    if (this.startTime === null)
-      return generator.next(0);
-    const { delay: delay2 = 0, keyframes: keyframes2, repeat, repeatType, repeatDelay, type, onUpdate, finalKeyframe } = this.options;
-    if (this.speed > 0) {
-      this.startTime = Math.min(this.startTime, timestamp);
-    } else if (this.speed < 0) {
-      this.startTime = Math.min(timestamp - totalDuration / this.speed, this.startTime);
-    }
-    if (sample) {
-      this.currentTime = timestamp;
-    } else {
-      this.updateTime(timestamp);
-    }
-    const timeWithoutDelay = this.currentTime - delay2 * (this.playbackSpeed >= 0 ? 1 : -1);
-    const isInDelayPhase = this.playbackSpeed >= 0 ? timeWithoutDelay < 0 : timeWithoutDelay > totalDuration;
-    this.currentTime = Math.max(timeWithoutDelay, 0);
-    if (this.state === "finished" && this.holdTime === null) {
-      this.currentTime = totalDuration;
-    }
-    let elapsed = this.currentTime;
-    let frameGenerator = generator;
-    if (repeat) {
-      const progress2 = Math.min(this.currentTime, totalDuration) / resolvedDuration;
-      let currentIteration = Math.floor(progress2);
-      let iterationProgress = progress2 % 1;
-      if (!iterationProgress && progress2 >= 1) {
-        iterationProgress = 1;
-      }
-      iterationProgress === 1 && currentIteration--;
-      currentIteration = Math.min(currentIteration, repeat + 1);
-      const isOddIteration = Boolean(currentIteration % 2);
-      if (isOddIteration) {
-        if (repeatType === "reverse") {
-          iterationProgress = 1 - iterationProgress;
-          if (repeatDelay) {
-            iterationProgress -= repeatDelay / resolvedDuration;
-          }
-        } else if (repeatType === "mirror") {
-          frameGenerator = mirroredGenerator;
-        }
-      }
-      elapsed = clamp(0, 1, iterationProgress) * resolvedDuration;
-    }
-    let state;
-    if (isInDelayPhase) {
-      this.delayState.value = keyframes2[0];
-      state = this.delayState;
-    } else {
-      state = frameGenerator.next(elapsed);
-    }
-    if (mixKeyframes && !isInDelayPhase) {
-      state.value = mixKeyframes(state.value);
-    }
-    let { done } = state;
-    if (!isInDelayPhase && calculatedDuration !== null) {
-      done = this.playbackSpeed >= 0 ? this.currentTime >= totalDuration : this.currentTime <= 0;
-    }
-    const isAnimationFinished = this.holdTime === null && (this.state === "finished" || this.state === "running" && done);
-    if (isAnimationFinished && type !== inertia) {
-      state.value = getFinalKeyframe(keyframes2, this.options, finalKeyframe, this.speed);
-    }
-    if (onUpdate) {
-      onUpdate(state.value);
-    }
-    if (isAnimationFinished) {
-      this.finish();
-    }
-    return state;
-  }
-  /**
-   * Allows the returned animation to be awaited or promise-chained. Currently
-   * resolves when the animation finishes at all but in a future update could/should
-   * reject if its cancels.
-   */
-  then(resolve, reject) {
-    return this.finished.then(resolve, reject);
-  }
-  get duration() {
-    return /* @__PURE__ */ millisecondsToSeconds(this.calculatedDuration);
-  }
-  get iterationDuration() {
-    const { delay: delay2 = 0 } = this.options || {};
-    return this.duration + /* @__PURE__ */ millisecondsToSeconds(delay2);
-  }
-  get time() {
-    return /* @__PURE__ */ millisecondsToSeconds(this.currentTime);
-  }
-  set time(newTime) {
-    newTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
-    this.currentTime = newTime;
-    if (this.startTime === null || this.holdTime !== null || this.playbackSpeed === 0) {
-      this.holdTime = newTime;
-    } else if (this.driver) {
-      this.startTime = this.driver.now() - newTime / this.playbackSpeed;
-    }
-    if (this.driver) {
-      this.driver.start(false);
-    } else {
-      this.startTime = 0;
-      this.state = "paused";
-      this.holdTime = newTime;
-      this.tick(newTime);
-    }
-  }
-  /**
-   * Returns the generator's velocity at the current time in units/second.
-   * Uses the analytical derivative when available (springs), avoiding
-   * the MotionValue's frame-dependent velocity estimation.
-   */
-  getGeneratorVelocity() {
-    const t = this.currentTime;
-    if (t <= 0)
-      return this.options.velocity || 0;
-    if (this.generator.velocity) {
-      return this.generator.velocity(t);
-    }
-    const current = this.generator.next(t).value;
-    return getGeneratorVelocity((s) => this.generator.next(s).value, t, current);
-  }
-  get speed() {
-    return this.playbackSpeed;
-  }
-  set speed(newSpeed) {
-    const hasChanged = this.playbackSpeed !== newSpeed;
-    if (hasChanged && this.driver) {
-      this.updateTime(time.now());
-    }
-    this.playbackSpeed = newSpeed;
-    if (hasChanged && this.driver) {
-      this.time = /* @__PURE__ */ millisecondsToSeconds(this.currentTime);
-    }
-  }
-  play() {
-    var _a, _b;
-    if (this.isStopped)
-      return;
-    const { driver = frameloopDriver, startTime } = this.options;
-    if (!this.driver) {
-      this.driver = driver((timestamp) => this.tick(timestamp));
-    }
-    (_b = (_a = this.options).onPlay) == null ? void 0 : _b.call(_a);
-    const now2 = this.driver.now();
-    if (this.state === "finished") {
-      this.updateFinished();
-      this.startTime = now2;
-    } else if (this.holdTime !== null) {
-      this.startTime = now2 - this.holdTime;
-    } else if (!this.startTime) {
-      this.startTime = startTime ?? now2;
-    }
-    if (this.state === "finished" && this.speed < 0) {
-      this.startTime += this.calculatedDuration;
-    }
-    this.holdTime = null;
-    this.state = "running";
-    this.driver.start();
-  }
-  pause() {
-    this.state = "paused";
-    this.updateTime(time.now());
-    this.holdTime = this.currentTime;
-  }
-  complete() {
-    if (this.state !== "running") {
-      this.play();
-    }
-    this.state = "finished";
-    this.holdTime = null;
-  }
-  finish() {
-    var _a, _b;
-    this.notifyFinished();
-    this.teardown();
-    this.state = "finished";
-    (_b = (_a = this.options).onComplete) == null ? void 0 : _b.call(_a);
-  }
-  cancel() {
-    var _a, _b;
-    this.holdTime = null;
-    this.startTime = 0;
-    this.tick(0);
-    this.teardown();
-    (_b = (_a = this.options).onCancel) == null ? void 0 : _b.call(_a);
-  }
-  teardown() {
-    this.state = "idle";
-    this.stopDriver();
-    this.startTime = this.holdTime = null;
-  }
-  stopDriver() {
-    if (!this.driver)
-      return;
-    this.driver.stop();
-    this.driver = void 0;
-  }
-  sample(sampleTime) {
-    this.startTime = 0;
-    return this.tick(sampleTime, true);
-  }
-  attachTimeline(timeline) {
-    var _a;
-    if (this.options.allowFlatten) {
-      this.options.type = "keyframes";
-      this.options.ease = "linear";
-      this.initAnimation();
-    }
-    (_a = this.driver) == null ? void 0 : _a.stop();
-    return timeline.observe(this);
-  }
-}
-function fillWildcards(keyframes2) {
-  for (let i = 1; i < keyframes2.length; i++) {
-    keyframes2[i] ?? (keyframes2[i] = keyframes2[i - 1]);
-  }
-}
-const radToDeg = (rad) => rad * 180 / Math.PI;
-const rotate = (v) => {
-  const angle = radToDeg(Math.atan2(v[1], v[0]));
-  return rebaseAngle(angle);
-};
-const matrix2dParsers = {
-  x: 4,
-  y: 5,
-  translateX: 4,
-  translateY: 5,
-  scaleX: 0,
-  scaleY: 3,
-  scale: (v) => (Math.abs(v[0]) + Math.abs(v[3])) / 2,
-  rotate,
-  rotateZ: rotate,
-  skewX: (v) => radToDeg(Math.atan(v[1])),
-  skewY: (v) => radToDeg(Math.atan(v[2])),
-  skew: (v) => (Math.abs(v[1]) + Math.abs(v[2])) / 2
-};
-const rebaseAngle = (angle) => {
-  angle = angle % 360;
-  if (angle < 0)
-    angle += 360;
-  return angle;
-};
-const rotateZ = rotate;
-const scaleX = (v) => Math.sqrt(v[0] * v[0] + v[1] * v[1]);
-const scaleY = (v) => Math.sqrt(v[4] * v[4] + v[5] * v[5]);
-const matrix3dParsers = {
-  x: 12,
-  y: 13,
-  z: 14,
-  translateX: 12,
-  translateY: 13,
-  translateZ: 14,
-  scaleX,
-  scaleY,
-  scale: (v) => (scaleX(v) + scaleY(v)) / 2,
-  rotateX: (v) => rebaseAngle(radToDeg(Math.atan2(v[6], v[5]))),
-  rotateY: (v) => rebaseAngle(radToDeg(Math.atan2(-v[2], v[0]))),
-  rotateZ,
-  rotate: rotateZ,
-  skewX: (v) => radToDeg(Math.atan(v[4])),
-  skewY: (v) => radToDeg(Math.atan(v[1])),
-  skew: (v) => (Math.abs(v[1]) + Math.abs(v[4])) / 2
-};
-function defaultTransformValue(name) {
-  return name.includes("scale") ? 1 : 0;
-}
-function parseValueFromTransform(transform, name) {
-  if (!transform || transform === "none") {
-    return defaultTransformValue(name);
-  }
-  const matrix3dMatch = transform.match(/^matrix3d\(([-\d.e\s,]+)\)$/u);
-  let parsers;
-  let match;
-  if (matrix3dMatch) {
-    parsers = matrix3dParsers;
-    match = matrix3dMatch;
-  } else {
-    const matrix2dMatch = transform.match(/^matrix\(([-\d.e\s,]+)\)$/u);
-    parsers = matrix2dParsers;
-    match = matrix2dMatch;
-  }
-  if (!match) {
-    return defaultTransformValue(name);
-  }
-  const valueParser = parsers[name];
-  const values = match[1].split(",").map(convertTransformToNumber);
-  return typeof valueParser === "function" ? valueParser(values) : values[valueParser];
-}
-const readTransformValue = (instance, name) => {
-  const { transform = "none" } = getComputedStyle(instance);
-  return parseValueFromTransform(transform, name);
-};
-function convertTransformToNumber(value) {
-  return parseFloat(value.trim());
-}
-const transformPropOrder = [
-  "transformPerspective",
-  "x",
-  "y",
-  "z",
-  "translateX",
-  "translateY",
-  "translateZ",
-  "scale",
-  "scaleX",
-  "scaleY",
-  "rotate",
-  "rotateX",
-  "rotateY",
-  "rotateZ",
-  "skew",
-  "skewX",
-  "skewY"
-];
-const transformProps = /* @__PURE__ */ (() => new Set(transformPropOrder))();
-const isNumOrPxType = (v) => v === number || v === px;
-const transformKeys = /* @__PURE__ */ new Set(["x", "y", "z"]);
-const nonTranslationalTransformKeys = transformPropOrder.filter((key) => !transformKeys.has(key));
-function removeNonTranslationalTransform(visualElement) {
-  const removedTransforms = [];
-  nonTranslationalTransformKeys.forEach((key) => {
-    const value = visualElement.getValue(key);
-    if (value !== void 0) {
-      removedTransforms.push([key, value.get()]);
-      value.set(key.startsWith("scale") ? 1 : 0);
-    }
-  });
-  return removedTransforms;
-}
-const positionalValues = {
-  // Dimensions
-  width: ({ x }, { paddingLeft = "0", paddingRight = "0", boxSizing }) => {
-    const width = x.max - x.min;
-    return boxSizing === "border-box" ? width : width - parseFloat(paddingLeft) - parseFloat(paddingRight);
-  },
-  height: ({ y }, { paddingTop = "0", paddingBottom = "0", boxSizing }) => {
-    const height = y.max - y.min;
-    return boxSizing === "border-box" ? height : height - parseFloat(paddingTop) - parseFloat(paddingBottom);
-  },
-  top: (_bbox, { top }) => parseFloat(top),
-  left: (_bbox, { left }) => parseFloat(left),
-  bottom: ({ y }, { top }) => parseFloat(top) + (y.max - y.min),
-  right: ({ x }, { left }) => parseFloat(left) + (x.max - x.min),
-  // Transform
-  x: (_bbox, { transform }) => parseValueFromTransform(transform, "x"),
-  y: (_bbox, { transform }) => parseValueFromTransform(transform, "y")
-};
-positionalValues.translateX = positionalValues.x;
-positionalValues.translateY = positionalValues.y;
-const toResolve = /* @__PURE__ */ new Set();
-let isScheduled = false;
-let anyNeedsMeasurement = false;
-let isForced = false;
-function measureAllKeyframes() {
-  if (anyNeedsMeasurement) {
-    const resolversToMeasure = Array.from(toResolve).filter((resolver) => resolver.needsMeasurement);
-    const elementsToMeasure = new Set(resolversToMeasure.map((resolver) => resolver.element));
-    const transformsToRestore = /* @__PURE__ */ new Map();
-    elementsToMeasure.forEach((element) => {
-      const removedTransforms = removeNonTranslationalTransform(element);
-      if (!removedTransforms.length)
-        return;
-      transformsToRestore.set(element, removedTransforms);
-      element.render();
-    });
-    resolversToMeasure.forEach((resolver) => resolver.measureInitialState());
-    elementsToMeasure.forEach((element) => {
-      element.render();
-      const restore = transformsToRestore.get(element);
-      if (restore) {
-        restore.forEach(([key, value]) => {
-          var _a;
-          (_a = element.getValue(key)) == null ? void 0 : _a.set(value);
-        });
-      }
-    });
-    resolversToMeasure.forEach((resolver) => resolver.measureEndState());
-    resolversToMeasure.forEach((resolver) => {
-      if (resolver.suspendedScrollY !== void 0) {
-        window.scrollTo(0, resolver.suspendedScrollY);
-      }
-    });
-  }
-  anyNeedsMeasurement = false;
-  isScheduled = false;
-  toResolve.forEach((resolver) => resolver.complete(isForced));
-  toResolve.clear();
-}
-function readAllKeyframes() {
-  toResolve.forEach((resolver) => {
-    resolver.readKeyframes();
-    if (resolver.needsMeasurement) {
-      anyNeedsMeasurement = true;
-    }
-  });
-}
-function flushKeyframeResolvers() {
-  isForced = true;
-  readAllKeyframes();
-  measureAllKeyframes();
-  isForced = false;
-}
-class KeyframeResolver {
-  constructor(unresolvedKeyframes, onComplete, name, motionValue2, element, isAsync = false) {
-    this.state = "pending";
-    this.isAsync = false;
-    this.needsMeasurement = false;
-    this.unresolvedKeyframes = [...unresolvedKeyframes];
-    this.onComplete = onComplete;
-    this.name = name;
-    this.motionValue = motionValue2;
-    this.element = element;
-    this.isAsync = isAsync;
-  }
-  scheduleResolve() {
-    this.state = "scheduled";
-    if (this.isAsync) {
-      toResolve.add(this);
-      if (!isScheduled) {
-        isScheduled = true;
-        frame.read(readAllKeyframes);
-        frame.resolveKeyframes(measureAllKeyframes);
-      }
-    } else {
-      this.readKeyframes();
-      this.complete();
-    }
-  }
-  readKeyframes() {
-    const { unresolvedKeyframes, name, element, motionValue: motionValue2 } = this;
-    if (unresolvedKeyframes[0] === null) {
-      const currentValue = motionValue2 == null ? void 0 : motionValue2.get();
-      const finalKeyframe = unresolvedKeyframes[unresolvedKeyframes.length - 1];
-      if (currentValue !== void 0) {
-        unresolvedKeyframes[0] = currentValue;
-      } else if (element && name) {
-        const valueAsRead = element.readValue(name, finalKeyframe);
-        if (valueAsRead !== void 0 && valueAsRead !== null) {
-          unresolvedKeyframes[0] = valueAsRead;
-        }
-      }
-      if (unresolvedKeyframes[0] === void 0) {
-        unresolvedKeyframes[0] = finalKeyframe;
-      }
-      if (motionValue2 && currentValue === void 0) {
-        motionValue2.set(unresolvedKeyframes[0]);
-      }
-    }
-    fillWildcards(unresolvedKeyframes);
-  }
-  setFinalKeyframe() {
-  }
-  measureInitialState() {
-  }
-  renderEndStyles() {
-  }
-  measureEndState() {
-  }
-  complete(isForcedComplete = false) {
-    this.state = "complete";
-    this.onComplete(this.unresolvedKeyframes, this.finalKeyframe, isForcedComplete);
-    toResolve.delete(this);
-  }
-  cancel() {
-    if (this.state === "scheduled") {
-      toResolve.delete(this);
-      this.state = "pending";
-    }
-  }
-  resume() {
-    if (this.state === "pending")
-      this.scheduleResolve();
-  }
-}
-const isCSSVar = (name) => name.startsWith("--");
-function setStyle(element, name, value) {
-  isCSSVar(name) ? element.style.setProperty(name, value) : element.style[name] = value;
-}
-const supportsFlags = {};
-function memoSupports(callback, supportsFlag) {
-  const memoized = /* @__PURE__ */ memo(callback);
-  return () => supportsFlags[supportsFlag] ?? memoized();
-}
-const supportsScrollTimeline = /* @__PURE__ */ memoSupports(() => window.ScrollTimeline !== void 0, "scrollTimeline");
-const supportsLinearEasing = /* @__PURE__ */ memoSupports(() => {
-  try {
-    document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
-  } catch (e) {
-    return false;
-  }
-  return true;
-}, "linearEasing");
-const cubicBezierAsString = ([a, b, c, d]) => `cubic-bezier(${a}, ${b}, ${c}, ${d})`;
-const supportedWaapiEasing = {
-  linear: "linear",
-  ease: "ease",
-  easeIn: "ease-in",
-  easeOut: "ease-out",
-  easeInOut: "ease-in-out",
-  circIn: /* @__PURE__ */ cubicBezierAsString([0, 0.65, 0.55, 1]),
-  circOut: /* @__PURE__ */ cubicBezierAsString([0.55, 0, 1, 0.45]),
-  backIn: /* @__PURE__ */ cubicBezierAsString([0.31, 0.01, 0.66, -0.59]),
-  backOut: /* @__PURE__ */ cubicBezierAsString([0.33, 1.53, 0.69, 0.99])
-};
-function mapEasingToNativeEasing(easing, duration) {
-  if (!easing) {
-    return void 0;
-  } else if (typeof easing === "function") {
-    return supportsLinearEasing() ? generateLinearEasing(easing, duration) : "ease-out";
-  } else if (isBezierDefinition(easing)) {
-    return cubicBezierAsString(easing);
-  } else if (Array.isArray(easing)) {
-    return easing.map((segmentEasing) => mapEasingToNativeEasing(segmentEasing, duration) || supportedWaapiEasing.easeOut);
-  } else {
-    return supportedWaapiEasing[easing];
-  }
-}
-function startWaapiAnimation(element, valueName, keyframes2, { delay: delay2 = 0, duration = 300, repeat = 0, repeatType = "loop", ease: ease2 = "easeOut", times } = {}, pseudoElement = void 0) {
-  const keyframeOptions = {
-    [valueName]: keyframes2
-  };
-  if (times)
-    keyframeOptions.offset = times;
-  const easing = mapEasingToNativeEasing(ease2, duration);
-  if (Array.isArray(easing))
-    keyframeOptions.easing = easing;
-  const options = {
-    delay: delay2,
-    duration,
-    easing: !Array.isArray(easing) ? easing : "linear",
-    fill: "both",
-    iterations: repeat + 1,
-    direction: repeatType === "reverse" ? "alternate" : "normal"
-  };
-  if (pseudoElement)
-    options.pseudoElement = pseudoElement;
-  const animation = element.animate(keyframeOptions, options);
-  return animation;
-}
-function isGenerator(type) {
-  return typeof type === "function" && "applyToOptions" in type;
-}
-function applyGeneratorOptions({ type, ...options }) {
-  if (isGenerator(type) && supportsLinearEasing()) {
-    return type.applyToOptions(options);
-  } else {
-    options.duration ?? (options.duration = 300);
-    options.ease ?? (options.ease = "easeOut");
-  }
-  return options;
-}
-class NativeAnimation extends WithPromise {
-  constructor(options) {
-    super();
-    this.finishedTime = null;
-    this.isStopped = false;
-    this.manualStartTime = null;
-    if (!options)
-      return;
-    const { element, name, keyframes: keyframes2, pseudoElement, allowFlatten = false, finalKeyframe, onComplete } = options;
-    this.isPseudoElement = Boolean(pseudoElement);
-    this.allowFlatten = allowFlatten;
-    this.options = options;
-    invariant(typeof options.type !== "string");
-    const transition = applyGeneratorOptions(options);
-    this.animation = startWaapiAnimation(element, name, keyframes2, transition, pseudoElement);
-    if (transition.autoplay === false) {
-      this.animation.pause();
-    }
-    this.animation.onfinish = () => {
-      this.finishedTime = this.time;
-      if (!pseudoElement) {
-        const keyframe = getFinalKeyframe(keyframes2, this.options, finalKeyframe, this.speed);
-        if (this.updateMotionValue) {
-          this.updateMotionValue(keyframe);
-        }
-        setStyle(element, name, keyframe);
-        this.animation.cancel();
-      }
-      onComplete == null ? void 0 : onComplete();
-      this.notifyFinished();
-    };
-  }
-  play() {
-    if (this.isStopped)
-      return;
-    this.manualStartTime = null;
-    this.animation.play();
-    if (this.state === "finished") {
-      this.updateFinished();
-    }
-  }
-  pause() {
-    this.animation.pause();
-  }
-  complete() {
-    var _a, _b;
-    (_b = (_a = this.animation).finish) == null ? void 0 : _b.call(_a);
-  }
-  cancel() {
-    try {
-      this.animation.cancel();
-    } catch (e) {
-    }
-  }
-  stop() {
-    if (this.isStopped)
-      return;
-    this.isStopped = true;
-    const { state } = this;
-    if (state === "idle" || state === "finished") {
-      return;
-    }
-    if (this.updateMotionValue) {
-      this.updateMotionValue();
-    } else {
-      this.commitStyles();
-    }
-    if (!this.isPseudoElement)
-      this.cancel();
-  }
-  /**
-   * WAAPI doesn't natively have any interruption capabilities.
-   *
-   * In this method, we commit styles back to the DOM before cancelling
-   * the animation.
-   *
-   * This is designed to be overridden by NativeAnimationExtended, which
-   * will create a renderless JS animation and sample it twice to calculate
-   * its current value, "previous" value, and therefore allow
-   * Motion to also correctly calculate velocity for any subsequent animation
-   * while deferring the commit until the next animation frame.
-   */
-  commitStyles() {
-    var _a, _b, _c;
-    const element = (_a = this.options) == null ? void 0 : _a.element;
-    if (!this.isPseudoElement && (element == null ? void 0 : element.isConnected)) {
-      (_c = (_b = this.animation).commitStyles) == null ? void 0 : _c.call(_b);
-    }
-  }
-  get duration() {
-    var _a, _b;
-    const duration = ((_b = (_a = this.animation.effect) == null ? void 0 : _a.getComputedTiming) == null ? void 0 : _b.call(_a).duration) || 0;
-    return /* @__PURE__ */ millisecondsToSeconds(Number(duration));
-  }
-  get iterationDuration() {
-    const { delay: delay2 = 0 } = this.options || {};
-    return this.duration + /* @__PURE__ */ millisecondsToSeconds(delay2);
-  }
-  get time() {
-    return /* @__PURE__ */ millisecondsToSeconds(Number(this.animation.currentTime) || 0);
-  }
-  set time(newTime) {
-    const wasFinished = this.finishedTime !== null;
-    this.manualStartTime = null;
-    this.finishedTime = null;
-    this.animation.currentTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
-    if (wasFinished) {
-      this.animation.pause();
-    }
-  }
-  /**
-   * The playback speed of the animation.
-   * 1 = normal speed, 2 = double speed, 0.5 = half speed.
-   */
-  get speed() {
-    return this.animation.playbackRate;
-  }
-  set speed(newSpeed) {
-    if (newSpeed < 0)
-      this.finishedTime = null;
-    this.animation.playbackRate = newSpeed;
-  }
-  get state() {
-    return this.finishedTime !== null ? "finished" : this.animation.playState;
-  }
-  get startTime() {
-    return this.manualStartTime ?? Number(this.animation.startTime);
-  }
-  set startTime(newStartTime) {
-    this.manualStartTime = this.animation.startTime = newStartTime;
-  }
-  /**
-   * Attaches a timeline to the animation, for instance the `ScrollTimeline`.
-   */
-  attachTimeline({ timeline, rangeStart, rangeEnd, observe }) {
-    var _a;
-    if (this.allowFlatten) {
-      (_a = this.animation.effect) == null ? void 0 : _a.updateTiming({ easing: "linear" });
-    }
-    this.animation.onfinish = null;
-    if (timeline && supportsScrollTimeline()) {
-      this.animation.timeline = timeline;
-      if (rangeStart)
-        this.animation.rangeStart = rangeStart;
-      if (rangeEnd)
-        this.animation.rangeEnd = rangeEnd;
-      return noop;
-    } else {
-      return observe(this);
-    }
-  }
-}
-const unsupportedEasingFunctions = {
-  anticipate,
-  backInOut,
-  circInOut
-};
-function isUnsupportedEase(key) {
-  return key in unsupportedEasingFunctions;
-}
-function replaceStringEasing(transition) {
-  if (typeof transition.ease === "string" && isUnsupportedEase(transition.ease)) {
-    transition.ease = unsupportedEasingFunctions[transition.ease];
-  }
-}
-const sampleDelta = 10;
-class NativeAnimationExtended extends NativeAnimation {
-  constructor(options) {
-    replaceStringEasing(options);
-    replaceTransitionType(options);
-    super(options);
-    if (options.startTime !== void 0 && options.autoplay !== false) {
-      this.startTime = options.startTime;
-    }
-    this.options = options;
-  }
-  /**
-   * WAAPI doesn't natively have any interruption capabilities.
-   *
-   * Rather than read committed styles back out of the DOM, we can
-   * create a renderless JS animation and sample it twice to calculate
-   * its current value, "previous" value, and therefore allow
-   * Motion to calculate velocity for any subsequent animation.
-   */
-  updateMotionValue(value) {
-    const { motionValue: motionValue2, onUpdate, onComplete, element, ...options } = this.options;
-    if (!motionValue2)
-      return;
-    if (value !== void 0) {
-      motionValue2.set(value);
-      return;
-    }
-    const sampleAnimation = new JSAnimation({
-      ...options,
-      autoplay: false
-    });
-    const sampleTime = Math.max(sampleDelta, time.now() - this.startTime);
-    const delta = clamp(0, sampleDelta, sampleTime - sampleDelta);
-    const current = sampleAnimation.sample(sampleTime).value;
-    const { name } = this.options;
-    if (element && name)
-      setStyle(element, name, current);
-    motionValue2.setWithVelocity(sampleAnimation.sample(Math.max(0, sampleTime - delta)).value, current, delta);
-    sampleAnimation.stop();
-  }
-}
-const isAnimatable = (value, name) => {
-  if (name === "zIndex")
-    return false;
-  if (typeof value === "number" || Array.isArray(value))
-    return true;
-  if (typeof value === "string" && // It's animatable if we have a string
-  (complex.test(value) || value === "0") && // And it contains numbers and/or colors
-  !value.startsWith("url(")) {
-    return true;
-  }
-  return false;
-};
-function hasKeyframesChanged(keyframes2) {
-  const current = keyframes2[0];
-  if (keyframes2.length === 1)
-    return true;
-  for (let i = 0; i < keyframes2.length; i++) {
-    if (keyframes2[i] !== current)
-      return true;
-  }
-}
-function canAnimate(keyframes2, name, type, velocity) {
-  const originKeyframe = keyframes2[0];
-  if (originKeyframe === null) {
-    return false;
-  }
-  if (name === "display" || name === "visibility")
-    return true;
-  const targetKeyframe = keyframes2[keyframes2.length - 1];
-  const isOriginAnimatable = isAnimatable(originKeyframe, name);
-  const isTargetAnimatable = isAnimatable(targetKeyframe, name);
-  if (!isOriginAnimatable || !isTargetAnimatable) {
-    return false;
-  }
-  return hasKeyframesChanged(keyframes2) || (type === "spring" || isGenerator(type)) && velocity;
-}
-function makeAnimationInstant(options) {
-  options.duration = 0;
-  options.type = "keyframes";
-}
-const acceleratedValues = /* @__PURE__ */ new Set([
-  "opacity",
-  "clipPath",
-  "filter",
-  "transform"
-  // TODO: Can be accelerated but currently disabled until https://issues.chromium.org/issues/41491098 is resolved
-  // or until we implement support for linear() easing.
-  // "background-color"
-]);
-const browserColorFunctions = /^(?:oklch|oklab|lab|lch|color|color-mix|light-dark)\(/;
-function hasBrowserOnlyColors(keyframes2) {
-  for (let i = 0; i < keyframes2.length; i++) {
-    if (typeof keyframes2[i] === "string" && browserColorFunctions.test(keyframes2[i])) {
-      return true;
-    }
-  }
-  return false;
-}
-const colorProperties = /* @__PURE__ */ new Set([
-  "color",
-  "backgroundColor",
-  "outlineColor",
-  "fill",
-  "stroke",
-  "borderColor",
-  "borderTopColor",
-  "borderRightColor",
-  "borderBottomColor",
-  "borderLeftColor"
-]);
-const supportsWaapi = /* @__PURE__ */ memo(() => Object.hasOwnProperty.call(Element.prototype, "animate"));
-function supportsBrowserAnimation(options) {
-  var _a;
-  const { motionValue: motionValue2, name, repeatDelay, repeatType, damping, type, keyframes: keyframes2 } = options;
-  const subject = (_a = motionValue2 == null ? void 0 : motionValue2.owner) == null ? void 0 : _a.current;
-  if (!(subject instanceof HTMLElement)) {
-    return false;
-  }
-  const { onUpdate, transformTemplate } = motionValue2.owner.getProps();
-  return supportsWaapi() && name && /**
-   * Force WAAPI for color properties with browser-only color formats
-   * (oklch, oklab, lab, lch, etc.) that the JS animation path can't parse.
-   */
-  (acceleratedValues.has(name) || colorProperties.has(name) && hasBrowserOnlyColors(keyframes2)) && (name !== "transform" || !transformTemplate) && /**
-   * If we're outputting values to onUpdate then we can't use WAAPI as there's
-   * no way to read the value from WAAPI every frame.
-   */
-  !onUpdate && !repeatDelay && repeatType !== "mirror" && damping !== 0 && type !== "inertia";
-}
-const MAX_RESOLVE_DELAY = 40;
-class AsyncMotionValueAnimation extends WithPromise {
-  constructor({ autoplay = true, delay: delay2 = 0, type = "keyframes", repeat = 0, repeatDelay = 0, repeatType = "loop", keyframes: keyframes2, name, motionValue: motionValue2, element, ...options }) {
-    var _a;
-    super();
-    this.stop = () => {
-      var _a2, _b;
-      if (this._animation) {
-        this._animation.stop();
-        (_a2 = this.stopTimeline) == null ? void 0 : _a2.call(this);
-      }
-      (_b = this.keyframeResolver) == null ? void 0 : _b.cancel();
-    };
-    this.createdAt = time.now();
-    const optionsWithDefaults = {
-      autoplay,
-      delay: delay2,
-      type,
-      repeat,
-      repeatDelay,
-      repeatType,
-      name,
-      motionValue: motionValue2,
-      element,
-      ...options
-    };
-    const KeyframeResolver$1 = (element == null ? void 0 : element.KeyframeResolver) || KeyframeResolver;
-    this.keyframeResolver = new KeyframeResolver$1(keyframes2, (resolvedKeyframes, finalKeyframe, forced) => this.onKeyframesResolved(resolvedKeyframes, finalKeyframe, optionsWithDefaults, !forced), name, motionValue2, element);
-    (_a = this.keyframeResolver) == null ? void 0 : _a.scheduleResolve();
-  }
-  onKeyframesResolved(keyframes2, finalKeyframe, options, sync) {
-    var _a, _b;
-    this.keyframeResolver = void 0;
-    const { name, type, velocity, delay: delay2, isHandoff, onUpdate } = options;
-    this.resolvedAt = time.now();
-    let canAnimateValue = true;
-    if (!canAnimate(keyframes2, name, type, velocity)) {
-      canAnimateValue = false;
-      if (MotionGlobalConfig.instantAnimations || !delay2) {
-        onUpdate == null ? void 0 : onUpdate(getFinalKeyframe(keyframes2, options, finalKeyframe));
-      }
-      keyframes2[0] = keyframes2[keyframes2.length - 1];
-      makeAnimationInstant(options);
-      options.repeat = 0;
-    }
-    const startTime = sync ? !this.resolvedAt ? this.createdAt : this.resolvedAt - this.createdAt > MAX_RESOLVE_DELAY ? this.resolvedAt : this.createdAt : void 0;
-    const resolvedOptions = {
-      startTime,
-      finalKeyframe,
-      ...options,
-      keyframes: keyframes2
-    };
-    const useWaapi = canAnimateValue && !isHandoff && supportsBrowserAnimation(resolvedOptions);
-    const element = (_b = (_a = resolvedOptions.motionValue) == null ? void 0 : _a.owner) == null ? void 0 : _b.current;
-    let animation;
-    if (useWaapi) {
-      try {
-        animation = new NativeAnimationExtended({
-          ...resolvedOptions,
-          element
-        });
-      } catch {
-        animation = new JSAnimation(resolvedOptions);
-      }
-    } else {
-      animation = new JSAnimation(resolvedOptions);
-    }
-    animation.finished.then(() => {
-      this.notifyFinished();
-    }).catch(noop);
-    if (this.pendingTimeline) {
-      this.stopTimeline = animation.attachTimeline(this.pendingTimeline);
-      this.pendingTimeline = void 0;
-    }
-    this._animation = animation;
-  }
-  get finished() {
-    if (!this._animation) {
-      return this._finished;
-    } else {
-      return this.animation.finished;
-    }
-  }
-  then(onResolve, _onReject) {
-    return this.finished.finally(onResolve).then(() => {
-    });
-  }
-  get animation() {
-    var _a;
-    if (!this._animation) {
-      (_a = this.keyframeResolver) == null ? void 0 : _a.resume();
-      flushKeyframeResolvers();
-    }
-    return this._animation;
-  }
-  get duration() {
-    return this.animation.duration;
-  }
-  get iterationDuration() {
-    return this.animation.iterationDuration;
-  }
-  get time() {
-    return this.animation.time;
-  }
-  set time(newTime) {
-    this.animation.time = newTime;
-  }
-  get speed() {
-    return this.animation.speed;
-  }
-  get state() {
-    return this.animation.state;
-  }
-  set speed(newSpeed) {
-    this.animation.speed = newSpeed;
-  }
-  get startTime() {
-    return this.animation.startTime;
-  }
-  attachTimeline(timeline) {
-    if (this._animation) {
-      this.stopTimeline = this.animation.attachTimeline(timeline);
-    } else {
-      this.pendingTimeline = timeline;
-    }
-    return () => this.stop();
-  }
-  play() {
-    this.animation.play();
-  }
-  pause() {
-    this.animation.pause();
-  }
-  complete() {
-    this.animation.complete();
-  }
-  cancel() {
-    var _a;
-    if (this._animation) {
-      this.animation.cancel();
-    }
-    (_a = this.keyframeResolver) == null ? void 0 : _a.cancel();
-  }
-}
-function calcChildStagger(children, child, delayChildren, staggerChildren = 0, staggerDirection = 1) {
-  const index2 = Array.from(children).sort((a, b) => a.sortNodePosition(b)).indexOf(child);
-  const numChildren = children.size;
-  const maxStaggerDuration = (numChildren - 1) * staggerChildren;
-  const delayIsFunction = typeof delayChildren === "function";
-  return delayIsFunction ? delayChildren(index2, numChildren) : staggerDirection === 1 ? index2 * staggerChildren : maxStaggerDuration - index2 * staggerChildren;
-}
-const splitCSSVariableRegex = (
-  // eslint-disable-next-line redos-detector/no-unsafe-regex -- false positive, as it can match a lot of words
-  /^var\(--(?:([\w-]+)|([\w-]+), ?([a-zA-Z\d ()%#.,-]+))\)/u
-);
-function parseCSSVariable(current) {
-  const match = splitCSSVariableRegex.exec(current);
-  if (!match)
-    return [,];
-  const [, token1, token2, fallback] = match;
-  return [`--${token1 ?? token2}`, fallback];
-}
-function getVariableValue(current, element, depth = 1) {
-  const [token, fallback] = parseCSSVariable(current);
-  if (!token)
-    return;
-  const resolved = window.getComputedStyle(element).getPropertyValue(token);
-  if (resolved) {
-    const trimmed = resolved.trim();
-    return isNumericalString(trimmed) ? parseFloat(trimmed) : trimmed;
-  }
-  return isCSSVariableToken(fallback) ? getVariableValue(fallback, element, depth + 1) : fallback;
-}
-const underDampedSpring = {
-  type: "spring",
-  stiffness: 500,
-  damping: 25,
-  restSpeed: 10
-};
-const criticallyDampedSpring = (target) => ({
-  type: "spring",
-  stiffness: 550,
-  damping: target === 0 ? 2 * Math.sqrt(550) : 30,
-  restSpeed: 10
-});
-const keyframesTransition = {
-  type: "keyframes",
-  duration: 0.8
-};
-const ease = {
-  type: "keyframes",
-  ease: [0.25, 0.1, 0.35, 1],
-  duration: 0.3
-};
-const getDefaultTransition = (valueKey, { keyframes: keyframes2 }) => {
-  if (keyframes2.length > 2) {
-    return keyframesTransition;
-  } else if (transformProps.has(valueKey)) {
-    return valueKey.startsWith("scale") ? criticallyDampedSpring(keyframes2[1]) : underDampedSpring;
-  }
-  return ease;
-};
-function resolveTransition(transition, parentTransition) {
-  if ((transition == null ? void 0 : transition.inherit) && parentTransition) {
-    const { inherit: _, ...rest } = transition;
-    return { ...parentTransition, ...rest };
-  }
-  return transition;
-}
-function getValueTransition(transition, key) {
-  const valueTransition = (transition == null ? void 0 : transition[key]) ?? (transition == null ? void 0 : transition["default"]) ?? transition;
-  if (valueTransition !== transition) {
-    return resolveTransition(valueTransition, transition);
-  }
-  return valueTransition;
-}
-const orchestrationKeys = /* @__PURE__ */ new Set([
-  "when",
-  "delay",
-  "delayChildren",
-  "staggerChildren",
-  "staggerDirection",
-  "repeat",
-  "repeatType",
-  "repeatDelay",
-  "from",
-  "elapsed"
-]);
-function isTransitionDefined(transition) {
-  for (const key in transition) {
-    if (!orchestrationKeys.has(key))
-      return true;
-  }
-  return false;
-}
-const animateMotionValue = (name, value, target, transition = {}, element, isHandoff) => (onComplete) => {
-  const valueTransition = getValueTransition(transition, name) || {};
-  const delay2 = valueTransition.delay || transition.delay || 0;
-  let { elapsed = 0 } = transition;
-  elapsed = elapsed - /* @__PURE__ */ secondsToMilliseconds(delay2);
-  const options = {
-    keyframes: Array.isArray(target) ? target : [null, target],
-    ease: "easeOut",
-    velocity: value.getVelocity(),
-    ...valueTransition,
-    delay: -elapsed,
-    onUpdate: (v) => {
-      value.set(v);
-      valueTransition.onUpdate && valueTransition.onUpdate(v);
-    },
-    onComplete: () => {
-      onComplete();
-      valueTransition.onComplete && valueTransition.onComplete();
-    },
-    name,
-    motionValue: value,
-    element: isHandoff ? void 0 : element
-  };
-  if (!isTransitionDefined(valueTransition)) {
-    Object.assign(options, getDefaultTransition(name, options));
-  }
-  options.duration && (options.duration = /* @__PURE__ */ secondsToMilliseconds(options.duration));
-  options.repeatDelay && (options.repeatDelay = /* @__PURE__ */ secondsToMilliseconds(options.repeatDelay));
-  if (options.from !== void 0) {
-    options.keyframes[0] = options.from;
-  }
-  let shouldSkip = false;
-  if (options.type === false || options.duration === 0 && !options.repeatDelay) {
-    makeAnimationInstant(options);
-    if (options.delay === 0) {
-      shouldSkip = true;
-    }
-  }
-  if (MotionGlobalConfig.instantAnimations || MotionGlobalConfig.skipAnimations || (element == null ? void 0 : element.shouldSkipAnimations)) {
-    shouldSkip = true;
-    makeAnimationInstant(options);
-    options.delay = 0;
-  }
-  options.allowFlatten = !valueTransition.type && !valueTransition.ease;
-  if (shouldSkip && !isHandoff && value.get() !== void 0) {
-    const finalKeyframe = getFinalKeyframe(options.keyframes, valueTransition);
-    if (finalKeyframe !== void 0) {
-      frame.update(() => {
-        options.onUpdate(finalKeyframe);
-        options.onComplete();
-      });
-      return;
-    }
-  }
-  return valueTransition.isSync ? new JSAnimation(options) : new AsyncMotionValueAnimation(options);
-};
-function getValueState(visualElement) {
-  const state = [{}, {}];
-  visualElement == null ? void 0 : visualElement.values.forEach((value, key) => {
-    state[0][key] = value.get();
-    state[1][key] = value.getVelocity();
-  });
-  return state;
-}
-function resolveVariantFromProps(props, definition, custom, visualElement) {
-  if (typeof definition === "function") {
-    const [current, velocity] = getValueState(visualElement);
-    definition = definition(custom !== void 0 ? custom : props.custom, current, velocity);
-  }
-  if (typeof definition === "string") {
-    definition = props.variants && props.variants[definition];
-  }
-  if (typeof definition === "function") {
-    const [current, velocity] = getValueState(visualElement);
-    definition = definition(custom !== void 0 ? custom : props.custom, current, velocity);
-  }
-  return definition;
-}
-function resolveVariant(visualElement, definition, custom) {
-  const props = visualElement.getProps();
-  return resolveVariantFromProps(props, definition, custom !== void 0 ? custom : props.custom, visualElement);
-}
-const positionalKeys = /* @__PURE__ */ new Set([
-  "width",
-  "height",
-  "top",
-  "left",
-  "right",
-  "bottom",
-  ...transformPropOrder
-]);
-const MAX_VELOCITY_DELTA = 30;
-const isFloat = (value) => {
-  return !isNaN(parseFloat(value));
-};
-class MotionValue {
-  /**
-   * @param init - The initiating value
-   * @param config - Optional configuration options
-   *
-   * -  `transformer`: A function to transform incoming values with.
-   */
-  constructor(init, options = {}) {
-    this.canTrackVelocity = null;
-    this.events = {};
-    this.updateAndNotify = (v) => {
-      var _a;
-      const currentTime = time.now();
-      if (this.updatedAt !== currentTime) {
-        this.setPrevFrameValue();
-      }
-      this.prev = this.current;
-      this.setCurrent(v);
-      if (this.current !== this.prev) {
-        (_a = this.events.change) == null ? void 0 : _a.notify(this.current);
-        if (this.dependents) {
-          for (const dependent of this.dependents) {
-            dependent.dirty();
-          }
-        }
-      }
-    };
-    this.hasAnimated = false;
-    this.setCurrent(init);
-    this.owner = options.owner;
-  }
-  setCurrent(current) {
-    this.current = current;
-    this.updatedAt = time.now();
-    if (this.canTrackVelocity === null && current !== void 0) {
-      this.canTrackVelocity = isFloat(this.current);
-    }
-  }
-  setPrevFrameValue(prevFrameValue = this.current) {
-    this.prevFrameValue = prevFrameValue;
-    this.prevUpdatedAt = this.updatedAt;
-  }
-  /**
-   * Adds a function that will be notified when the `MotionValue` is updated.
-   *
-   * It returns a function that, when called, will cancel the subscription.
-   *
-   * When calling `onChange` inside a React component, it should be wrapped with the
-   * `useEffect` hook. As it returns an unsubscribe function, this should be returned
-   * from the `useEffect` function to ensure you don't add duplicate subscribers..
-   *
-   * ```jsx
-   * export const MyComponent = () => {
-   *   const x = useMotionValue(0)
-   *   const y = useMotionValue(0)
-   *   const opacity = useMotionValue(1)
-   *
-   *   useEffect(() => {
-   *     function updateOpacity() {
-   *       const maxXY = Math.max(x.get(), y.get())
-   *       const newOpacity = transform(maxXY, [0, 100], [1, 0])
-   *       opacity.set(newOpacity)
-   *     }
-   *
-   *     const unsubscribeX = x.on("change", updateOpacity)
-   *     const unsubscribeY = y.on("change", updateOpacity)
-   *
-   *     return () => {
-   *       unsubscribeX()
-   *       unsubscribeY()
-   *     }
-   *   }, [])
-   *
-   *   return <motion.div style={{ x }} />
-   * }
-   * ```
-   *
-   * @param subscriber - A function that receives the latest value.
-   * @returns A function that, when called, will cancel this subscription.
-   *
-   * @deprecated
-   */
-  onChange(subscription) {
-    return this.on("change", subscription);
-  }
-  on(eventName, callback) {
-    if (!this.events[eventName]) {
-      this.events[eventName] = new SubscriptionManager();
-    }
-    const unsubscribe = this.events[eventName].add(callback);
-    if (eventName === "change") {
-      return () => {
-        unsubscribe();
-        frame.read(() => {
-          if (!this.events.change.getSize()) {
-            this.stop();
-          }
-        });
-      };
-    }
-    return unsubscribe;
-  }
-  clearListeners() {
-    for (const eventManagers in this.events) {
-      this.events[eventManagers].clear();
-    }
-  }
-  /**
-   * Attaches a passive effect to the `MotionValue`.
-   */
-  attach(passiveEffect, stopPassiveEffect) {
-    this.passiveEffect = passiveEffect;
-    this.stopPassiveEffect = stopPassiveEffect;
-  }
-  /**
-   * Sets the state of the `MotionValue`.
-   *
-   * @remarks
-   *
-   * ```jsx
-   * const x = useMotionValue(0)
-   * x.set(10)
-   * ```
-   *
-   * @param latest - Latest value to set.
-   * @param render - Whether to notify render subscribers. Defaults to `true`
-   *
-   * @public
-   */
-  set(v) {
-    if (!this.passiveEffect) {
-      this.updateAndNotify(v);
-    } else {
-      this.passiveEffect(v, this.updateAndNotify);
-    }
-  }
-  setWithVelocity(prev, current, delta) {
-    this.set(current);
-    this.prev = void 0;
-    this.prevFrameValue = prev;
-    this.prevUpdatedAt = this.updatedAt - delta;
-  }
-  /**
-   * Set the state of the `MotionValue`, stopping any active animations,
-   * effects, and resets velocity to `0`.
-   */
-  jump(v, endAnimation = true) {
-    this.updateAndNotify(v);
-    this.prev = v;
-    this.prevUpdatedAt = this.prevFrameValue = void 0;
-    endAnimation && this.stop();
-    if (this.stopPassiveEffect)
-      this.stopPassiveEffect();
-  }
-  dirty() {
-    var _a;
-    (_a = this.events.change) == null ? void 0 : _a.notify(this.current);
-  }
-  addDependent(dependent) {
-    if (!this.dependents) {
-      this.dependents = /* @__PURE__ */ new Set();
-    }
-    this.dependents.add(dependent);
-  }
-  removeDependent(dependent) {
-    if (this.dependents) {
-      this.dependents.delete(dependent);
-    }
-  }
-  /**
-   * Returns the latest state of `MotionValue`
-   *
-   * @returns - The latest state of `MotionValue`
-   *
-   * @public
-   */
-  get() {
-    return this.current;
-  }
-  /**
-   * @public
-   */
-  getPrevious() {
-    return this.prev;
-  }
-  /**
-   * Returns the latest velocity of `MotionValue`
-   *
-   * @returns - The latest velocity of `MotionValue`. Returns `0` if the state is non-numerical.
-   *
-   * @public
-   */
-  getVelocity() {
-    const currentTime = time.now();
-    if (!this.canTrackVelocity || this.prevFrameValue === void 0 || currentTime - this.updatedAt > MAX_VELOCITY_DELTA) {
-      return 0;
-    }
-    const delta = Math.min(this.updatedAt - this.prevUpdatedAt, MAX_VELOCITY_DELTA);
-    return velocityPerSecond(parseFloat(this.current) - parseFloat(this.prevFrameValue), delta);
-  }
-  /**
-   * Registers a new animation to control this `MotionValue`. Only one
-   * animation can drive a `MotionValue` at one time.
-   *
-   * ```jsx
-   * value.start()
-   * ```
-   *
-   * @param animation - A function that starts the provided animation
-   */
-  start(startAnimation) {
-    this.stop();
-    return new Promise((resolve) => {
-      this.hasAnimated = true;
-      this.animation = startAnimation(resolve);
-      if (this.events.animationStart) {
-        this.events.animationStart.notify();
-      }
-    }).then(() => {
-      if (this.events.animationComplete) {
-        this.events.animationComplete.notify();
-      }
-      this.clearAnimation();
-    });
-  }
-  /**
-   * Stop the currently active animation.
-   *
-   * @public
-   */
-  stop() {
-    if (this.animation) {
-      this.animation.stop();
-      if (this.events.animationCancel) {
-        this.events.animationCancel.notify();
-      }
-    }
-    this.clearAnimation();
-  }
-  /**
-   * Returns `true` if this value is currently animating.
-   *
-   * @public
-   */
-  isAnimating() {
-    return !!this.animation;
-  }
-  clearAnimation() {
-    delete this.animation;
-  }
-  /**
-   * Destroy and clean up subscribers to this `MotionValue`.
-   *
-   * The `MotionValue` hooks like `useMotionValue` and `useTransform` automatically
-   * handle the lifecycle of the returned `MotionValue`, so this method is only necessary if you've manually
-   * created a `MotionValue` via the `motionValue` function.
-   *
-   * @public
-   */
-  destroy() {
-    var _a, _b;
-    (_a = this.dependents) == null ? void 0 : _a.clear();
-    (_b = this.events.destroy) == null ? void 0 : _b.notify();
-    this.clearListeners();
-    this.stop();
-    if (this.stopPassiveEffect) {
-      this.stopPassiveEffect();
-    }
-  }
-}
-function motionValue(init, options) {
-  return new MotionValue(init, options);
-}
-const isKeyframesTarget = (v) => {
-  return Array.isArray(v);
-};
-function setMotionValue(visualElement, key, value) {
-  if (visualElement.hasValue(key)) {
-    visualElement.getValue(key).set(value);
-  } else {
-    visualElement.addValue(key, motionValue(value));
-  }
-}
-function resolveFinalValueInKeyframes(v) {
-  return isKeyframesTarget(v) ? v[v.length - 1] || 0 : v;
-}
-function setTarget(visualElement, definition) {
-  const resolved = resolveVariant(visualElement, definition);
-  let { transitionEnd = {}, transition = {}, ...target } = resolved || {};
-  target = { ...target, ...transitionEnd };
-  for (const key in target) {
-    const value = resolveFinalValueInKeyframes(target[key]);
-    setMotionValue(visualElement, key, value);
-  }
-}
-const isMotionValue = (value) => Boolean(value && value.getVelocity);
-function isWillChangeMotionValue(value) {
-  return Boolean(isMotionValue(value) && value.add);
-}
-function addValueToWillChange(visualElement, key) {
-  const willChange = visualElement.getValue("willChange");
-  if (isWillChangeMotionValue(willChange)) {
-    return willChange.add(key);
-  } else if (!willChange && MotionGlobalConfig.WillChange) {
-    const newWillChange = new MotionGlobalConfig.WillChange("auto");
-    visualElement.addValue("willChange", newWillChange);
-    newWillChange.add(key);
-  }
-}
-function camelToDash(str) {
-  return str.replace(/([A-Z])/g, (match) => `-${match.toLowerCase()}`);
-}
-const optimizedAppearDataId = "framerAppearId";
-const optimizedAppearDataAttribute = "data-" + camelToDash(optimizedAppearDataId);
-function getOptimisedAppearId(visualElement) {
-  return visualElement.props[optimizedAppearDataAttribute];
-}
-function shouldBlockAnimation({ protectedKeys, needsAnimating }, key) {
-  const shouldBlock = protectedKeys.hasOwnProperty(key) && needsAnimating[key] !== true;
-  needsAnimating[key] = false;
-  return shouldBlock;
-}
-function animateTarget(visualElement, targetAndTransition, { delay: delay2 = 0, transitionOverride, type } = {}) {
-  let { transition, transitionEnd, ...target } = targetAndTransition;
-  const defaultTransition = visualElement.getDefaultTransition();
-  transition = transition ? resolveTransition(transition, defaultTransition) : defaultTransition;
-  const reduceMotion = transition == null ? void 0 : transition.reduceMotion;
-  if (transitionOverride)
-    transition = transitionOverride;
-  const animations2 = [];
-  const animationTypeState = type && visualElement.animationState && visualElement.animationState.getState()[type];
-  for (const key in target) {
-    const value = visualElement.getValue(key, visualElement.latestValues[key] ?? null);
-    const valueTarget = target[key];
-    if (valueTarget === void 0 || animationTypeState && shouldBlockAnimation(animationTypeState, key)) {
-      continue;
-    }
-    const valueTransition = {
-      delay: delay2,
-      ...getValueTransition(transition || {}, key)
-    };
-    const currentValue = value.get();
-    if (currentValue !== void 0 && !value.isAnimating() && !Array.isArray(valueTarget) && valueTarget === currentValue && !valueTransition.velocity) {
-      frame.update(() => value.set(valueTarget));
-      continue;
-    }
-    let isHandoff = false;
-    if (window.MotionHandoffAnimation) {
-      const appearId = getOptimisedAppearId(visualElement);
-      if (appearId) {
-        const startTime = window.MotionHandoffAnimation(appearId, key, frame);
-        if (startTime !== null) {
-          valueTransition.startTime = startTime;
-          isHandoff = true;
-        }
-      }
-    }
-    addValueToWillChange(visualElement, key);
-    const shouldReduceMotion = reduceMotion ?? visualElement.shouldReduceMotion;
-    value.start(animateMotionValue(key, value, valueTarget, shouldReduceMotion && positionalKeys.has(key) ? { type: false } : valueTransition, visualElement, isHandoff));
-    const animation = value.animation;
-    if (animation) {
-      animations2.push(animation);
-    }
-  }
-  if (transitionEnd) {
-    const applyTransitionEnd = () => frame.update(() => {
-      transitionEnd && setTarget(visualElement, transitionEnd);
-    });
-    if (animations2.length) {
-      Promise.all(animations2).then(applyTransitionEnd);
-    } else {
-      applyTransitionEnd();
-    }
-  }
-  return animations2;
-}
-function animateVariant(visualElement, variant, options = {}) {
-  var _a;
-  const resolved = resolveVariant(visualElement, variant, options.type === "exit" ? (_a = visualElement.presenceContext) == null ? void 0 : _a.custom : void 0);
-  let { transition = visualElement.getDefaultTransition() || {} } = resolved || {};
-  if (options.transitionOverride) {
-    transition = options.transitionOverride;
-  }
-  const getAnimation = resolved ? () => Promise.all(animateTarget(visualElement, resolved, options)) : () => Promise.resolve();
-  const getChildAnimations = visualElement.variantChildren && visualElement.variantChildren.size ? (forwardDelay = 0) => {
-    const { delayChildren = 0, staggerChildren, staggerDirection } = transition;
-    return animateChildren(visualElement, variant, forwardDelay, delayChildren, staggerChildren, staggerDirection, options);
-  } : () => Promise.resolve();
-  const { when } = transition;
-  if (when) {
-    const [first, last] = when === "beforeChildren" ? [getAnimation, getChildAnimations] : [getChildAnimations, getAnimation];
-    return first().then(() => last());
-  } else {
-    return Promise.all([getAnimation(), getChildAnimations(options.delay)]);
-  }
-}
-function animateChildren(visualElement, variant, delay2 = 0, delayChildren = 0, staggerChildren = 0, staggerDirection = 1, options) {
-  const animations2 = [];
-  for (const child of visualElement.variantChildren) {
-    child.notify("AnimationStart", variant);
-    animations2.push(animateVariant(child, variant, {
-      ...options,
-      delay: delay2 + (typeof delayChildren === "function" ? 0 : delayChildren) + calcChildStagger(visualElement.variantChildren, child, delayChildren, staggerChildren, staggerDirection)
-    }).then(() => child.notify("AnimationComplete", variant)));
-  }
-  return Promise.all(animations2);
-}
-function animateVisualElement(visualElement, definition, options = {}) {
-  visualElement.notify("AnimationStart", definition);
-  let animation;
-  if (Array.isArray(definition)) {
-    const animations2 = definition.map((variant) => animateVariant(visualElement, variant, options));
-    animation = Promise.all(animations2);
-  } else if (typeof definition === "string") {
-    animation = animateVariant(visualElement, definition, options);
-  } else {
-    const resolvedDefinition = typeof definition === "function" ? resolveVariant(visualElement, definition, options.custom) : definition;
-    animation = Promise.all(animateTarget(visualElement, resolvedDefinition, options));
-  }
-  return animation.then(() => {
-    visualElement.notify("AnimationComplete", definition);
-  });
-}
-const auto = {
-  test: (v) => v === "auto",
-  parse: (v) => v
-};
-const testValueType = (v) => (type) => type.test(v);
-const dimensionValueTypes = [number, px, percent, degrees, vw, vh, auto];
-const findDimensionValueType = (v) => dimensionValueTypes.find(testValueType(v));
-function isNone(value) {
-  if (typeof value === "number") {
-    return value === 0;
-  } else if (value !== null) {
-    return value === "none" || value === "0" || isZeroValueString(value);
-  } else {
-    return true;
-  }
-}
-const maxDefaults = /* @__PURE__ */ new Set(["brightness", "contrast", "saturate", "opacity"]);
-function applyDefaultFilter(v) {
-  const [name, value] = v.slice(0, -1).split("(");
-  if (name === "drop-shadow")
-    return v;
-  const [number2] = value.match(floatRegex) || [];
-  if (!number2)
-    return v;
-  const unit = value.replace(number2, "");
-  let defaultValue = maxDefaults.has(name) ? 1 : 0;
-  if (number2 !== value)
-    defaultValue *= 100;
-  return name + "(" + defaultValue + unit + ")";
-}
-const functionRegex = /\b([a-z-]*)\(.*?\)/gu;
-const filter = {
-  ...complex,
-  getAnimatableNone: (v) => {
-    const functions = v.match(functionRegex);
-    return functions ? functions.map(applyDefaultFilter).join(" ") : v;
-  }
-};
-const mask = {
-  ...complex,
-  getAnimatableNone: (v) => {
-    const parsed = complex.parse(v);
-    const transformer = complex.createTransformer(v);
-    return transformer(parsed.map((v2) => typeof v2 === "number" ? 0 : typeof v2 === "object" ? { ...v2, alpha: 1 } : v2));
-  }
-};
-const int = {
-  ...number,
-  transform: Math.round
-};
-const transformValueTypes = {
-  rotate: degrees,
-  rotateX: degrees,
-  rotateY: degrees,
-  rotateZ: degrees,
-  scale,
-  scaleX: scale,
-  scaleY: scale,
-  scaleZ: scale,
-  skew: degrees,
-  skewX: degrees,
-  skewY: degrees,
-  distance: px,
-  translateX: px,
-  translateY: px,
-  translateZ: px,
-  x: px,
-  y: px,
-  z: px,
-  perspective: px,
-  transformPerspective: px,
-  opacity: alpha,
-  originX: progressPercentage,
-  originY: progressPercentage,
-  originZ: px
-};
-const numberValueTypes = {
-  // Border props
-  borderWidth: px,
-  borderTopWidth: px,
-  borderRightWidth: px,
-  borderBottomWidth: px,
-  borderLeftWidth: px,
-  borderRadius: px,
-  borderTopLeftRadius: px,
-  borderTopRightRadius: px,
-  borderBottomRightRadius: px,
-  borderBottomLeftRadius: px,
-  // Positioning props
-  width: px,
-  maxWidth: px,
-  height: px,
-  maxHeight: px,
-  top: px,
-  right: px,
-  bottom: px,
-  left: px,
-  inset: px,
-  insetBlock: px,
-  insetBlockStart: px,
-  insetBlockEnd: px,
-  insetInline: px,
-  insetInlineStart: px,
-  insetInlineEnd: px,
-  // Spacing props
-  padding: px,
-  paddingTop: px,
-  paddingRight: px,
-  paddingBottom: px,
-  paddingLeft: px,
-  paddingBlock: px,
-  paddingBlockStart: px,
-  paddingBlockEnd: px,
-  paddingInline: px,
-  paddingInlineStart: px,
-  paddingInlineEnd: px,
-  margin: px,
-  marginTop: px,
-  marginRight: px,
-  marginBottom: px,
-  marginLeft: px,
-  marginBlock: px,
-  marginBlockStart: px,
-  marginBlockEnd: px,
-  marginInline: px,
-  marginInlineStart: px,
-  marginInlineEnd: px,
-  // Typography
-  fontSize: px,
-  // Misc
-  backgroundPositionX: px,
-  backgroundPositionY: px,
-  ...transformValueTypes,
-  zIndex: int,
-  // SVG
-  fillOpacity: alpha,
-  strokeOpacity: alpha,
-  numOctaves: int
-};
-const defaultValueTypes = {
-  ...numberValueTypes,
-  // Color props
-  color,
-  backgroundColor: color,
-  outlineColor: color,
-  fill: color,
-  stroke: color,
-  // Border props
-  borderColor: color,
-  borderTopColor: color,
-  borderRightColor: color,
-  borderBottomColor: color,
-  borderLeftColor: color,
-  filter,
-  WebkitFilter: filter,
-  mask,
-  WebkitMask: mask
-};
-const getDefaultValueType = (key) => defaultValueTypes[key];
-const customTypes = /* @__PURE__ */ new Set([filter, mask]);
-function getAnimatableNone(key, value) {
-  let defaultValueType = getDefaultValueType(key);
-  if (!customTypes.has(defaultValueType))
-    defaultValueType = complex;
-  return defaultValueType.getAnimatableNone ? defaultValueType.getAnimatableNone(value) : void 0;
-}
-const invalidTemplates = /* @__PURE__ */ new Set(["auto", "none", "0"]);
-function makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, name) {
-  let i = 0;
-  let animatableTemplate = void 0;
-  while (i < unresolvedKeyframes.length && !animatableTemplate) {
-    const keyframe = unresolvedKeyframes[i];
-    if (typeof keyframe === "string" && !invalidTemplates.has(keyframe) && analyseComplexValue(keyframe).values.length) {
-      animatableTemplate = unresolvedKeyframes[i];
-    }
-    i++;
-  }
-  if (animatableTemplate && name) {
-    for (const noneIndex of noneKeyframeIndexes) {
-      unresolvedKeyframes[noneIndex] = getAnimatableNone(name, animatableTemplate);
-    }
-  }
-}
-class DOMKeyframesResolver extends KeyframeResolver {
-  constructor(unresolvedKeyframes, onComplete, name, motionValue2, element) {
-    super(unresolvedKeyframes, onComplete, name, motionValue2, element, true);
-  }
-  readKeyframes() {
-    const { unresolvedKeyframes, element, name } = this;
-    if (!element || !element.current)
-      return;
-    super.readKeyframes();
-    for (let i = 0; i < unresolvedKeyframes.length; i++) {
-      let keyframe = unresolvedKeyframes[i];
-      if (typeof keyframe === "string") {
-        keyframe = keyframe.trim();
-        if (isCSSVariableToken(keyframe)) {
-          const resolved = getVariableValue(keyframe, element.current);
-          if (resolved !== void 0) {
-            unresolvedKeyframes[i] = resolved;
-          }
-          if (i === unresolvedKeyframes.length - 1) {
-            this.finalKeyframe = keyframe;
-          }
-        }
-      }
-    }
-    this.resolveNoneKeyframes();
-    if (!positionalKeys.has(name) || unresolvedKeyframes.length !== 2) {
-      return;
-    }
-    const [origin, target] = unresolvedKeyframes;
-    const originType = findDimensionValueType(origin);
-    const targetType = findDimensionValueType(target);
-    const originHasVar = containsCSSVariable(origin);
-    const targetHasVar = containsCSSVariable(target);
-    if (originHasVar !== targetHasVar && positionalValues[name]) {
-      this.needsMeasurement = true;
-      return;
-    }
-    if (originType === targetType)
-      return;
-    if (isNumOrPxType(originType) && isNumOrPxType(targetType)) {
-      for (let i = 0; i < unresolvedKeyframes.length; i++) {
-        const value = unresolvedKeyframes[i];
-        if (typeof value === "string") {
-          unresolvedKeyframes[i] = parseFloat(value);
-        }
-      }
-    } else if (positionalValues[name]) {
-      this.needsMeasurement = true;
-    }
-  }
-  resolveNoneKeyframes() {
-    const { unresolvedKeyframes, name } = this;
-    const noneKeyframeIndexes = [];
-    for (let i = 0; i < unresolvedKeyframes.length; i++) {
-      if (unresolvedKeyframes[i] === null || isNone(unresolvedKeyframes[i])) {
-        noneKeyframeIndexes.push(i);
-      }
-    }
-    if (noneKeyframeIndexes.length) {
-      makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, name);
-    }
-  }
-  measureInitialState() {
-    const { element, unresolvedKeyframes, name } = this;
-    if (!element || !element.current)
-      return;
-    if (name === "height") {
-      this.suspendedScrollY = window.pageYOffset;
-    }
-    this.measuredOrigin = positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
-    unresolvedKeyframes[0] = this.measuredOrigin;
-    const measureKeyframe = unresolvedKeyframes[unresolvedKeyframes.length - 1];
-    if (measureKeyframe !== void 0) {
-      element.getValue(name, measureKeyframe).jump(measureKeyframe, false);
-    }
-  }
-  measureEndState() {
-    var _a;
-    const { element, name, unresolvedKeyframes } = this;
-    if (!element || !element.current)
-      return;
-    const value = element.getValue(name);
-    value && value.jump(this.measuredOrigin, false);
-    const finalKeyframeIndex = unresolvedKeyframes.length - 1;
-    const finalKeyframe = unresolvedKeyframes[finalKeyframeIndex];
-    unresolvedKeyframes[finalKeyframeIndex] = positionalValues[name](element.measureViewportBox(), window.getComputedStyle(element.current));
-    if (finalKeyframe !== null && this.finalKeyframe === void 0) {
-      this.finalKeyframe = finalKeyframe;
-    }
-    if ((_a = this.removedTransforms) == null ? void 0 : _a.length) {
-      this.removedTransforms.forEach(([unsetTransformName, unsetTransformValue]) => {
-        element.getValue(unsetTransformName).set(unsetTransformValue);
-      });
-    }
-    this.resolveNoneKeyframes();
-  }
-}
-function resolveElements(elementOrSelector, scope, selectorCache) {
-  if (elementOrSelector == null) {
-    return [];
-  }
-  if (elementOrSelector instanceof EventTarget) {
-    return [elementOrSelector];
-  } else if (typeof elementOrSelector === "string") {
-    let root2 = document;
-    const elements = (selectorCache == null ? void 0 : selectorCache[elementOrSelector]) ?? root2.querySelectorAll(elementOrSelector);
-    return elements ? Array.from(elements) : [];
-  }
-  return Array.from(elementOrSelector).filter((element) => element != null);
-}
-const getValueAsType = (value, type) => {
-  return type && typeof value === "number" ? type.transform(value) : value;
-};
-function isHTMLElement(element) {
-  return isObject(element) && "offsetHeight" in element && !("ownerSVGElement" in element);
-}
-const { schedule: microtask } = /* @__PURE__ */ createRenderBatcher(queueMicrotask, false);
-const isDragging = {
-  x: false,
-  y: false
-};
-function isDragActive() {
-  return isDragging.x || isDragging.y;
-}
-function setDragLock(axis) {
-  if (axis === "x" || axis === "y") {
-    if (isDragging[axis]) {
-      return null;
-    } else {
-      isDragging[axis] = true;
-      return () => {
-        isDragging[axis] = false;
-      };
-    }
-  } else {
-    if (isDragging.x || isDragging.y) {
-      return null;
-    } else {
-      isDragging.x = isDragging.y = true;
-      return () => {
-        isDragging.x = isDragging.y = false;
-      };
-    }
-  }
-}
-function setupGesture(elementOrSelector, options) {
-  const elements = resolveElements(elementOrSelector);
-  const gestureAbortController = new AbortController();
-  const eventOptions = {
-    passive: true,
-    ...options,
-    signal: gestureAbortController.signal
-  };
-  const cancel = () => gestureAbortController.abort();
-  return [elements, eventOptions, cancel];
-}
-function isValidHover(event) {
-  return !(event.pointerType === "touch" || isDragActive());
-}
-function hover(elementOrSelector, onHoverStart, options = {}) {
-  const [elements, eventOptions, cancel] = setupGesture(elementOrSelector, options);
-  elements.forEach((element) => {
-    let isPressed = false;
-    let deferredHoverEnd = false;
-    let hoverEndCallback;
-    const removePointerLeave = () => {
-      element.removeEventListener("pointerleave", onPointerLeave);
-    };
-    const endHover = (event) => {
-      if (hoverEndCallback) {
-        hoverEndCallback(event);
-        hoverEndCallback = void 0;
-      }
-      removePointerLeave();
-    };
-    const onPointerUp = (event) => {
-      isPressed = false;
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      if (deferredHoverEnd) {
-        deferredHoverEnd = false;
-        endHover(event);
-      }
-    };
-    const onPointerDown = () => {
-      isPressed = true;
-      window.addEventListener("pointerup", onPointerUp, eventOptions);
-      window.addEventListener("pointercancel", onPointerUp, eventOptions);
-    };
-    const onPointerLeave = (leaveEvent) => {
-      if (leaveEvent.pointerType === "touch")
-        return;
-      if (isPressed) {
-        deferredHoverEnd = true;
-        return;
-      }
-      endHover(leaveEvent);
-    };
-    const onPointerEnter = (enterEvent) => {
-      if (!isValidHover(enterEvent))
-        return;
-      deferredHoverEnd = false;
-      const onHoverEnd = onHoverStart(element, enterEvent);
-      if (typeof onHoverEnd !== "function")
-        return;
-      hoverEndCallback = onHoverEnd;
-      element.addEventListener("pointerleave", onPointerLeave, eventOptions);
-    };
-    element.addEventListener("pointerenter", onPointerEnter, eventOptions);
-    element.addEventListener("pointerdown", onPointerDown, eventOptions);
-  });
-  return cancel;
-}
-const isNodeOrChild = (parent, child) => {
-  if (!child) {
-    return false;
-  } else if (parent === child) {
-    return true;
-  } else {
-    return isNodeOrChild(parent, child.parentElement);
-  }
-};
-const isPrimaryPointer = (event) => {
-  if (event.pointerType === "mouse") {
-    return typeof event.button !== "number" || event.button <= 0;
-  } else {
-    return event.isPrimary !== false;
-  }
-};
-const keyboardAccessibleElements = /* @__PURE__ */ new Set([
-  "BUTTON",
-  "INPUT",
-  "SELECT",
-  "TEXTAREA",
-  "A"
-]);
-function isElementKeyboardAccessible(element) {
-  return keyboardAccessibleElements.has(element.tagName) || element.isContentEditable === true;
-}
-const textInputElements = /* @__PURE__ */ new Set(["INPUT", "SELECT", "TEXTAREA"]);
-function isElementTextInput(element) {
-  return textInputElements.has(element.tagName) || element.isContentEditable === true;
-}
-const isPressing = /* @__PURE__ */ new WeakSet();
-function filterEvents(callback) {
-  return (event) => {
-    if (event.key !== "Enter")
-      return;
-    callback(event);
-  };
-}
-function firePointerEvent(target, type) {
-  target.dispatchEvent(new PointerEvent("pointer" + type, { isPrimary: true, bubbles: true }));
-}
-const enableKeyboardPress = (focusEvent, eventOptions) => {
-  const element = focusEvent.currentTarget;
-  if (!element)
-    return;
-  const handleKeydown = filterEvents(() => {
-    if (isPressing.has(element))
-      return;
-    firePointerEvent(element, "down");
-    const handleKeyup = filterEvents(() => {
-      firePointerEvent(element, "up");
-    });
-    const handleBlur = () => firePointerEvent(element, "cancel");
-    element.addEventListener("keyup", handleKeyup, eventOptions);
-    element.addEventListener("blur", handleBlur, eventOptions);
-  });
-  element.addEventListener("keydown", handleKeydown, eventOptions);
-  element.addEventListener("blur", () => element.removeEventListener("keydown", handleKeydown), eventOptions);
-};
-function isValidPressEvent(event) {
-  return isPrimaryPointer(event) && !isDragActive();
-}
-const claimedPointerDownEvents = /* @__PURE__ */ new WeakSet();
-function press(targetOrSelector, onPressStart, options = {}) {
-  const [targets, eventOptions, cancelEvents] = setupGesture(targetOrSelector, options);
-  const startPress = (startEvent) => {
-    const target = startEvent.currentTarget;
-    if (!isValidPressEvent(startEvent))
-      return;
-    if (claimedPointerDownEvents.has(startEvent))
-      return;
-    isPressing.add(target);
-    if (options.stopPropagation) {
-      claimedPointerDownEvents.add(startEvent);
-    }
-    const onPressEnd = onPressStart(target, startEvent);
-    const onPointerEnd = (endEvent, success) => {
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerCancel);
-      if (isPressing.has(target)) {
-        isPressing.delete(target);
-      }
-      if (!isValidPressEvent(endEvent)) {
-        return;
-      }
-      if (typeof onPressEnd === "function") {
-        onPressEnd(endEvent, { success });
-      }
-    };
-    const onPointerUp = (upEvent) => {
-      onPointerEnd(upEvent, target === window || target === document || options.useGlobalTarget || isNodeOrChild(target, upEvent.target));
-    };
-    const onPointerCancel = (cancelEvent) => {
-      onPointerEnd(cancelEvent, false);
-    };
-    window.addEventListener("pointerup", onPointerUp, eventOptions);
-    window.addEventListener("pointercancel", onPointerCancel, eventOptions);
-  };
-  targets.forEach((target) => {
-    const pointerDownTarget = options.useGlobalTarget ? window : target;
-    pointerDownTarget.addEventListener("pointerdown", startPress, eventOptions);
-    if (isHTMLElement(target)) {
-      target.addEventListener("focus", (event) => enableKeyboardPress(event, eventOptions));
-      if (!isElementKeyboardAccessible(target) && !target.hasAttribute("tabindex")) {
-        target.tabIndex = 0;
-      }
-    }
-  });
-  return cancelEvents;
-}
-function isSVGElement(element) {
-  return isObject(element) && "ownerSVGElement" in element;
-}
-const resizeHandlers = /* @__PURE__ */ new WeakMap();
-let observer;
-const getSize = (borderBoxAxis, svgAxis, htmlAxis) => (target, borderBoxSize) => {
-  if (borderBoxSize && borderBoxSize[0]) {
-    return borderBoxSize[0][borderBoxAxis + "Size"];
-  } else if (isSVGElement(target) && "getBBox" in target) {
-    return target.getBBox()[svgAxis];
-  } else {
-    return target[htmlAxis];
-  }
-};
-const getWidth = /* @__PURE__ */ getSize("inline", "width", "offsetWidth");
-const getHeight = /* @__PURE__ */ getSize("block", "height", "offsetHeight");
-function notifyTarget({ target, borderBoxSize }) {
-  var _a;
-  (_a = resizeHandlers.get(target)) == null ? void 0 : _a.forEach((handler) => {
-    handler(target, {
-      get width() {
-        return getWidth(target, borderBoxSize);
-      },
-      get height() {
-        return getHeight(target, borderBoxSize);
-      }
-    });
-  });
-}
-function notifyAll(entries) {
-  entries.forEach(notifyTarget);
-}
-function createResizeObserver() {
-  if (typeof ResizeObserver === "undefined")
-    return;
-  observer = new ResizeObserver(notifyAll);
-}
-function resizeElement(target, handler) {
-  if (!observer)
-    createResizeObserver();
-  const elements = resolveElements(target);
-  elements.forEach((element) => {
-    let elementHandlers = resizeHandlers.get(element);
-    if (!elementHandlers) {
-      elementHandlers = /* @__PURE__ */ new Set();
-      resizeHandlers.set(element, elementHandlers);
-    }
-    elementHandlers.add(handler);
-    observer == null ? void 0 : observer.observe(element);
-  });
-  return () => {
-    elements.forEach((element) => {
-      const elementHandlers = resizeHandlers.get(element);
-      elementHandlers == null ? void 0 : elementHandlers.delete(handler);
-      if (!(elementHandlers == null ? void 0 : elementHandlers.size)) {
-        observer == null ? void 0 : observer.unobserve(element);
-      }
-    });
-  };
-}
-const windowCallbacks = /* @__PURE__ */ new Set();
-let windowResizeHandler;
-function createWindowResizeHandler() {
-  windowResizeHandler = () => {
-    const info = {
-      get width() {
-        return window.innerWidth;
-      },
-      get height() {
-        return window.innerHeight;
-      }
-    };
-    windowCallbacks.forEach((callback) => callback(info));
-  };
-  window.addEventListener("resize", windowResizeHandler);
-}
-function resizeWindow(callback) {
-  windowCallbacks.add(callback);
-  if (!windowResizeHandler)
-    createWindowResizeHandler();
-  return () => {
-    windowCallbacks.delete(callback);
-    if (!windowCallbacks.size && typeof windowResizeHandler === "function") {
-      window.removeEventListener("resize", windowResizeHandler);
-      windowResizeHandler = void 0;
-    }
-  };
-}
-function resize(a, b) {
-  return typeof a === "function" ? resizeWindow(a) : resizeElement(a, b);
-}
-function isSVGSVGElement(element) {
-  return isSVGElement(element) && element.tagName === "svg";
-}
-const valueTypes = [...dimensionValueTypes, color, complex];
-const findValueType = (v) => valueTypes.find(testValueType(v));
-const createAxisDelta = () => ({
-  translate: 0,
-  scale: 1,
-  origin: 0,
-  originPoint: 0
-});
-const createDelta = () => ({
-  x: createAxisDelta(),
-  y: createAxisDelta()
-});
-const createAxis = () => ({ min: 0, max: 0 });
-const createBox = () => ({
-  x: createAxis(),
-  y: createAxis()
-});
-const visualElementStore = /* @__PURE__ */ new WeakMap();
-function isAnimationControls(v) {
-  return v !== null && typeof v === "object" && typeof v.start === "function";
-}
-function isVariantLabel(v) {
-  return typeof v === "string" || Array.isArray(v);
-}
-const variantPriorityOrder = [
-  "animate",
-  "whileInView",
-  "whileFocus",
-  "whileHover",
-  "whileTap",
-  "whileDrag",
-  "exit"
-];
-const variantProps = ["initial", ...variantPriorityOrder];
-function isControllingVariants(props) {
-  return isAnimationControls(props.animate) || variantProps.some((name) => isVariantLabel(props[name]));
-}
-function isVariantNode(props) {
-  return Boolean(isControllingVariants(props) || props.variants);
-}
-function updateMotionValuesFromProps(element, next, prev) {
-  for (const key in next) {
-    const nextValue = next[key];
-    const prevValue = prev[key];
-    if (isMotionValue(nextValue)) {
-      element.addValue(key, nextValue);
-    } else if (isMotionValue(prevValue)) {
-      element.addValue(key, motionValue(nextValue, { owner: element }));
-    } else if (prevValue !== nextValue) {
-      if (element.hasValue(key)) {
-        const existingValue = element.getValue(key);
-        if (existingValue.liveStyle === true) {
-          existingValue.jump(nextValue);
-        } else if (!existingValue.hasAnimated) {
-          existingValue.set(nextValue);
-        }
-      } else {
-        const latestValue = element.getStaticValue(key);
-        element.addValue(key, motionValue(latestValue !== void 0 ? latestValue : nextValue, { owner: element }));
-      }
-    }
-  }
-  for (const key in prev) {
-    if (next[key] === void 0)
-      element.removeValue(key);
-  }
-  return next;
-}
-const prefersReducedMotion = { current: null };
-const hasReducedMotionListener = { current: false };
-const isBrowser = typeof window !== "undefined";
-function initPrefersReducedMotion() {
-  hasReducedMotionListener.current = true;
-  if (!isBrowser)
-    return;
-  if (window.matchMedia) {
-    const motionMediaQuery = window.matchMedia("(prefers-reduced-motion)");
-    const setReducedMotionPreferences = () => prefersReducedMotion.current = motionMediaQuery.matches;
-    motionMediaQuery.addEventListener("change", setReducedMotionPreferences);
-    setReducedMotionPreferences();
-  } else {
-    prefersReducedMotion.current = false;
-  }
-}
-const propEventHandlers = [
-  "AnimationStart",
-  "AnimationComplete",
-  "Update",
-  "BeforeLayoutMeasure",
-  "LayoutMeasure",
-  "LayoutAnimationStart",
-  "LayoutAnimationComplete"
-];
-let featureDefinitions = {};
-function setFeatureDefinitions(definitions) {
-  featureDefinitions = definitions;
-}
-function getFeatureDefinitions() {
-  return featureDefinitions;
-}
-class VisualElement {
-  /**
-   * This method takes React props and returns found MotionValues. For example, HTML
-   * MotionValues will be found within the style prop, whereas for Three.js within attribute arrays.
-   *
-   * This isn't an abstract method as it needs calling in the constructor, but it is
-   * intended to be one.
-   */
-  scrapeMotionValuesFromProps(_props, _prevProps, _visualElement) {
-    return {};
-  }
-  constructor({ parent, props, presenceContext, reducedMotionConfig, skipAnimations, blockInitialAnimation, visualState }, options = {}) {
-    this.current = null;
-    this.children = /* @__PURE__ */ new Set();
-    this.isVariantNode = false;
-    this.isControllingVariants = false;
-    this.shouldReduceMotion = null;
-    this.shouldSkipAnimations = false;
-    this.values = /* @__PURE__ */ new Map();
-    this.KeyframeResolver = KeyframeResolver;
-    this.features = {};
-    this.valueSubscriptions = /* @__PURE__ */ new Map();
-    this.prevMotionValues = {};
-    this.hasBeenMounted = false;
-    this.events = {};
-    this.propEventSubscriptions = {};
-    this.notifyUpdate = () => this.notify("Update", this.latestValues);
-    this.render = () => {
-      if (!this.current)
-        return;
-      this.triggerBuild();
-      this.renderInstance(this.current, this.renderState, this.props.style, this.projection);
-    };
-    this.renderScheduledAt = 0;
-    this.scheduleRender = () => {
-      const now2 = time.now();
-      if (this.renderScheduledAt < now2) {
-        this.renderScheduledAt = now2;
-        frame.render(this.render, false, true);
-      }
-    };
-    const { latestValues, renderState } = visualState;
-    this.latestValues = latestValues;
-    this.baseTarget = { ...latestValues };
-    this.initialValues = props.initial ? { ...latestValues } : {};
-    this.renderState = renderState;
-    this.parent = parent;
-    this.props = props;
-    this.presenceContext = presenceContext;
-    this.depth = parent ? parent.depth + 1 : 0;
-    this.reducedMotionConfig = reducedMotionConfig;
-    this.skipAnimationsConfig = skipAnimations;
-    this.options = options;
-    this.blockInitialAnimation = Boolean(blockInitialAnimation);
-    this.isControllingVariants = isControllingVariants(props);
-    this.isVariantNode = isVariantNode(props);
-    if (this.isVariantNode) {
-      this.variantChildren = /* @__PURE__ */ new Set();
-    }
-    this.manuallyAnimateOnMount = Boolean(parent && parent.current);
-    const { willChange, ...initialMotionValues } = this.scrapeMotionValuesFromProps(props, {}, this);
-    for (const key in initialMotionValues) {
-      const value = initialMotionValues[key];
-      if (latestValues[key] !== void 0 && isMotionValue(value)) {
-        value.set(latestValues[key]);
-      }
-    }
-  }
-  mount(instance) {
-    var _a, _b;
-    if (this.hasBeenMounted) {
-      for (const key in this.initialValues) {
-        (_a = this.values.get(key)) == null ? void 0 : _a.jump(this.initialValues[key]);
-        this.latestValues[key] = this.initialValues[key];
-      }
-    }
-    this.current = instance;
-    visualElementStore.set(instance, this);
-    if (this.projection && !this.projection.instance) {
-      this.projection.mount(instance);
-    }
-    if (this.parent && this.isVariantNode && !this.isControllingVariants) {
-      this.removeFromVariantTree = this.parent.addVariantChild(this);
-    }
-    this.values.forEach((value, key) => this.bindToMotionValue(key, value));
-    if (this.reducedMotionConfig === "never") {
-      this.shouldReduceMotion = false;
-    } else if (this.reducedMotionConfig === "always") {
-      this.shouldReduceMotion = true;
-    } else {
-      if (!hasReducedMotionListener.current) {
-        initPrefersReducedMotion();
-      }
-      this.shouldReduceMotion = prefersReducedMotion.current;
-    }
-    this.shouldSkipAnimations = this.skipAnimationsConfig ?? false;
-    (_b = this.parent) == null ? void 0 : _b.addChild(this);
-    this.update(this.props, this.presenceContext);
-    this.hasBeenMounted = true;
-  }
-  unmount() {
-    var _a;
-    this.projection && this.projection.unmount();
-    cancelFrame(this.notifyUpdate);
-    cancelFrame(this.render);
-    this.valueSubscriptions.forEach((remove) => remove());
-    this.valueSubscriptions.clear();
-    this.removeFromVariantTree && this.removeFromVariantTree();
-    (_a = this.parent) == null ? void 0 : _a.removeChild(this);
-    for (const key in this.events) {
-      this.events[key].clear();
-    }
-    for (const key in this.features) {
-      const feature = this.features[key];
-      if (feature) {
-        feature.unmount();
-        feature.isMounted = false;
-      }
-    }
-    this.current = null;
-  }
-  addChild(child) {
-    this.children.add(child);
-    this.enteringChildren ?? (this.enteringChildren = /* @__PURE__ */ new Set());
-    this.enteringChildren.add(child);
-  }
-  removeChild(child) {
-    this.children.delete(child);
-    this.enteringChildren && this.enteringChildren.delete(child);
-  }
-  bindToMotionValue(key, value) {
-    if (this.valueSubscriptions.has(key)) {
-      this.valueSubscriptions.get(key)();
-    }
-    if (value.accelerate && acceleratedValues.has(key) && this.current instanceof HTMLElement) {
-      const { factory, keyframes: keyframes2, times, ease: ease2, duration } = value.accelerate;
-      const animation = new NativeAnimation({
-        element: this.current,
-        name: key,
-        keyframes: keyframes2,
-        times,
-        ease: ease2,
-        duration: /* @__PURE__ */ secondsToMilliseconds(duration)
-      });
-      const cleanup = factory(animation);
-      this.valueSubscriptions.set(key, () => {
-        cleanup();
-        animation.cancel();
-      });
-      return;
-    }
-    const valueIsTransform = transformProps.has(key);
-    if (valueIsTransform && this.onBindTransform) {
-      this.onBindTransform();
-    }
-    const removeOnChange = value.on("change", (latestValue) => {
-      this.latestValues[key] = latestValue;
-      this.props.onUpdate && frame.preRender(this.notifyUpdate);
-      if (valueIsTransform && this.projection) {
-        this.projection.isTransformDirty = true;
-      }
-      this.scheduleRender();
-    });
-    let removeSyncCheck;
-    if (typeof window !== "undefined" && window.MotionCheckAppearSync) {
-      removeSyncCheck = window.MotionCheckAppearSync(this, key, value);
-    }
-    this.valueSubscriptions.set(key, () => {
-      removeOnChange();
-      if (removeSyncCheck)
-        removeSyncCheck();
-      if (value.owner)
-        value.stop();
-    });
-  }
-  sortNodePosition(other) {
-    if (!this.current || !this.sortInstanceNodePosition || this.type !== other.type) {
-      return 0;
-    }
-    return this.sortInstanceNodePosition(this.current, other.current);
-  }
-  updateFeatures() {
-    let key = "animation";
-    for (key in featureDefinitions) {
-      const featureDefinition = featureDefinitions[key];
-      if (!featureDefinition)
-        continue;
-      const { isEnabled, Feature: FeatureConstructor } = featureDefinition;
-      if (!this.features[key] && FeatureConstructor && isEnabled(this.props)) {
-        this.features[key] = new FeatureConstructor(this);
-      }
-      if (this.features[key]) {
-        const feature = this.features[key];
-        if (feature.isMounted) {
-          feature.update();
-        } else {
-          feature.mount();
-          feature.isMounted = true;
-        }
-      }
-    }
-  }
-  triggerBuild() {
-    this.build(this.renderState, this.latestValues, this.props);
-  }
-  /**
-   * Measure the current viewport box with or without transforms.
-   * Only measures axis-aligned boxes, rotate and skew must be manually
-   * removed with a re-render to work.
-   */
-  measureViewportBox() {
-    return this.current ? this.measureInstanceViewportBox(this.current, this.props) : createBox();
-  }
-  getStaticValue(key) {
-    return this.latestValues[key];
-  }
-  setStaticValue(key, value) {
-    this.latestValues[key] = value;
-  }
-  /**
-   * Update the provided props. Ensure any newly-added motion values are
-   * added to our map, old ones removed, and listeners updated.
-   */
-  update(props, presenceContext) {
-    if (props.transformTemplate || this.props.transformTemplate) {
-      this.scheduleRender();
-    }
-    this.prevProps = this.props;
-    this.props = props;
-    this.prevPresenceContext = this.presenceContext;
-    this.presenceContext = presenceContext;
-    for (let i = 0; i < propEventHandlers.length; i++) {
-      const key = propEventHandlers[i];
-      if (this.propEventSubscriptions[key]) {
-        this.propEventSubscriptions[key]();
-        delete this.propEventSubscriptions[key];
-      }
-      const listenerName = "on" + key;
-      const listener = props[listenerName];
-      if (listener) {
-        this.propEventSubscriptions[key] = this.on(key, listener);
-      }
-    }
-    this.prevMotionValues = updateMotionValuesFromProps(this, this.scrapeMotionValuesFromProps(props, this.prevProps || {}, this), this.prevMotionValues);
-    if (this.handleChildMotionValue) {
-      this.handleChildMotionValue();
-    }
-  }
-  getProps() {
-    return this.props;
-  }
-  /**
-   * Returns the variant definition with a given name.
-   */
-  getVariant(name) {
-    return this.props.variants ? this.props.variants[name] : void 0;
-  }
-  /**
-   * Returns the defined default transition on this component.
-   */
-  getDefaultTransition() {
-    return this.props.transition;
-  }
-  getTransformPagePoint() {
-    return this.props.transformPagePoint;
-  }
-  getClosestVariantNode() {
-    return this.isVariantNode ? this : this.parent ? this.parent.getClosestVariantNode() : void 0;
-  }
-  /**
-   * Add a child visual element to our set of children.
-   */
-  addVariantChild(child) {
-    const closestVariantNode = this.getClosestVariantNode();
-    if (closestVariantNode) {
-      closestVariantNode.variantChildren && closestVariantNode.variantChildren.add(child);
-      return () => closestVariantNode.variantChildren.delete(child);
-    }
-  }
-  /**
-   * Add a motion value and bind it to this visual element.
-   */
-  addValue(key, value) {
-    const existingValue = this.values.get(key);
-    if (value !== existingValue) {
-      if (existingValue)
-        this.removeValue(key);
-      this.bindToMotionValue(key, value);
-      this.values.set(key, value);
-      this.latestValues[key] = value.get();
-    }
-  }
-  /**
-   * Remove a motion value and unbind any active subscriptions.
-   */
-  removeValue(key) {
-    this.values.delete(key);
-    const unsubscribe = this.valueSubscriptions.get(key);
-    if (unsubscribe) {
-      unsubscribe();
-      this.valueSubscriptions.delete(key);
-    }
-    delete this.latestValues[key];
-    this.removeValueFromRenderState(key, this.renderState);
-  }
-  /**
-   * Check whether we have a motion value for this key
-   */
-  hasValue(key) {
-    return this.values.has(key);
-  }
-  getValue(key, defaultValue) {
-    if (this.props.values && this.props.values[key]) {
-      return this.props.values[key];
-    }
-    let value = this.values.get(key);
-    if (value === void 0 && defaultValue !== void 0) {
-      value = motionValue(defaultValue === null ? void 0 : defaultValue, { owner: this });
-      this.addValue(key, value);
-    }
-    return value;
-  }
-  /**
-   * If we're trying to animate to a previously unencountered value,
-   * we need to check for it in our state and as a last resort read it
-   * directly from the instance (which might have performance implications).
-   */
-  readValue(key, target) {
-    let value = this.latestValues[key] !== void 0 || !this.current ? this.latestValues[key] : this.getBaseTargetFromProps(this.props, key) ?? this.readValueFromInstance(this.current, key, this.options);
-    if (value !== void 0 && value !== null) {
-      if (typeof value === "string" && (isNumericalString(value) || isZeroValueString(value))) {
-        value = parseFloat(value);
-      } else if (!findValueType(value) && complex.test(target)) {
-        value = getAnimatableNone(key, target);
-      }
-      this.setBaseTarget(key, isMotionValue(value) ? value.get() : value);
-    }
-    return isMotionValue(value) ? value.get() : value;
-  }
-  /**
-   * Set the base target to later animate back to. This is currently
-   * only hydrated on creation and when we first read a value.
-   */
-  setBaseTarget(key, value) {
-    this.baseTarget[key] = value;
-  }
-  /**
-   * Find the base target for a value thats been removed from all animation
-   * props.
-   */
-  getBaseTarget(key) {
-    var _a;
-    const { initial } = this.props;
-    let valueFromInitial;
-    if (typeof initial === "string" || typeof initial === "object") {
-      const variant = resolveVariantFromProps(this.props, initial, (_a = this.presenceContext) == null ? void 0 : _a.custom);
-      if (variant) {
-        valueFromInitial = variant[key];
-      }
-    }
-    if (initial && valueFromInitial !== void 0) {
-      return valueFromInitial;
-    }
-    const target = this.getBaseTargetFromProps(this.props, key);
-    if (target !== void 0 && !isMotionValue(target))
-      return target;
-    return this.initialValues[key] !== void 0 && valueFromInitial === void 0 ? void 0 : this.baseTarget[key];
-  }
-  on(eventName, callback) {
-    if (!this.events[eventName]) {
-      this.events[eventName] = new SubscriptionManager();
-    }
-    return this.events[eventName].add(callback);
-  }
-  notify(eventName, ...args) {
-    if (this.events[eventName]) {
-      this.events[eventName].notify(...args);
-    }
-  }
-  scheduleRenderMicrotask() {
-    microtask.render(this.render);
-  }
-}
-class DOMVisualElement extends VisualElement {
-  constructor() {
-    super(...arguments);
-    this.KeyframeResolver = DOMKeyframesResolver;
-  }
-  sortInstanceNodePosition(a, b) {
-    return a.compareDocumentPosition(b) & 2 ? 1 : -1;
-  }
-  getBaseTargetFromProps(props, key) {
-    const style2 = props.style;
-    return style2 ? style2[key] : void 0;
-  }
-  removeValueFromRenderState(key, { vars, style: style2 }) {
-    delete vars[key];
-    delete style2[key];
-  }
-  handleChildMotionValue() {
-    if (this.childSubscription) {
-      this.childSubscription();
-      delete this.childSubscription;
-    }
-    const { children } = this.props;
-    if (isMotionValue(children)) {
-      this.childSubscription = children.on("change", (latest) => {
-        if (this.current) {
-          this.current.textContent = `${latest}`;
-        }
-      });
-    }
-  }
-}
-class Feature {
-  constructor(node) {
-    this.isMounted = false;
-    this.node = node;
-  }
-  update() {
-  }
-}
-function convertBoundingBoxToBox({ top, left, right, bottom }) {
-  return {
-    x: { min: left, max: right },
-    y: { min: top, max: bottom }
-  };
-}
-function convertBoxToBoundingBox({ x, y }) {
-  return { top: y.min, right: x.max, bottom: y.max, left: x.min };
-}
-function transformBoxPoints(point, transformPoint2) {
-  if (!transformPoint2)
-    return point;
-  const topLeft = transformPoint2({ x: point.left, y: point.top });
-  const bottomRight = transformPoint2({ x: point.right, y: point.bottom });
-  return {
-    top: topLeft.y,
-    left: topLeft.x,
-    bottom: bottomRight.y,
-    right: bottomRight.x
-  };
-}
-function isIdentityScale(scale2) {
-  return scale2 === void 0 || scale2 === 1;
-}
-function hasScale({ scale: scale2, scaleX: scaleX2, scaleY: scaleY2 }) {
-  return !isIdentityScale(scale2) || !isIdentityScale(scaleX2) || !isIdentityScale(scaleY2);
-}
-function hasTransform(values) {
-  return hasScale(values) || has2DTranslate(values) || values.z || values.rotate || values.rotateX || values.rotateY || values.skewX || values.skewY;
-}
-function has2DTranslate(values) {
-  return is2DTranslate(values.x) || is2DTranslate(values.y);
-}
-function is2DTranslate(value) {
-  return value && value !== "0%";
-}
-function scalePoint(point, scale2, originPoint) {
-  const distanceFromOrigin = point - originPoint;
-  const scaled = scale2 * distanceFromOrigin;
-  return originPoint + scaled;
-}
-function applyPointDelta(point, translate, scale2, originPoint, boxScale) {
-  if (boxScale !== void 0) {
-    point = scalePoint(point, boxScale, originPoint);
-  }
-  return scalePoint(point, scale2, originPoint) + translate;
-}
-function applyAxisDelta(axis, translate = 0, scale2 = 1, originPoint, boxScale) {
-  axis.min = applyPointDelta(axis.min, translate, scale2, originPoint, boxScale);
-  axis.max = applyPointDelta(axis.max, translate, scale2, originPoint, boxScale);
-}
-function applyBoxDelta(box, { x, y }) {
-  applyAxisDelta(box.x, x.translate, x.scale, x.originPoint);
-  applyAxisDelta(box.y, y.translate, y.scale, y.originPoint);
-}
-const TREE_SCALE_SNAP_MIN = 0.999999999999;
-const TREE_SCALE_SNAP_MAX = 1.0000000000001;
-function applyTreeDeltas(box, treeScale, treePath, isSharedTransition = false) {
-  var _a;
-  const treeLength = treePath.length;
-  if (!treeLength)
-    return;
-  treeScale.x = treeScale.y = 1;
-  let node;
-  let delta;
-  for (let i = 0; i < treeLength; i++) {
-    node = treePath[i];
-    delta = node.projectionDelta;
-    const { visualElement } = node.options;
-    if (visualElement && visualElement.props.style && visualElement.props.style.display === "contents") {
-      continue;
-    }
-    if (isSharedTransition && node.options.layoutScroll && node.scroll && node !== node.root) {
-      translateAxis(box.x, -node.scroll.offset.x);
-      translateAxis(box.y, -node.scroll.offset.y);
-    }
-    if (delta) {
-      treeScale.x *= delta.x.scale;
-      treeScale.y *= delta.y.scale;
-      applyBoxDelta(box, delta);
-    }
-    if (isSharedTransition && hasTransform(node.latestValues)) {
-      transformBox(box, node.latestValues, (_a = node.layout) == null ? void 0 : _a.layoutBox);
-    }
-  }
-  if (treeScale.x < TREE_SCALE_SNAP_MAX && treeScale.x > TREE_SCALE_SNAP_MIN) {
-    treeScale.x = 1;
-  }
-  if (treeScale.y < TREE_SCALE_SNAP_MAX && treeScale.y > TREE_SCALE_SNAP_MIN) {
-    treeScale.y = 1;
-  }
-}
-function translateAxis(axis, distance2) {
-  axis.min += distance2;
-  axis.max += distance2;
-}
-function transformAxis(axis, axisTranslate, axisScale, boxScale, axisOrigin = 0.5) {
-  const originPoint = mixNumber$1(axis.min, axis.max, axisOrigin);
-  applyAxisDelta(axis, axisTranslate, axisScale, originPoint, boxScale);
-}
-function resolveAxisTranslate(value, axis) {
-  if (typeof value === "string") {
-    return parseFloat(value) / 100 * (axis.max - axis.min);
-  }
-  return value;
-}
-function transformBox(box, transform, sourceBox) {
-  const resolveBox = sourceBox ?? box;
-  transformAxis(box.x, resolveAxisTranslate(transform.x, resolveBox.x), transform.scaleX, transform.scale, transform.originX);
-  transformAxis(box.y, resolveAxisTranslate(transform.y, resolveBox.y), transform.scaleY, transform.scale, transform.originY);
-}
-function measureViewportBox(instance, transformPoint2) {
-  return convertBoundingBoxToBox(transformBoxPoints(instance.getBoundingClientRect(), transformPoint2));
-}
-function measurePageBox(element, rootProjectionNode2, transformPagePoint) {
-  const viewportBox = measureViewportBox(element, transformPagePoint);
-  const { scroll } = rootProjectionNode2;
-  if (scroll) {
-    translateAxis(viewportBox.x, scroll.offset.x);
-    translateAxis(viewportBox.y, scroll.offset.y);
-  }
-  return viewportBox;
-}
-const translateAlias = {
-  x: "translateX",
-  y: "translateY",
-  z: "translateZ",
-  transformPerspective: "perspective"
-};
-const numTransforms = transformPropOrder.length;
-function buildTransform(latestValues, transform, transformTemplate) {
-  let transformString = "";
-  let transformIsDefault = true;
-  for (let i = 0; i < numTransforms; i++) {
-    const key = transformPropOrder[i];
-    const value = latestValues[key];
-    if (value === void 0)
-      continue;
-    let valueIsDefault = true;
-    if (typeof value === "number") {
-      valueIsDefault = value === (key.startsWith("scale") ? 1 : 0);
-    } else {
-      const parsed = parseFloat(value);
-      valueIsDefault = key.startsWith("scale") ? parsed === 1 : parsed === 0;
-    }
-    if (!valueIsDefault || transformTemplate) {
-      const valueAsType = getValueAsType(value, numberValueTypes[key]);
-      if (!valueIsDefault) {
-        transformIsDefault = false;
-        const transformName = translateAlias[key] || key;
-        transformString += `${transformName}(${valueAsType}) `;
-      }
-      if (transformTemplate) {
-        transform[key] = valueAsType;
-      }
-    }
-  }
-  transformString = transformString.trim();
-  if (transformTemplate) {
-    transformString = transformTemplate(transform, transformIsDefault ? "" : transformString);
-  } else if (transformIsDefault) {
-    transformString = "none";
-  }
-  return transformString;
-}
-function buildHTMLStyles(state, latestValues, transformTemplate) {
-  const { style: style2, vars, transformOrigin } = state;
-  let hasTransform2 = false;
-  let hasTransformOrigin = false;
-  for (const key in latestValues) {
-    const value = latestValues[key];
-    if (transformProps.has(key)) {
-      hasTransform2 = true;
-      continue;
-    } else if (isCSSVariableName(key)) {
-      vars[key] = value;
-      continue;
-    } else {
-      const valueAsType = getValueAsType(value, numberValueTypes[key]);
-      if (key.startsWith("origin")) {
-        hasTransformOrigin = true;
-        transformOrigin[key] = valueAsType;
-      } else {
-        style2[key] = valueAsType;
-      }
-    }
-  }
-  if (!latestValues.transform) {
-    if (hasTransform2 || transformTemplate) {
-      style2.transform = buildTransform(latestValues, state.transform, transformTemplate);
-    } else if (style2.transform) {
-      style2.transform = "none";
-    }
-  }
-  if (hasTransformOrigin) {
-    const { originX = "50%", originY = "50%", originZ = 0 } = transformOrigin;
-    style2.transformOrigin = `${originX} ${originY} ${originZ}`;
-  }
-}
-function renderHTML(element, { style: style2, vars }, styleProp, projection) {
-  const elementStyle = element.style;
-  let key;
-  for (key in style2) {
-    elementStyle[key] = style2[key];
-  }
-  projection == null ? void 0 : projection.applyProjectionStyles(elementStyle, styleProp);
-  for (key in vars) {
-    elementStyle.setProperty(key, vars[key]);
-  }
-}
-function pixelsToPercent(pixels, axis) {
-  if (axis.max === axis.min)
-    return 0;
-  return pixels / (axis.max - axis.min) * 100;
-}
-const correctBorderRadius = {
-  correct: (latest, node) => {
-    if (!node.target)
-      return latest;
-    if (typeof latest === "string") {
-      if (px.test(latest)) {
-        latest = parseFloat(latest);
-      } else {
-        return latest;
-      }
-    }
-    const x = pixelsToPercent(latest, node.target.x);
-    const y = pixelsToPercent(latest, node.target.y);
-    return `${x}% ${y}%`;
-  }
-};
-const correctBoxShadow = {
-  correct: (latest, { treeScale, projectionDelta }) => {
-    const original = latest;
-    const shadow = complex.parse(latest);
-    if (shadow.length > 5)
-      return original;
-    const template = complex.createTransformer(latest);
-    const offset = typeof shadow[0] !== "number" ? 1 : 0;
-    const xScale = projectionDelta.x.scale * treeScale.x;
-    const yScale = projectionDelta.y.scale * treeScale.y;
-    shadow[0 + offset] /= xScale;
-    shadow[1 + offset] /= yScale;
-    const averageScale = mixNumber$1(xScale, yScale, 0.5);
-    if (typeof shadow[2 + offset] === "number")
-      shadow[2 + offset] /= averageScale;
-    if (typeof shadow[3 + offset] === "number")
-      shadow[3 + offset] /= averageScale;
-    return template(shadow);
-  }
-};
-const scaleCorrectors = {
-  borderRadius: {
-    ...correctBorderRadius,
-    applyTo: [
-      "borderTopLeftRadius",
-      "borderTopRightRadius",
-      "borderBottomLeftRadius",
-      "borderBottomRightRadius"
-    ]
-  },
-  borderTopLeftRadius: correctBorderRadius,
-  borderTopRightRadius: correctBorderRadius,
-  borderBottomLeftRadius: correctBorderRadius,
-  borderBottomRightRadius: correctBorderRadius,
-  boxShadow: correctBoxShadow
-};
-function isForcedMotionValue(key, { layout: layout2, layoutId }) {
-  return transformProps.has(key) || key.startsWith("origin") || (layout2 || layoutId !== void 0) && (!!scaleCorrectors[key] || key === "opacity");
-}
-function scrapeMotionValuesFromProps$1(props, prevProps, visualElement) {
-  var _a;
-  const style2 = props.style;
-  const prevStyle = prevProps == null ? void 0 : prevProps.style;
-  const newValues = {};
-  if (!style2)
-    return newValues;
-  for (const key in style2) {
-    if (isMotionValue(style2[key]) || prevStyle && isMotionValue(prevStyle[key]) || isForcedMotionValue(key, props) || ((_a = visualElement == null ? void 0 : visualElement.getValue(key)) == null ? void 0 : _a.liveStyle) !== void 0) {
-      newValues[key] = style2[key];
-    }
-  }
-  return newValues;
-}
-function getComputedStyle$1(element) {
-  return window.getComputedStyle(element);
-}
-class HTMLVisualElement extends DOMVisualElement {
-  constructor() {
-    super(...arguments);
-    this.type = "html";
-    this.renderInstance = renderHTML;
-  }
-  readValueFromInstance(instance, key) {
-    var _a;
-    if (transformProps.has(key)) {
-      return ((_a = this.projection) == null ? void 0 : _a.isProjecting) ? defaultTransformValue(key) : readTransformValue(instance, key);
-    } else {
-      const computedStyle = getComputedStyle$1(instance);
-      const value = (isCSSVariableName(key) ? computedStyle.getPropertyValue(key) : computedStyle[key]) || 0;
-      return typeof value === "string" ? value.trim() : value;
-    }
-  }
-  measureInstanceViewportBox(instance, { transformPagePoint }) {
-    return measureViewportBox(instance, transformPagePoint);
-  }
-  build(renderState, latestValues, props) {
-    buildHTMLStyles(renderState, latestValues, props.transformTemplate);
-  }
-  scrapeMotionValuesFromProps(props, prevProps, visualElement) {
-    return scrapeMotionValuesFromProps$1(props, prevProps, visualElement);
-  }
-}
-const dashKeys = {
-  offset: "stroke-dashoffset",
-  array: "stroke-dasharray"
-};
-const camelKeys = {
-  offset: "strokeDashoffset",
-  array: "strokeDasharray"
-};
-function buildSVGPath(attrs, length, spacing = 1, offset = 0, useDashCase = true) {
-  attrs.pathLength = 1;
-  const keys = useDashCase ? dashKeys : camelKeys;
-  attrs[keys.offset] = `${-offset}`;
-  attrs[keys.array] = `${length} ${spacing}`;
-}
-const cssMotionPathProperties = [
-  "offsetDistance",
-  "offsetPath",
-  "offsetRotate",
-  "offsetAnchor"
-];
-function buildSVGAttrs(state, {
-  attrX,
-  attrY,
-  attrScale,
-  pathLength,
-  pathSpacing = 1,
-  pathOffset = 0,
-  // This is object creation, which we try to avoid per-frame.
-  ...latest
-}, isSVGTag2, transformTemplate, styleProp) {
-  buildHTMLStyles(state, latest, transformTemplate);
-  if (isSVGTag2) {
-    if (state.style.viewBox) {
-      state.attrs.viewBox = state.style.viewBox;
-    }
-    return;
-  }
-  state.attrs = state.style;
-  state.style = {};
-  const { attrs, style: style2 } = state;
-  if (attrs.transform) {
-    style2.transform = attrs.transform;
-    delete attrs.transform;
-  }
-  if (style2.transform || attrs.transformOrigin) {
-    style2.transformOrigin = attrs.transformOrigin ?? "50% 50%";
-    delete attrs.transformOrigin;
-  }
-  if (style2.transform) {
-    style2.transformBox = (styleProp == null ? void 0 : styleProp.transformBox) ?? "fill-box";
-    delete attrs.transformBox;
-  }
-  for (const key of cssMotionPathProperties) {
-    if (attrs[key] !== void 0) {
-      style2[key] = attrs[key];
-      delete attrs[key];
-    }
-  }
-  if (attrX !== void 0)
-    attrs.x = attrX;
-  if (attrY !== void 0)
-    attrs.y = attrY;
-  if (attrScale !== void 0)
-    attrs.scale = attrScale;
-  if (pathLength !== void 0) {
-    buildSVGPath(attrs, pathLength, pathSpacing, pathOffset, false);
-  }
-}
-const camelCaseAttributes = /* @__PURE__ */ new Set([
-  "baseFrequency",
-  "diffuseConstant",
-  "kernelMatrix",
-  "kernelUnitLength",
-  "keySplines",
-  "keyTimes",
-  "limitingConeAngle",
-  "markerHeight",
-  "markerWidth",
-  "numOctaves",
-  "targetX",
-  "targetY",
-  "surfaceScale",
-  "specularConstant",
-  "specularExponent",
-  "stdDeviation",
-  "tableValues",
-  "viewBox",
-  "gradientTransform",
-  "pathLength",
-  "startOffset",
-  "textLength",
-  "lengthAdjust"
-]);
-const isSVGTag = (tag) => typeof tag === "string" && tag.toLowerCase() === "svg";
-function renderSVG(element, renderState, _styleProp, projection) {
-  renderHTML(element, renderState, void 0, projection);
-  for (const key in renderState.attrs) {
-    element.setAttribute(!camelCaseAttributes.has(key) ? camelToDash(key) : key, renderState.attrs[key]);
-  }
-}
-function scrapeMotionValuesFromProps(props, prevProps, visualElement) {
-  const newValues = scrapeMotionValuesFromProps$1(props, prevProps, visualElement);
-  for (const key in props) {
-    if (isMotionValue(props[key]) || isMotionValue(prevProps[key])) {
-      const targetKey = transformPropOrder.indexOf(key) !== -1 ? "attr" + key.charAt(0).toUpperCase() + key.substring(1) : key;
-      newValues[targetKey] = props[key];
-    }
-  }
-  return newValues;
-}
-class SVGVisualElement extends DOMVisualElement {
-  constructor() {
-    super(...arguments);
-    this.type = "svg";
-    this.isSVGTag = false;
-    this.measureInstanceViewportBox = createBox;
-  }
-  getBaseTargetFromProps(props, key) {
-    return props[key];
-  }
-  readValueFromInstance(instance, key) {
-    if (transformProps.has(key)) {
-      const defaultType = getDefaultValueType(key);
-      return defaultType ? defaultType.default || 0 : 0;
-    }
-    key = !camelCaseAttributes.has(key) ? camelToDash(key) : key;
-    return instance.getAttribute(key);
-  }
-  scrapeMotionValuesFromProps(props, prevProps, visualElement) {
-    return scrapeMotionValuesFromProps(props, prevProps, visualElement);
-  }
-  build(renderState, latestValues, props) {
-    buildSVGAttrs(renderState, latestValues, this.isSVGTag, props.transformTemplate, props.style);
-  }
-  renderInstance(instance, renderState, styleProp, projection) {
-    renderSVG(instance, renderState, styleProp, projection);
-  }
-  mount(instance) {
-    this.isSVGTag = isSVGTag(instance.tagName);
-    super.mount(instance);
-  }
-}
-const numVariantProps = variantProps.length;
-function getVariantContext(visualElement) {
-  if (!visualElement)
-    return void 0;
-  if (!visualElement.isControllingVariants) {
-    const context2 = visualElement.parent ? getVariantContext(visualElement.parent) || {} : {};
-    if (visualElement.props.initial !== void 0) {
-      context2.initial = visualElement.props.initial;
-    }
-    return context2;
-  }
-  const context = {};
-  for (let i = 0; i < numVariantProps; i++) {
-    const name = variantProps[i];
-    const prop = visualElement.props[name];
-    if (isVariantLabel(prop) || prop === false) {
-      context[name] = prop;
-    }
-  }
-  return context;
-}
-function shallowCompare(next, prev) {
-  if (!Array.isArray(prev))
-    return false;
-  const prevLength = prev.length;
-  if (prevLength !== next.length)
-    return false;
-  for (let i = 0; i < prevLength; i++) {
-    if (prev[i] !== next[i])
-      return false;
-  }
-  return true;
-}
-const reversePriorityOrder = [...variantPriorityOrder].reverse();
-const numAnimationTypes = variantPriorityOrder.length;
-function createAnimateFunction(visualElement) {
-  return (animations2) => {
-    return Promise.all(animations2.map(({ animation, options }) => animateVisualElement(visualElement, animation, options)));
-  };
-}
-function createAnimationState(visualElement) {
-  let animate = createAnimateFunction(visualElement);
-  let state = createState();
-  let isInitialRender = true;
-  let wasReset = false;
-  const buildResolvedTypeValues = (type) => (acc, definition) => {
-    var _a;
-    const resolved = resolveVariant(visualElement, definition, type === "exit" ? (_a = visualElement.presenceContext) == null ? void 0 : _a.custom : void 0);
-    if (resolved) {
-      const { transition, transitionEnd, ...target } = resolved;
-      acc = { ...acc, ...target, ...transitionEnd };
-    }
-    return acc;
-  };
-  function setAnimateFunction(makeAnimator) {
-    animate = makeAnimator(visualElement);
-  }
-  function animateChanges(changedActiveType) {
-    const { props } = visualElement;
-    const context = getVariantContext(visualElement.parent) || {};
-    const animations2 = [];
-    const removedKeys = /* @__PURE__ */ new Set();
-    let encounteredKeys = {};
-    let removedVariantIndex = Infinity;
-    for (let i = 0; i < numAnimationTypes; i++) {
-      const type = reversePriorityOrder[i];
-      const typeState = state[type];
-      const prop = props[type] !== void 0 ? props[type] : context[type];
-      const propIsVariant = isVariantLabel(prop);
-      const activeDelta = type === changedActiveType ? typeState.isActive : null;
-      if (activeDelta === false)
-        removedVariantIndex = i;
-      let isInherited = prop === context[type] && prop !== props[type] && propIsVariant;
-      if (isInherited && (isInitialRender || wasReset) && visualElement.manuallyAnimateOnMount) {
-        isInherited = false;
-      }
-      typeState.protectedKeys = { ...encounteredKeys };
-      if (
-        // If it isn't active and hasn't *just* been set as inactive
-        !typeState.isActive && activeDelta === null || // If we didn't and don't have any defined prop for this animation type
-        !prop && !typeState.prevProp || // Or if the prop doesn't define an animation
-        isAnimationControls(prop) || typeof prop === "boolean"
-      ) {
-        continue;
-      }
-      if (type === "exit" && typeState.isActive && activeDelta !== true) {
-        if (typeState.prevResolvedValues) {
-          encounteredKeys = {
-            ...encounteredKeys,
-            ...typeState.prevResolvedValues
-          };
-        }
-        continue;
-      }
-      const variantDidChange = checkVariantsDidChange(typeState.prevProp, prop);
-      let shouldAnimateType = variantDidChange || // If we're making this variant active, we want to always make it active
-      type === changedActiveType && typeState.isActive && !isInherited && propIsVariant || // If we removed a higher-priority variant (i is in reverse order)
-      i > removedVariantIndex && propIsVariant;
-      let handledRemovedValues = false;
-      const definitionList = Array.isArray(prop) ? prop : [prop];
-      let resolvedValues = definitionList.reduce(buildResolvedTypeValues(type), {});
-      if (activeDelta === false)
-        resolvedValues = {};
-      const { prevResolvedValues = {} } = typeState;
-      const allKeys = {
-        ...prevResolvedValues,
-        ...resolvedValues
-      };
-      const markToAnimate = (key) => {
-        shouldAnimateType = true;
-        if (removedKeys.has(key)) {
-          handledRemovedValues = true;
-          removedKeys.delete(key);
-        }
-        typeState.needsAnimating[key] = true;
-        const motionValue2 = visualElement.getValue(key);
-        if (motionValue2)
-          motionValue2.liveStyle = false;
-      };
-      for (const key in allKeys) {
-        const next = resolvedValues[key];
-        const prev = prevResolvedValues[key];
-        if (encounteredKeys.hasOwnProperty(key))
-          continue;
-        let valueHasChanged = false;
-        if (isKeyframesTarget(next) && isKeyframesTarget(prev)) {
-          valueHasChanged = !shallowCompare(next, prev);
-        } else {
-          valueHasChanged = next !== prev;
-        }
-        if (valueHasChanged) {
-          if (next !== void 0 && next !== null) {
-            markToAnimate(key);
-          } else {
-            removedKeys.add(key);
-          }
-        } else if (next !== void 0 && removedKeys.has(key)) {
-          markToAnimate(key);
-        } else {
-          typeState.protectedKeys[key] = true;
-        }
-      }
-      typeState.prevProp = prop;
-      typeState.prevResolvedValues = resolvedValues;
-      if (typeState.isActive) {
-        encounteredKeys = { ...encounteredKeys, ...resolvedValues };
-      }
-      if ((isInitialRender || wasReset) && visualElement.blockInitialAnimation) {
-        shouldAnimateType = false;
-      }
-      const willAnimateViaParent = isInherited && variantDidChange;
-      const needsAnimating = !willAnimateViaParent || handledRemovedValues;
-      if (shouldAnimateType && needsAnimating) {
-        animations2.push(...definitionList.map((animation) => {
-          const options = { type };
-          if (typeof animation === "string" && (isInitialRender || wasReset) && !willAnimateViaParent && visualElement.manuallyAnimateOnMount && visualElement.parent) {
-            const { parent } = visualElement;
-            const parentVariant = resolveVariant(parent, animation);
-            if (parent.enteringChildren && parentVariant) {
-              const { delayChildren } = parentVariant.transition || {};
-              options.delay = calcChildStagger(parent.enteringChildren, visualElement, delayChildren);
-            }
-          }
-          return {
-            animation,
-            options
-          };
-        }));
-      }
-    }
-    if (removedKeys.size) {
-      const fallbackAnimation = {};
-      if (typeof props.initial !== "boolean") {
-        const initialTransition = resolveVariant(visualElement, Array.isArray(props.initial) ? props.initial[0] : props.initial);
-        if (initialTransition && initialTransition.transition) {
-          fallbackAnimation.transition = initialTransition.transition;
-        }
-      }
-      removedKeys.forEach((key) => {
-        const fallbackTarget = visualElement.getBaseTarget(key);
-        const motionValue2 = visualElement.getValue(key);
-        if (motionValue2)
-          motionValue2.liveStyle = true;
-        fallbackAnimation[key] = fallbackTarget ?? null;
-      });
-      animations2.push({ animation: fallbackAnimation });
-    }
-    let shouldAnimate = Boolean(animations2.length);
-    if (isInitialRender && (props.initial === false || props.initial === props.animate) && !visualElement.manuallyAnimateOnMount) {
-      shouldAnimate = false;
-    }
-    isInitialRender = false;
-    wasReset = false;
-    return shouldAnimate ? animate(animations2) : Promise.resolve();
-  }
-  function setActive(type, isActive) {
-    var _a;
-    if (state[type].isActive === isActive)
-      return Promise.resolve();
-    (_a = visualElement.variantChildren) == null ? void 0 : _a.forEach((child) => {
-      var _a2;
-      return (_a2 = child.animationState) == null ? void 0 : _a2.setActive(type, isActive);
-    });
-    state[type].isActive = isActive;
-    const animations2 = animateChanges(type);
-    for (const key in state) {
-      state[key].protectedKeys = {};
-    }
-    return animations2;
-  }
-  return {
-    animateChanges,
-    setActive,
-    setAnimateFunction,
-    getState: () => state,
-    reset: () => {
-      state = createState();
-      wasReset = true;
-    }
-  };
-}
-function checkVariantsDidChange(prev, next) {
-  if (typeof next === "string") {
-    return next !== prev;
-  } else if (Array.isArray(next)) {
-    return !shallowCompare(next, prev);
-  }
-  return false;
-}
-function createTypeState(isActive = false) {
-  return {
-    isActive,
-    protectedKeys: {},
-    needsAnimating: {},
-    prevResolvedValues: {}
-  };
-}
-function createState() {
-  return {
-    animate: createTypeState(true),
-    whileInView: createTypeState(),
-    whileHover: createTypeState(),
-    whileTap: createTypeState(),
-    whileDrag: createTypeState(),
-    whileFocus: createTypeState(),
-    exit: createTypeState()
-  };
-}
-function copyAxisInto(axis, originAxis) {
-  axis.min = originAxis.min;
-  axis.max = originAxis.max;
-}
-function copyBoxInto(box, originBox) {
-  copyAxisInto(box.x, originBox.x);
-  copyAxisInto(box.y, originBox.y);
-}
-function copyAxisDeltaInto(delta, originDelta) {
-  delta.translate = originDelta.translate;
-  delta.scale = originDelta.scale;
-  delta.originPoint = originDelta.originPoint;
-  delta.origin = originDelta.origin;
-}
-const SCALE_PRECISION = 1e-4;
-const SCALE_MIN = 1 - SCALE_PRECISION;
-const SCALE_MAX = 1 + SCALE_PRECISION;
-const TRANSLATE_PRECISION = 0.01;
-const TRANSLATE_MIN = 0 - TRANSLATE_PRECISION;
-const TRANSLATE_MAX = 0 + TRANSLATE_PRECISION;
-function calcLength(axis) {
-  return axis.max - axis.min;
-}
-function isNear(value, target, maxDistance) {
-  return Math.abs(value - target) <= maxDistance;
-}
-function calcAxisDelta(delta, source, target, origin = 0.5) {
-  delta.origin = origin;
-  delta.originPoint = mixNumber$1(source.min, source.max, delta.origin);
-  delta.scale = calcLength(target) / calcLength(source);
-  delta.translate = mixNumber$1(target.min, target.max, delta.origin) - delta.originPoint;
-  if (delta.scale >= SCALE_MIN && delta.scale <= SCALE_MAX || isNaN(delta.scale)) {
-    delta.scale = 1;
-  }
-  if (delta.translate >= TRANSLATE_MIN && delta.translate <= TRANSLATE_MAX || isNaN(delta.translate)) {
-    delta.translate = 0;
-  }
-}
-function calcBoxDelta(delta, source, target, origin) {
-  calcAxisDelta(delta.x, source.x, target.x, origin ? origin.originX : void 0);
-  calcAxisDelta(delta.y, source.y, target.y, origin ? origin.originY : void 0);
-}
-function calcRelativeAxis(target, relative, parent, anchor = 0) {
-  const anchorPoint = anchor ? mixNumber$1(parent.min, parent.max, anchor) : parent.min;
-  target.min = anchorPoint + relative.min;
-  target.max = target.min + calcLength(relative);
-}
-function calcRelativeBox(target, relative, parent, anchor) {
-  calcRelativeAxis(target.x, relative.x, parent.x, anchor == null ? void 0 : anchor.x);
-  calcRelativeAxis(target.y, relative.y, parent.y, anchor == null ? void 0 : anchor.y);
-}
-function calcRelativeAxisPosition(target, layout2, parent, anchor = 0) {
-  const anchorPoint = anchor ? mixNumber$1(parent.min, parent.max, anchor) : parent.min;
-  target.min = layout2.min - anchorPoint;
-  target.max = target.min + calcLength(layout2);
-}
-function calcRelativePosition(target, layout2, parent, anchor) {
-  calcRelativeAxisPosition(target.x, layout2.x, parent.x, anchor == null ? void 0 : anchor.x);
-  calcRelativeAxisPosition(target.y, layout2.y, parent.y, anchor == null ? void 0 : anchor.y);
-}
-function removePointDelta(point, translate, scale2, originPoint, boxScale) {
-  point -= translate;
-  point = scalePoint(point, 1 / scale2, originPoint);
-  if (boxScale !== void 0) {
-    point = scalePoint(point, 1 / boxScale, originPoint);
-  }
-  return point;
-}
-function removeAxisDelta(axis, translate = 0, scale2 = 1, origin = 0.5, boxScale, originAxis = axis, sourceAxis = axis) {
-  if (percent.test(translate)) {
-    translate = parseFloat(translate);
-    const relativeProgress = mixNumber$1(sourceAxis.min, sourceAxis.max, translate / 100);
-    translate = relativeProgress - sourceAxis.min;
-  }
-  if (typeof translate !== "number")
-    return;
-  let originPoint = mixNumber$1(originAxis.min, originAxis.max, origin);
-  if (axis === originAxis)
-    originPoint -= translate;
-  axis.min = removePointDelta(axis.min, translate, scale2, originPoint, boxScale);
-  axis.max = removePointDelta(axis.max, translate, scale2, originPoint, boxScale);
-}
-function removeAxisTransforms(axis, transforms, [key, scaleKey, originKey], origin, sourceAxis) {
-  removeAxisDelta(axis, transforms[key], transforms[scaleKey], transforms[originKey], transforms.scale, origin, sourceAxis);
-}
-const xKeys = ["x", "scaleX", "originX"];
-const yKeys = ["y", "scaleY", "originY"];
-function removeBoxTransforms(box, transforms, originBox, sourceBox) {
-  removeAxisTransforms(box.x, transforms, xKeys, originBox ? originBox.x : void 0, sourceBox ? sourceBox.x : void 0);
-  removeAxisTransforms(box.y, transforms, yKeys, originBox ? originBox.y : void 0, sourceBox ? sourceBox.y : void 0);
-}
-function isAxisDeltaZero(delta) {
-  return delta.translate === 0 && delta.scale === 1;
-}
-function isDeltaZero(delta) {
-  return isAxisDeltaZero(delta.x) && isAxisDeltaZero(delta.y);
-}
-function axisEquals(a, b) {
-  return a.min === b.min && a.max === b.max;
-}
-function boxEquals(a, b) {
-  return axisEquals(a.x, b.x) && axisEquals(a.y, b.y);
-}
-function axisEqualsRounded(a, b) {
-  return Math.round(a.min) === Math.round(b.min) && Math.round(a.max) === Math.round(b.max);
-}
-function boxEqualsRounded(a, b) {
-  return axisEqualsRounded(a.x, b.x) && axisEqualsRounded(a.y, b.y);
-}
-function aspectRatio(box) {
-  return calcLength(box.x) / calcLength(box.y);
-}
-function axisDeltaEquals(a, b) {
-  return a.translate === b.translate && a.scale === b.scale && a.originPoint === b.originPoint;
-}
-function eachAxis(callback) {
-  return [callback("x"), callback("y")];
-}
-function buildProjectionTransform(delta, treeScale, latestTransform) {
-  let transform = "";
-  const xTranslate = delta.x.translate / treeScale.x;
-  const yTranslate = delta.y.translate / treeScale.y;
-  const zTranslate = (latestTransform == null ? void 0 : latestTransform.z) || 0;
-  if (xTranslate || yTranslate || zTranslate) {
-    transform = `translate3d(${xTranslate}px, ${yTranslate}px, ${zTranslate}px) `;
-  }
-  if (treeScale.x !== 1 || treeScale.y !== 1) {
-    transform += `scale(${1 / treeScale.x}, ${1 / treeScale.y}) `;
-  }
-  if (latestTransform) {
-    const { transformPerspective, rotate: rotate2, rotateX, rotateY, skewX, skewY } = latestTransform;
-    if (transformPerspective)
-      transform = `perspective(${transformPerspective}px) ${transform}`;
-    if (rotate2)
-      transform += `rotate(${rotate2}deg) `;
-    if (rotateX)
-      transform += `rotateX(${rotateX}deg) `;
-    if (rotateY)
-      transform += `rotateY(${rotateY}deg) `;
-    if (skewX)
-      transform += `skewX(${skewX}deg) `;
-    if (skewY)
-      transform += `skewY(${skewY}deg) `;
-  }
-  const elementScaleX = delta.x.scale * treeScale.x;
-  const elementScaleY = delta.y.scale * treeScale.y;
-  if (elementScaleX !== 1 || elementScaleY !== 1) {
-    transform += `scale(${elementScaleX}, ${elementScaleY})`;
-  }
-  return transform || "none";
-}
-const borderLabels = [
-  "borderTopLeftRadius",
-  "borderTopRightRadius",
-  "borderBottomLeftRadius",
-  "borderBottomRightRadius"
-];
-const numBorders = borderLabels.length;
-const asNumber = (value) => typeof value === "string" ? parseFloat(value) : value;
-const isPx = (value) => typeof value === "number" || px.test(value);
-function mixValues(target, follow, lead, progress2, shouldCrossfadeOpacity, isOnlyMember) {
-  if (shouldCrossfadeOpacity) {
-    target.opacity = mixNumber$1(0, lead.opacity ?? 1, easeCrossfadeIn(progress2));
-    target.opacityExit = mixNumber$1(follow.opacity ?? 1, 0, easeCrossfadeOut(progress2));
-  } else if (isOnlyMember) {
-    target.opacity = mixNumber$1(follow.opacity ?? 1, lead.opacity ?? 1, progress2);
-  }
-  for (let i = 0; i < numBorders; i++) {
-    const borderLabel = borderLabels[i];
-    let followRadius = getRadius(follow, borderLabel);
-    let leadRadius = getRadius(lead, borderLabel);
-    if (followRadius === void 0 && leadRadius === void 0)
-      continue;
-    followRadius || (followRadius = 0);
-    leadRadius || (leadRadius = 0);
-    const canMix = followRadius === 0 || leadRadius === 0 || isPx(followRadius) === isPx(leadRadius);
-    if (canMix) {
-      target[borderLabel] = Math.max(mixNumber$1(asNumber(followRadius), asNumber(leadRadius), progress2), 0);
-      if (percent.test(leadRadius) || percent.test(followRadius)) {
-        target[borderLabel] += "%";
-      }
-    } else {
-      target[borderLabel] = leadRadius;
-    }
-  }
-  if (follow.rotate || lead.rotate) {
-    target.rotate = mixNumber$1(follow.rotate || 0, lead.rotate || 0, progress2);
-  }
-}
-function getRadius(values, radiusName) {
-  return values[radiusName] !== void 0 ? values[radiusName] : values.borderRadius;
-}
-const easeCrossfadeIn = /* @__PURE__ */ compress(0, 0.5, circOut);
-const easeCrossfadeOut = /* @__PURE__ */ compress(0.5, 0.95, noop);
-function compress(min, max, easing) {
-  return (p) => {
-    if (p < min)
-      return 0;
-    if (p > max)
-      return 1;
-    return easing(/* @__PURE__ */ progress(min, max, p));
-  };
-}
-function animateSingleValue(value, keyframes2, options) {
-  const motionValue$1 = isMotionValue(value) ? value : motionValue(value);
-  motionValue$1.start(animateMotionValue("", motionValue$1, keyframes2, options));
-  return motionValue$1.animation;
-}
-function addDomEvent(target, eventName, handler, options = { passive: true }) {
-  target.addEventListener(eventName, handler, options);
-  return () => target.removeEventListener(eventName, handler);
-}
-const compareByDepth = (a, b) => a.depth - b.depth;
-class FlatTree {
-  constructor() {
-    this.children = [];
-    this.isDirty = false;
-  }
-  add(child) {
-    addUniqueItem(this.children, child);
-    this.isDirty = true;
-  }
-  remove(child) {
-    removeItem(this.children, child);
-    this.isDirty = true;
-  }
-  forEach(callback) {
-    this.isDirty && this.children.sort(compareByDepth);
-    this.isDirty = false;
-    this.children.forEach(callback);
-  }
-}
-function delay(callback, timeout) {
-  const start = time.now();
-  const checkElapsed = ({ timestamp }) => {
-    const elapsed = timestamp - start;
-    if (elapsed >= timeout) {
-      cancelFrame(checkElapsed);
-      callback(elapsed - timeout);
-    }
-  };
-  frame.setup(checkElapsed, true);
-  return () => cancelFrame(checkElapsed);
-}
-function resolveMotionValue(value) {
-  return isMotionValue(value) ? value.get() : value;
-}
-class NodeStack {
-  constructor() {
-    this.members = [];
-  }
-  add(node) {
-    addUniqueItem(this.members, node);
-    for (let i = this.members.length - 1; i >= 0; i--) {
-      const member = this.members[i];
-      if (member === node || member === this.lead || member === this.prevLead)
-        continue;
-      const inst = member.instance;
-      if ((!inst || inst.isConnected === false) && !member.snapshot) {
-        removeItem(this.members, member);
-        member.unmount();
-      }
-    }
-    node.scheduleRender();
-  }
-  remove(node) {
-    removeItem(this.members, node);
-    if (node === this.prevLead)
-      this.prevLead = void 0;
-    if (node === this.lead) {
-      const prevLead = this.members[this.members.length - 1];
-      if (prevLead)
-        this.promote(prevLead);
-    }
-  }
-  relegate(node) {
-    var _a;
-    for (let i = this.members.indexOf(node) - 1; i >= 0; i--) {
-      const member = this.members[i];
-      if (member.isPresent !== false && ((_a = member.instance) == null ? void 0 : _a.isConnected) !== false) {
-        this.promote(member);
-        return true;
-      }
-    }
-    return false;
-  }
-  promote(node, preserveFollowOpacity) {
-    var _a;
-    const prevLead = this.lead;
-    if (node === prevLead)
-      return;
-    this.prevLead = prevLead;
-    this.lead = node;
-    node.show();
-    if (prevLead) {
-      prevLead.updateSnapshot();
-      node.scheduleRender();
-      const { layoutDependency: prevDep } = prevLead.options;
-      const { layoutDependency: nextDep } = node.options;
-      if (prevDep === void 0 || prevDep !== nextDep) {
-        node.resumeFrom = prevLead;
-        if (preserveFollowOpacity)
-          prevLead.preserveOpacity = true;
-        if (prevLead.snapshot) {
-          node.snapshot = prevLead.snapshot;
-          node.snapshot.latestValues = prevLead.animationValues || prevLead.latestValues;
-        }
-        if ((_a = node.root) == null ? void 0 : _a.isUpdating)
-          node.isLayoutDirty = true;
-      }
-      if (node.options.crossfade === false)
-        prevLead.hide();
-    }
-  }
-  exitAnimationComplete() {
-    this.members.forEach((member) => {
-      var _a, _b, _c, _d, _e;
-      (_b = (_a = member.options).onExitComplete) == null ? void 0 : _b.call(_a);
-      (_e = (_c = member.resumingFrom) == null ? void 0 : (_d = _c.options).onExitComplete) == null ? void 0 : _e.call(_d);
-    });
-  }
-  scheduleRender() {
-    this.members.forEach((member) => member.instance && member.scheduleRender(false));
-  }
-  removeLeadSnapshot() {
-    var _a;
-    if ((_a = this.lead) == null ? void 0 : _a.snapshot)
-      this.lead.snapshot = void 0;
-  }
-}
-const globalProjectionState = {
-  /**
-   * Global flag as to whether the tree has animated since the last time
-   * we resized the window
-   */
-  hasAnimatedSinceResize: true,
-  /**
-   * We set this to true once, on the first update. Any nodes added to the tree beyond that
-   * update will be given a `data-projection-id` attribute.
-   */
-  hasEverUpdated: false
-};
-const transformAxes = ["", "X", "Y", "Z"];
-const animationTarget = 1e3;
-let id$1 = 0;
-function resetDistortingTransform(key, visualElement, values, sharedAnimationValues) {
-  const { latestValues } = visualElement;
-  if (latestValues[key]) {
-    values[key] = latestValues[key];
-    visualElement.setStaticValue(key, 0);
-    if (sharedAnimationValues) {
-      sharedAnimationValues[key] = 0;
-    }
-  }
-}
-function cancelTreeOptimisedTransformAnimations(projectionNode) {
-  projectionNode.hasCheckedOptimisedAppear = true;
-  if (projectionNode.root === projectionNode)
-    return;
-  const { visualElement } = projectionNode.options;
-  if (!visualElement)
-    return;
-  const appearId = getOptimisedAppearId(visualElement);
-  if (window.MotionHasOptimisedAnimation(appearId, "transform")) {
-    const { layout: layout2, layoutId } = projectionNode.options;
-    window.MotionCancelOptimisedAnimation(appearId, "transform", frame, !(layout2 || layoutId));
-  }
-  const { parent } = projectionNode;
-  if (parent && !parent.hasCheckedOptimisedAppear) {
-    cancelTreeOptimisedTransformAnimations(parent);
-  }
-}
-function createProjectionNode$1({ attachResizeListener, defaultParent, measureScroll, checkIsScrollRoot, resetTransform }) {
-  return class ProjectionNode {
-    constructor(latestValues = {}, parent = defaultParent == null ? void 0 : defaultParent()) {
-      this.id = id$1++;
-      this.animationId = 0;
-      this.animationCommitId = 0;
-      this.children = /* @__PURE__ */ new Set();
-      this.options = {};
-      this.isTreeAnimating = false;
-      this.isAnimationBlocked = false;
-      this.isLayoutDirty = false;
-      this.isProjectionDirty = false;
-      this.isSharedProjectionDirty = false;
-      this.isTransformDirty = false;
-      this.updateManuallyBlocked = false;
-      this.updateBlockedByResize = false;
-      this.isUpdating = false;
-      this.isSVG = false;
-      this.needsReset = false;
-      this.shouldResetTransform = false;
-      this.hasCheckedOptimisedAppear = false;
-      this.treeScale = { x: 1, y: 1 };
-      this.eventHandlers = /* @__PURE__ */ new Map();
-      this.hasTreeAnimated = false;
-      this.layoutVersion = 0;
-      this.updateScheduled = false;
-      this.scheduleUpdate = () => this.update();
-      this.projectionUpdateScheduled = false;
-      this.checkUpdateFailed = () => {
-        if (this.isUpdating) {
-          this.isUpdating = false;
-          this.clearAllSnapshots();
-        }
-      };
-      this.updateProjection = () => {
-        this.projectionUpdateScheduled = false;
-        this.nodes.forEach(propagateDirtyNodes);
-        this.nodes.forEach(resolveTargetDelta);
-        this.nodes.forEach(calcProjection);
-        this.nodes.forEach(cleanDirtyNodes);
-      };
-      this.resolvedRelativeTargetAt = 0;
-      this.linkedParentVersion = 0;
-      this.hasProjected = false;
-      this.isVisible = true;
-      this.animationProgress = 0;
-      this.sharedNodes = /* @__PURE__ */ new Map();
-      this.latestValues = latestValues;
-      this.root = parent ? parent.root || parent : this;
-      this.path = parent ? [...parent.path, parent] : [];
-      this.parent = parent;
-      this.depth = parent ? parent.depth + 1 : 0;
-      for (let i = 0; i < this.path.length; i++) {
-        this.path[i].shouldResetTransform = true;
-      }
-      if (this.root === this)
-        this.nodes = new FlatTree();
-    }
-    addEventListener(name, handler) {
-      if (!this.eventHandlers.has(name)) {
-        this.eventHandlers.set(name, new SubscriptionManager());
-      }
-      return this.eventHandlers.get(name).add(handler);
-    }
-    notifyListeners(name, ...args) {
-      const subscriptionManager = this.eventHandlers.get(name);
-      subscriptionManager && subscriptionManager.notify(...args);
-    }
-    hasListeners(name) {
-      return this.eventHandlers.has(name);
-    }
-    /**
-     * Lifecycles
-     */
-    mount(instance) {
-      if (this.instance)
-        return;
-      this.isSVG = isSVGElement(instance) && !isSVGSVGElement(instance);
-      this.instance = instance;
-      const { layoutId, layout: layout2, visualElement } = this.options;
-      if (visualElement && !visualElement.current) {
-        visualElement.mount(instance);
-      }
-      this.root.nodes.add(this);
-      this.parent && this.parent.children.add(this);
-      if (this.root.hasTreeAnimated && (layout2 || layoutId)) {
-        this.isLayoutDirty = true;
-      }
-      if (attachResizeListener) {
-        let cancelDelay;
-        let innerWidth = 0;
-        const resizeUnblockUpdate = () => this.root.updateBlockedByResize = false;
-        frame.read(() => {
-          innerWidth = window.innerWidth;
-        });
-        attachResizeListener(instance, () => {
-          const newInnerWidth = window.innerWidth;
-          if (newInnerWidth === innerWidth)
-            return;
-          innerWidth = newInnerWidth;
-          this.root.updateBlockedByResize = true;
-          cancelDelay && cancelDelay();
-          cancelDelay = delay(resizeUnblockUpdate, 250);
-          if (globalProjectionState.hasAnimatedSinceResize) {
-            globalProjectionState.hasAnimatedSinceResize = false;
-            this.nodes.forEach(finishAnimation);
-          }
-        });
-      }
-      if (layoutId) {
-        this.root.registerSharedNode(layoutId, this);
-      }
-      if (this.options.animate !== false && visualElement && (layoutId || layout2)) {
-        this.addEventListener("didUpdate", ({ delta, hasLayoutChanged, hasRelativeLayoutChanged, layout: newLayout }) => {
-          if (this.isTreeAnimationBlocked()) {
-            this.target = void 0;
-            this.relativeTarget = void 0;
-            return;
-          }
-          const layoutTransition = this.options.transition || visualElement.getDefaultTransition() || defaultLayoutTransition;
-          const { onLayoutAnimationStart, onLayoutAnimationComplete } = visualElement.getProps();
-          const hasTargetChanged = !this.targetLayout || !boxEqualsRounded(this.targetLayout, newLayout);
-          const hasOnlyRelativeTargetChanged = !hasLayoutChanged && hasRelativeLayoutChanged;
-          if (this.options.layoutRoot || this.resumeFrom || hasOnlyRelativeTargetChanged || hasLayoutChanged && (hasTargetChanged || !this.currentAnimation)) {
-            if (this.resumeFrom) {
-              this.resumingFrom = this.resumeFrom;
-              this.resumingFrom.resumingFrom = void 0;
-            }
-            const animationOptions = {
-              ...getValueTransition(layoutTransition, "layout"),
-              onPlay: onLayoutAnimationStart,
-              onComplete: onLayoutAnimationComplete
-            };
-            if (visualElement.shouldReduceMotion || this.options.layoutRoot) {
-              animationOptions.delay = 0;
-              animationOptions.type = false;
-            }
-            this.startAnimation(animationOptions);
-            this.setAnimationOrigin(delta, hasOnlyRelativeTargetChanged);
-          } else {
-            if (!hasLayoutChanged) {
-              finishAnimation(this);
-            }
-            if (this.isLead() && this.options.onExitComplete) {
-              this.options.onExitComplete();
-            }
-          }
-          this.targetLayout = newLayout;
-        });
-      }
-    }
-    unmount() {
-      this.options.layoutId && this.willUpdate();
-      this.root.nodes.remove(this);
-      const stack = this.getStack();
-      stack && stack.remove(this);
-      this.parent && this.parent.children.delete(this);
-      this.instance = void 0;
-      this.eventHandlers.clear();
-      cancelFrame(this.updateProjection);
-    }
-    // only on the root
-    blockUpdate() {
-      this.updateManuallyBlocked = true;
-    }
-    unblockUpdate() {
-      this.updateManuallyBlocked = false;
-    }
-    isUpdateBlocked() {
-      return this.updateManuallyBlocked || this.updateBlockedByResize;
-    }
-    isTreeAnimationBlocked() {
-      return this.isAnimationBlocked || this.parent && this.parent.isTreeAnimationBlocked() || false;
-    }
-    // Note: currently only running on root node
-    startUpdate() {
-      if (this.isUpdateBlocked())
-        return;
-      this.isUpdating = true;
-      this.nodes && this.nodes.forEach(resetSkewAndRotation);
-      this.animationId++;
-    }
-    getTransformTemplate() {
-      const { visualElement } = this.options;
-      return visualElement && visualElement.getProps().transformTemplate;
-    }
-    willUpdate(shouldNotifyListeners = true) {
-      this.root.hasTreeAnimated = true;
-      if (this.root.isUpdateBlocked()) {
-        this.options.onExitComplete && this.options.onExitComplete();
-        return;
-      }
-      if (window.MotionCancelOptimisedAnimation && !this.hasCheckedOptimisedAppear) {
-        cancelTreeOptimisedTransformAnimations(this);
-      }
-      !this.root.isUpdating && this.root.startUpdate();
-      if (this.isLayoutDirty)
-        return;
-      this.isLayoutDirty = true;
-      for (let i = 0; i < this.path.length; i++) {
-        const node = this.path[i];
-        node.shouldResetTransform = true;
-        if (typeof node.latestValues.x === "string" || typeof node.latestValues.y === "string") {
-          node.isLayoutDirty = true;
-        }
-        node.updateScroll("snapshot");
-        if (node.options.layoutRoot) {
-          node.willUpdate(false);
-        }
-      }
-      const { layoutId, layout: layout2 } = this.options;
-      if (layoutId === void 0 && !layout2)
-        return;
-      const transformTemplate = this.getTransformTemplate();
-      this.prevTransformTemplateValue = transformTemplate ? transformTemplate(this.latestValues, "") : void 0;
-      this.updateSnapshot();
-      shouldNotifyListeners && this.notifyListeners("willUpdate");
-    }
-    update() {
-      this.updateScheduled = false;
-      const updateWasBlocked = this.isUpdateBlocked();
-      if (updateWasBlocked) {
-        const wasBlockedByResize = this.updateBlockedByResize;
-        this.unblockUpdate();
-        this.updateBlockedByResize = false;
-        this.clearAllSnapshots();
-        if (wasBlockedByResize) {
-          this.nodes.forEach(forceLayoutMeasure);
-        }
-        this.nodes.forEach(clearMeasurements);
-        return;
-      }
-      if (this.animationId <= this.animationCommitId) {
-        this.nodes.forEach(clearIsLayoutDirty);
-        return;
-      }
-      this.animationCommitId = this.animationId;
-      if (!this.isUpdating) {
-        this.nodes.forEach(clearIsLayoutDirty);
-      } else {
-        this.isUpdating = false;
-        this.nodes.forEach(ensureDraggedNodesSnapshotted);
-        this.nodes.forEach(resetTransformStyle);
-        this.nodes.forEach(updateLayout);
-        this.nodes.forEach(notifyLayoutUpdate);
-      }
-      this.clearAllSnapshots();
-      const now2 = time.now();
-      frameData.delta = clamp(0, 1e3 / 60, now2 - frameData.timestamp);
-      frameData.timestamp = now2;
-      frameData.isProcessing = true;
-      frameSteps.update.process(frameData);
-      frameSteps.preRender.process(frameData);
-      frameSteps.render.process(frameData);
-      frameData.isProcessing = false;
-    }
-    didUpdate() {
-      if (!this.updateScheduled) {
-        this.updateScheduled = true;
-        microtask.read(this.scheduleUpdate);
-      }
-    }
-    clearAllSnapshots() {
-      this.nodes.forEach(clearSnapshot);
-      this.sharedNodes.forEach(removeLeadSnapshots);
-    }
-    scheduleUpdateProjection() {
-      if (!this.projectionUpdateScheduled) {
-        this.projectionUpdateScheduled = true;
-        frame.preRender(this.updateProjection, false, true);
-      }
-    }
-    scheduleCheckAfterUnmount() {
-      frame.postRender(() => {
-        if (this.isLayoutDirty) {
-          this.root.didUpdate();
-        } else {
-          this.root.checkUpdateFailed();
-        }
-      });
-    }
-    /**
-     * Update measurements
-     */
-    updateSnapshot() {
-      if (this.snapshot || !this.instance)
-        return;
-      this.snapshot = this.measure();
-      if (this.snapshot && !calcLength(this.snapshot.measuredBox.x) && !calcLength(this.snapshot.measuredBox.y)) {
-        this.snapshot = void 0;
-      }
-    }
-    updateLayout() {
-      if (!this.instance)
-        return;
-      this.updateScroll();
-      if (!(this.options.alwaysMeasureLayout && this.isLead()) && !this.isLayoutDirty) {
-        return;
-      }
-      if (this.resumeFrom && !this.resumeFrom.instance) {
-        for (let i = 0; i < this.path.length; i++) {
-          const node = this.path[i];
-          node.updateScroll();
-        }
-      }
-      const prevLayout = this.layout;
-      this.layout = this.measure(false);
-      this.layoutVersion++;
-      if (!this.layoutCorrected)
-        this.layoutCorrected = createBox();
-      this.isLayoutDirty = false;
-      this.projectionDelta = void 0;
-      this.notifyListeners("measure", this.layout.layoutBox);
-      const { visualElement } = this.options;
-      visualElement && visualElement.notify("LayoutMeasure", this.layout.layoutBox, prevLayout ? prevLayout.layoutBox : void 0);
-    }
-    updateScroll(phase = "measure") {
-      let needsMeasurement = Boolean(this.options.layoutScroll && this.instance);
-      if (this.scroll && this.scroll.animationId === this.root.animationId && this.scroll.phase === phase) {
-        needsMeasurement = false;
-      }
-      if (needsMeasurement && this.instance) {
-        const isRoot = checkIsScrollRoot(this.instance);
-        this.scroll = {
-          animationId: this.root.animationId,
-          phase,
-          isRoot,
-          offset: measureScroll(this.instance),
-          wasRoot: this.scroll ? this.scroll.isRoot : isRoot
-        };
-      }
-    }
-    resetTransform() {
-      if (!resetTransform)
-        return;
-      const isResetRequested = this.isLayoutDirty || this.shouldResetTransform || this.options.alwaysMeasureLayout;
-      const hasProjection = this.projectionDelta && !isDeltaZero(this.projectionDelta);
-      const transformTemplate = this.getTransformTemplate();
-      const transformTemplateValue = transformTemplate ? transformTemplate(this.latestValues, "") : void 0;
-      const transformTemplateHasChanged = transformTemplateValue !== this.prevTransformTemplateValue;
-      if (isResetRequested && this.instance && (hasProjection || hasTransform(this.latestValues) || transformTemplateHasChanged)) {
-        resetTransform(this.instance, transformTemplateValue);
-        this.shouldResetTransform = false;
-        this.scheduleRender();
-      }
-    }
-    measure(removeTransform = true) {
-      const pageBox = this.measurePageBox();
-      let layoutBox = this.removeElementScroll(pageBox);
-      if (removeTransform) {
-        layoutBox = this.removeTransform(layoutBox);
-      }
-      roundBox(layoutBox);
-      return {
-        animationId: this.root.animationId,
-        measuredBox: pageBox,
-        layoutBox,
-        latestValues: {},
-        source: this.id
-      };
-    }
-    measurePageBox() {
-      var _a;
-      const { visualElement } = this.options;
-      if (!visualElement)
-        return createBox();
-      const box = visualElement.measureViewportBox();
-      const wasInScrollRoot = ((_a = this.scroll) == null ? void 0 : _a.wasRoot) || this.path.some(checkNodeWasScrollRoot);
-      if (!wasInScrollRoot) {
-        const { scroll } = this.root;
-        if (scroll) {
-          translateAxis(box.x, scroll.offset.x);
-          translateAxis(box.y, scroll.offset.y);
-        }
-      }
-      return box;
-    }
-    removeElementScroll(box) {
-      var _a;
-      const boxWithoutScroll = createBox();
-      copyBoxInto(boxWithoutScroll, box);
-      if ((_a = this.scroll) == null ? void 0 : _a.wasRoot) {
-        return boxWithoutScroll;
-      }
-      for (let i = 0; i < this.path.length; i++) {
-        const node = this.path[i];
-        const { scroll, options } = node;
-        if (node !== this.root && scroll && options.layoutScroll) {
-          if (scroll.wasRoot) {
-            copyBoxInto(boxWithoutScroll, box);
-          }
-          translateAxis(boxWithoutScroll.x, scroll.offset.x);
-          translateAxis(boxWithoutScroll.y, scroll.offset.y);
-        }
-      }
-      return boxWithoutScroll;
-    }
-    applyTransform(box, transformOnly = false, output) {
-      var _a, _b;
-      const withTransforms = output || createBox();
-      copyBoxInto(withTransforms, box);
-      for (let i = 0; i < this.path.length; i++) {
-        const node = this.path[i];
-        if (!transformOnly && node.options.layoutScroll && node.scroll && node !== node.root) {
-          translateAxis(withTransforms.x, -node.scroll.offset.x);
-          translateAxis(withTransforms.y, -node.scroll.offset.y);
-        }
-        if (!hasTransform(node.latestValues))
-          continue;
-        transformBox(withTransforms, node.latestValues, (_a = node.layout) == null ? void 0 : _a.layoutBox);
-      }
-      if (hasTransform(this.latestValues)) {
-        transformBox(withTransforms, this.latestValues, (_b = this.layout) == null ? void 0 : _b.layoutBox);
-      }
-      return withTransforms;
-    }
-    removeTransform(box) {
-      var _a;
-      const boxWithoutTransform = createBox();
-      copyBoxInto(boxWithoutTransform, box);
-      for (let i = 0; i < this.path.length; i++) {
-        const node = this.path[i];
-        if (!hasTransform(node.latestValues))
-          continue;
-        let sourceBox;
-        if (node.instance) {
-          hasScale(node.latestValues) && node.updateSnapshot();
-          sourceBox = createBox();
-          copyBoxInto(sourceBox, node.measurePageBox());
-        }
-        removeBoxTransforms(boxWithoutTransform, node.latestValues, (_a = node.snapshot) == null ? void 0 : _a.layoutBox, sourceBox);
-      }
-      if (hasTransform(this.latestValues)) {
-        removeBoxTransforms(boxWithoutTransform, this.latestValues);
-      }
-      return boxWithoutTransform;
-    }
-    setTargetDelta(delta) {
-      this.targetDelta = delta;
-      this.root.scheduleUpdateProjection();
-      this.isProjectionDirty = true;
-    }
-    setOptions(options) {
-      this.options = {
-        ...this.options,
-        ...options,
-        crossfade: options.crossfade !== void 0 ? options.crossfade : true
-      };
-    }
-    clearMeasurements() {
-      this.scroll = void 0;
-      this.layout = void 0;
-      this.snapshot = void 0;
-      this.prevTransformTemplateValue = void 0;
-      this.targetDelta = void 0;
-      this.target = void 0;
-      this.isLayoutDirty = false;
-    }
-    forceRelativeParentToResolveTarget() {
-      if (!this.relativeParent)
-        return;
-      if (this.relativeParent.resolvedRelativeTargetAt !== frameData.timestamp) {
-        this.relativeParent.resolveTargetDelta(true);
-      }
-    }
-    resolveTargetDelta(forceRecalculation = false) {
-      var _a;
-      const lead = this.getLead();
-      this.isProjectionDirty || (this.isProjectionDirty = lead.isProjectionDirty);
-      this.isTransformDirty || (this.isTransformDirty = lead.isTransformDirty);
-      this.isSharedProjectionDirty || (this.isSharedProjectionDirty = lead.isSharedProjectionDirty);
-      const isShared = Boolean(this.resumingFrom) || this !== lead;
-      const canSkip = !(forceRecalculation || isShared && this.isSharedProjectionDirty || this.isProjectionDirty || ((_a = this.parent) == null ? void 0 : _a.isProjectionDirty) || this.attemptToResolveRelativeTarget || this.root.updateBlockedByResize);
-      if (canSkip)
-        return;
-      const { layout: layout2, layoutId } = this.options;
-      if (!this.layout || !(layout2 || layoutId))
-        return;
-      this.resolvedRelativeTargetAt = frameData.timestamp;
-      const relativeParent = this.getClosestProjectingParent();
-      if (relativeParent && this.linkedParentVersion !== relativeParent.layoutVersion && !relativeParent.options.layoutRoot) {
-        this.removeRelativeTarget();
-      }
-      if (!this.targetDelta && !this.relativeTarget) {
-        if (this.options.layoutAnchor !== false && relativeParent && relativeParent.layout) {
-          this.createRelativeTarget(relativeParent, this.layout.layoutBox, relativeParent.layout.layoutBox);
-        } else {
-          this.removeRelativeTarget();
-        }
-      }
-      if (!this.relativeTarget && !this.targetDelta)
-        return;
-      if (!this.target) {
-        this.target = createBox();
-        this.targetWithTransforms = createBox();
-      }
-      if (this.relativeTarget && this.relativeTargetOrigin && this.relativeParent && this.relativeParent.target) {
-        this.forceRelativeParentToResolveTarget();
-        calcRelativeBox(this.target, this.relativeTarget, this.relativeParent.target, this.options.layoutAnchor || void 0);
-      } else if (this.targetDelta) {
-        if (Boolean(this.resumingFrom)) {
-          this.applyTransform(this.layout.layoutBox, false, this.target);
-        } else {
-          copyBoxInto(this.target, this.layout.layoutBox);
-        }
-        applyBoxDelta(this.target, this.targetDelta);
-      } else {
-        copyBoxInto(this.target, this.layout.layoutBox);
-      }
-      if (this.attemptToResolveRelativeTarget) {
-        this.attemptToResolveRelativeTarget = false;
-        if (this.options.layoutAnchor !== false && relativeParent && Boolean(relativeParent.resumingFrom) === Boolean(this.resumingFrom) && !relativeParent.options.layoutScroll && relativeParent.target && this.animationProgress !== 1) {
-          this.createRelativeTarget(relativeParent, this.target, relativeParent.target);
-        } else {
-          this.relativeParent = this.relativeTarget = void 0;
-        }
-      }
-    }
-    getClosestProjectingParent() {
-      if (!this.parent || hasScale(this.parent.latestValues) || has2DTranslate(this.parent.latestValues)) {
-        return void 0;
-      }
-      if (this.parent.isProjecting()) {
-        return this.parent;
-      } else {
-        return this.parent.getClosestProjectingParent();
-      }
-    }
-    isProjecting() {
-      return Boolean((this.relativeTarget || this.targetDelta || this.options.layoutRoot) && this.layout);
-    }
-    createRelativeTarget(relativeParent, layout2, parentLayout) {
-      this.relativeParent = relativeParent;
-      this.linkedParentVersion = relativeParent.layoutVersion;
-      this.forceRelativeParentToResolveTarget();
-      this.relativeTarget = createBox();
-      this.relativeTargetOrigin = createBox();
-      calcRelativePosition(this.relativeTargetOrigin, layout2, parentLayout, this.options.layoutAnchor || void 0);
-      copyBoxInto(this.relativeTarget, this.relativeTargetOrigin);
-    }
-    removeRelativeTarget() {
-      this.relativeParent = this.relativeTarget = void 0;
-    }
-    calcProjection() {
-      var _a;
-      const lead = this.getLead();
-      const isShared = Boolean(this.resumingFrom) || this !== lead;
-      let canSkip = true;
-      if (this.isProjectionDirty || ((_a = this.parent) == null ? void 0 : _a.isProjectionDirty)) {
-        canSkip = false;
-      }
-      if (isShared && (this.isSharedProjectionDirty || this.isTransformDirty)) {
-        canSkip = false;
-      }
-      if (this.resolvedRelativeTargetAt === frameData.timestamp) {
-        canSkip = false;
-      }
-      if (canSkip)
-        return;
-      const { layout: layout2, layoutId } = this.options;
-      this.isTreeAnimating = Boolean(this.parent && this.parent.isTreeAnimating || this.currentAnimation || this.pendingAnimation);
-      if (!this.isTreeAnimating) {
-        this.targetDelta = this.relativeTarget = void 0;
-      }
-      if (!this.layout || !(layout2 || layoutId))
-        return;
-      copyBoxInto(this.layoutCorrected, this.layout.layoutBox);
-      const prevTreeScaleX = this.treeScale.x;
-      const prevTreeScaleY = this.treeScale.y;
-      applyTreeDeltas(this.layoutCorrected, this.treeScale, this.path, isShared);
-      if (lead.layout && !lead.target && (this.treeScale.x !== 1 || this.treeScale.y !== 1)) {
-        lead.target = lead.layout.layoutBox;
-        lead.targetWithTransforms = createBox();
-      }
-      const { target } = lead;
-      if (!target) {
-        if (this.prevProjectionDelta) {
-          this.createProjectionDeltas();
-          this.scheduleRender();
-        }
-        return;
-      }
-      if (!this.projectionDelta || !this.prevProjectionDelta) {
-        this.createProjectionDeltas();
-      } else {
-        copyAxisDeltaInto(this.prevProjectionDelta.x, this.projectionDelta.x);
-        copyAxisDeltaInto(this.prevProjectionDelta.y, this.projectionDelta.y);
-      }
-      calcBoxDelta(this.projectionDelta, this.layoutCorrected, target, this.latestValues);
-      if (this.treeScale.x !== prevTreeScaleX || this.treeScale.y !== prevTreeScaleY || !axisDeltaEquals(this.projectionDelta.x, this.prevProjectionDelta.x) || !axisDeltaEquals(this.projectionDelta.y, this.prevProjectionDelta.y)) {
-        this.hasProjected = true;
-        this.scheduleRender();
-        this.notifyListeners("projectionUpdate", target);
-      }
-    }
-    hide() {
-      this.isVisible = false;
-    }
-    show() {
-      this.isVisible = true;
-    }
-    scheduleRender(notifyAll2 = true) {
-      var _a;
-      (_a = this.options.visualElement) == null ? void 0 : _a.scheduleRender();
-      if (notifyAll2) {
-        const stack = this.getStack();
-        stack && stack.scheduleRender();
-      }
-      if (this.resumingFrom && !this.resumingFrom.instance) {
-        this.resumingFrom = void 0;
-      }
-    }
-    createProjectionDeltas() {
-      this.prevProjectionDelta = createDelta();
-      this.projectionDelta = createDelta();
-      this.projectionDeltaWithTransform = createDelta();
-    }
-    setAnimationOrigin(delta, hasOnlyRelativeTargetChanged = false) {
-      const snapshot = this.snapshot;
-      const snapshotLatestValues = snapshot ? snapshot.latestValues : {};
-      const mixedValues = { ...this.latestValues };
-      const targetDelta = createDelta();
-      if (!this.relativeParent || !this.relativeParent.options.layoutRoot) {
-        this.relativeTarget = this.relativeTargetOrigin = void 0;
-      }
-      this.attemptToResolveRelativeTarget = !hasOnlyRelativeTargetChanged;
-      const relativeLayout = createBox();
-      const snapshotSource = snapshot ? snapshot.source : void 0;
-      const layoutSource = this.layout ? this.layout.source : void 0;
-      const isSharedLayoutAnimation = snapshotSource !== layoutSource;
-      const stack = this.getStack();
-      const isOnlyMember = !stack || stack.members.length <= 1;
-      const shouldCrossfadeOpacity = Boolean(isSharedLayoutAnimation && !isOnlyMember && this.options.crossfade === true && !this.path.some(hasOpacityCrossfade));
-      this.animationProgress = 0;
-      let prevRelativeTarget;
-      this.mixTargetDelta = (latest) => {
-        const progress2 = latest / 1e3;
-        mixAxisDelta(targetDelta.x, delta.x, progress2);
-        mixAxisDelta(targetDelta.y, delta.y, progress2);
-        this.setTargetDelta(targetDelta);
-        if (this.relativeTarget && this.relativeTargetOrigin && this.layout && this.relativeParent && this.relativeParent.layout) {
-          calcRelativePosition(relativeLayout, this.layout.layoutBox, this.relativeParent.layout.layoutBox, this.options.layoutAnchor || void 0);
-          mixBox(this.relativeTarget, this.relativeTargetOrigin, relativeLayout, progress2);
-          if (prevRelativeTarget && boxEquals(this.relativeTarget, prevRelativeTarget)) {
-            this.isProjectionDirty = false;
-          }
-          if (!prevRelativeTarget)
-            prevRelativeTarget = createBox();
-          copyBoxInto(prevRelativeTarget, this.relativeTarget);
-        }
-        if (isSharedLayoutAnimation) {
-          this.animationValues = mixedValues;
-          mixValues(mixedValues, snapshotLatestValues, this.latestValues, progress2, shouldCrossfadeOpacity, isOnlyMember);
-        }
-        this.root.scheduleUpdateProjection();
-        this.scheduleRender();
-        this.animationProgress = progress2;
-      };
-      this.mixTargetDelta(this.options.layoutRoot ? 1e3 : 0);
-    }
-    startAnimation(options) {
-      var _a, _b, _c;
-      this.notifyListeners("animationStart");
-      (_a = this.currentAnimation) == null ? void 0 : _a.stop();
-      (_c = (_b = this.resumingFrom) == null ? void 0 : _b.currentAnimation) == null ? void 0 : _c.stop();
-      if (this.pendingAnimation) {
-        cancelFrame(this.pendingAnimation);
-        this.pendingAnimation = void 0;
-      }
-      this.pendingAnimation = frame.update(() => {
-        globalProjectionState.hasAnimatedSinceResize = true;
-        this.motionValue || (this.motionValue = motionValue(0));
-        this.motionValue.jump(0, false);
-        this.currentAnimation = animateSingleValue(this.motionValue, [0, 1e3], {
-          ...options,
-          velocity: 0,
-          isSync: true,
-          onUpdate: (latest) => {
-            this.mixTargetDelta(latest);
-            options.onUpdate && options.onUpdate(latest);
-          },
-          onStop: () => {
-          },
-          onComplete: () => {
-            options.onComplete && options.onComplete();
-            this.completeAnimation();
-          }
-        });
-        if (this.resumingFrom) {
-          this.resumingFrom.currentAnimation = this.currentAnimation;
-        }
-        this.pendingAnimation = void 0;
-      });
-    }
-    completeAnimation() {
-      if (this.resumingFrom) {
-        this.resumingFrom.currentAnimation = void 0;
-        this.resumingFrom.preserveOpacity = void 0;
-      }
-      const stack = this.getStack();
-      stack && stack.exitAnimationComplete();
-      this.resumingFrom = this.currentAnimation = this.animationValues = void 0;
-      this.notifyListeners("animationComplete");
-    }
-    finishAnimation() {
-      if (this.currentAnimation) {
-        this.mixTargetDelta && this.mixTargetDelta(animationTarget);
-        this.currentAnimation.stop();
-      }
-      this.completeAnimation();
-    }
-    applyTransformsToTarget() {
-      const lead = this.getLead();
-      let { targetWithTransforms, target, layout: layout2, latestValues } = lead;
-      if (!targetWithTransforms || !target || !layout2)
-        return;
-      if (this !== lead && this.layout && layout2 && shouldAnimatePositionOnly(this.options.animationType, this.layout.layoutBox, layout2.layoutBox)) {
-        target = this.target || createBox();
-        const xLength = calcLength(this.layout.layoutBox.x);
-        target.x.min = lead.target.x.min;
-        target.x.max = target.x.min + xLength;
-        const yLength = calcLength(this.layout.layoutBox.y);
-        target.y.min = lead.target.y.min;
-        target.y.max = target.y.min + yLength;
-      }
-      copyBoxInto(targetWithTransforms, target);
-      transformBox(targetWithTransforms, latestValues);
-      calcBoxDelta(this.projectionDeltaWithTransform, this.layoutCorrected, targetWithTransforms, latestValues);
-    }
-    registerSharedNode(layoutId, node) {
-      if (!this.sharedNodes.has(layoutId)) {
-        this.sharedNodes.set(layoutId, new NodeStack());
-      }
-      const stack = this.sharedNodes.get(layoutId);
-      stack.add(node);
-      const config = node.options.initialPromotionConfig;
-      node.promote({
-        transition: config ? config.transition : void 0,
-        preserveFollowOpacity: config && config.shouldPreserveFollowOpacity ? config.shouldPreserveFollowOpacity(node) : void 0
-      });
-    }
-    isLead() {
-      const stack = this.getStack();
-      return stack ? stack.lead === this : true;
-    }
-    getLead() {
-      var _a;
-      const { layoutId } = this.options;
-      return layoutId ? ((_a = this.getStack()) == null ? void 0 : _a.lead) || this : this;
-    }
-    getPrevLead() {
-      var _a;
-      const { layoutId } = this.options;
-      return layoutId ? (_a = this.getStack()) == null ? void 0 : _a.prevLead : void 0;
-    }
-    getStack() {
-      const { layoutId } = this.options;
-      if (layoutId)
-        return this.root.sharedNodes.get(layoutId);
-    }
-    promote({ needsReset, transition, preserveFollowOpacity } = {}) {
-      const stack = this.getStack();
-      if (stack)
-        stack.promote(this, preserveFollowOpacity);
-      if (needsReset) {
-        this.projectionDelta = void 0;
-        this.needsReset = true;
-      }
-      if (transition)
-        this.setOptions({ transition });
-    }
-    relegate() {
-      const stack = this.getStack();
-      if (stack) {
-        return stack.relegate(this);
-      } else {
-        return false;
-      }
-    }
-    resetSkewAndRotation() {
-      const { visualElement } = this.options;
-      if (!visualElement)
-        return;
-      let hasDistortingTransform = false;
-      const { latestValues } = visualElement;
-      if (latestValues.z || latestValues.rotate || latestValues.rotateX || latestValues.rotateY || latestValues.rotateZ || latestValues.skewX || latestValues.skewY) {
-        hasDistortingTransform = true;
-      }
-      if (!hasDistortingTransform)
-        return;
-      const resetValues = {};
-      if (latestValues.z) {
-        resetDistortingTransform("z", visualElement, resetValues, this.animationValues);
-      }
-      for (let i = 0; i < transformAxes.length; i++) {
-        resetDistortingTransform(`rotate${transformAxes[i]}`, visualElement, resetValues, this.animationValues);
-        resetDistortingTransform(`skew${transformAxes[i]}`, visualElement, resetValues, this.animationValues);
-      }
-      visualElement.render();
-      for (const key in resetValues) {
-        visualElement.setStaticValue(key, resetValues[key]);
-        if (this.animationValues) {
-          this.animationValues[key] = resetValues[key];
-        }
-      }
-      visualElement.scheduleRender();
-    }
-    applyProjectionStyles(targetStyle, styleProp) {
-      if (!this.instance || this.isSVG)
-        return;
-      if (!this.isVisible) {
-        targetStyle.visibility = "hidden";
-        return;
-      }
-      const transformTemplate = this.getTransformTemplate();
-      if (this.needsReset) {
-        this.needsReset = false;
-        targetStyle.visibility = "";
-        targetStyle.opacity = "";
-        targetStyle.pointerEvents = resolveMotionValue(styleProp == null ? void 0 : styleProp.pointerEvents) || "";
-        targetStyle.transform = transformTemplate ? transformTemplate(this.latestValues, "") : "none";
-        return;
-      }
-      const lead = this.getLead();
-      if (!this.projectionDelta || !this.layout || !lead.target) {
-        if (this.options.layoutId) {
-          targetStyle.opacity = this.latestValues.opacity !== void 0 ? this.latestValues.opacity : 1;
-          targetStyle.pointerEvents = resolveMotionValue(styleProp == null ? void 0 : styleProp.pointerEvents) || "";
-        }
-        if (this.hasProjected && !hasTransform(this.latestValues)) {
-          targetStyle.transform = transformTemplate ? transformTemplate({}, "") : "none";
-          this.hasProjected = false;
-        }
-        return;
-      }
-      targetStyle.visibility = "";
-      const valuesToRender = lead.animationValues || lead.latestValues;
-      this.applyTransformsToTarget();
-      let transform = buildProjectionTransform(this.projectionDeltaWithTransform, this.treeScale, valuesToRender);
-      if (transformTemplate) {
-        transform = transformTemplate(valuesToRender, transform);
-      }
-      targetStyle.transform = transform;
-      const { x, y } = this.projectionDelta;
-      targetStyle.transformOrigin = `${x.origin * 100}% ${y.origin * 100}% 0`;
-      if (lead.animationValues) {
-        targetStyle.opacity = lead === this ? valuesToRender.opacity ?? this.latestValues.opacity ?? 1 : this.preserveOpacity ? this.latestValues.opacity : valuesToRender.opacityExit;
-      } else {
-        targetStyle.opacity = lead === this ? valuesToRender.opacity !== void 0 ? valuesToRender.opacity : "" : valuesToRender.opacityExit !== void 0 ? valuesToRender.opacityExit : 0;
-      }
-      for (const key in scaleCorrectors) {
-        if (valuesToRender[key] === void 0)
-          continue;
-        const { correct, applyTo, isCSSVariable } = scaleCorrectors[key];
-        const corrected = transform === "none" ? valuesToRender[key] : correct(valuesToRender[key], lead);
-        if (applyTo) {
-          const num = applyTo.length;
-          for (let i = 0; i < num; i++) {
-            targetStyle[applyTo[i]] = corrected;
-          }
-        } else {
-          if (isCSSVariable) {
-            this.options.visualElement.renderState.vars[key] = corrected;
-          } else {
-            targetStyle[key] = corrected;
-          }
-        }
-      }
-      if (this.options.layoutId) {
-        targetStyle.pointerEvents = lead === this ? resolveMotionValue(styleProp == null ? void 0 : styleProp.pointerEvents) || "" : "none";
-      }
-    }
-    clearSnapshot() {
-      this.resumeFrom = this.snapshot = void 0;
-    }
-    // Only run on root
-    resetTree() {
-      this.root.nodes.forEach((node) => {
-        var _a;
-        return (_a = node.currentAnimation) == null ? void 0 : _a.stop();
-      });
-      this.root.nodes.forEach(clearMeasurements);
-      this.root.sharedNodes.clear();
-    }
-  };
-}
-function updateLayout(node) {
-  node.updateLayout();
-}
-function notifyLayoutUpdate(node) {
-  var _a;
-  const snapshot = ((_a = node.resumeFrom) == null ? void 0 : _a.snapshot) || node.snapshot;
-  if (node.isLead() && node.layout && snapshot && node.hasListeners("didUpdate")) {
-    const { layoutBox: layout2, measuredBox: measuredLayout } = node.layout;
-    const { animationType } = node.options;
-    const isShared = snapshot.source !== node.layout.source;
-    if (animationType === "size") {
-      eachAxis((axis) => {
-        const axisSnapshot = isShared ? snapshot.measuredBox[axis] : snapshot.layoutBox[axis];
-        const length = calcLength(axisSnapshot);
-        axisSnapshot.min = layout2[axis].min;
-        axisSnapshot.max = axisSnapshot.min + length;
-      });
-    } else if (animationType === "x" || animationType === "y") {
-      const snapAxis = animationType === "x" ? "y" : "x";
-      copyAxisInto(isShared ? snapshot.measuredBox[snapAxis] : snapshot.layoutBox[snapAxis], layout2[snapAxis]);
-    } else if (shouldAnimatePositionOnly(animationType, snapshot.layoutBox, layout2)) {
-      eachAxis((axis) => {
-        const axisSnapshot = isShared ? snapshot.measuredBox[axis] : snapshot.layoutBox[axis];
-        const length = calcLength(layout2[axis]);
-        axisSnapshot.max = axisSnapshot.min + length;
-        if (node.relativeTarget && !node.currentAnimation) {
-          node.isProjectionDirty = true;
-          node.relativeTarget[axis].max = node.relativeTarget[axis].min + length;
-        }
-      });
-    }
-    const layoutDelta = createDelta();
-    calcBoxDelta(layoutDelta, layout2, snapshot.layoutBox);
-    const visualDelta = createDelta();
-    if (isShared) {
-      calcBoxDelta(visualDelta, node.applyTransform(measuredLayout, true), snapshot.measuredBox);
-    } else {
-      calcBoxDelta(visualDelta, layout2, snapshot.layoutBox);
-    }
-    const hasLayoutChanged = !isDeltaZero(layoutDelta);
-    let hasRelativeLayoutChanged = false;
-    if (!node.resumeFrom) {
-      const relativeParent = node.getClosestProjectingParent();
-      if (relativeParent && !relativeParent.resumeFrom) {
-        const { snapshot: parentSnapshot, layout: parentLayout } = relativeParent;
-        if (parentSnapshot && parentLayout) {
-          const anchor = node.options.layoutAnchor || void 0;
-          const relativeSnapshot = createBox();
-          calcRelativePosition(relativeSnapshot, snapshot.layoutBox, parentSnapshot.layoutBox, anchor);
-          const relativeLayout = createBox();
-          calcRelativePosition(relativeLayout, layout2, parentLayout.layoutBox, anchor);
-          if (!boxEqualsRounded(relativeSnapshot, relativeLayout)) {
-            hasRelativeLayoutChanged = true;
-          }
-          if (relativeParent.options.layoutRoot) {
-            node.relativeTarget = relativeLayout;
-            node.relativeTargetOrigin = relativeSnapshot;
-            node.relativeParent = relativeParent;
-          }
-        }
-      }
-    }
-    node.notifyListeners("didUpdate", {
-      layout: layout2,
-      snapshot,
-      delta: visualDelta,
-      layoutDelta,
-      hasLayoutChanged,
-      hasRelativeLayoutChanged
-    });
-  } else if (node.isLead()) {
-    const { onExitComplete } = node.options;
-    onExitComplete && onExitComplete();
-  }
-  node.options.transition = void 0;
-}
-function propagateDirtyNodes(node) {
-  if (!node.parent)
-    return;
-  if (!node.isProjecting()) {
-    node.isProjectionDirty = node.parent.isProjectionDirty;
-  }
-  node.isSharedProjectionDirty || (node.isSharedProjectionDirty = Boolean(node.isProjectionDirty || node.parent.isProjectionDirty || node.parent.isSharedProjectionDirty));
-  node.isTransformDirty || (node.isTransformDirty = node.parent.isTransformDirty);
-}
-function cleanDirtyNodes(node) {
-  node.isProjectionDirty = node.isSharedProjectionDirty = node.isTransformDirty = false;
-}
-function clearSnapshot(node) {
-  node.clearSnapshot();
-}
-function clearMeasurements(node) {
-  node.clearMeasurements();
-}
-function forceLayoutMeasure(node) {
-  node.isLayoutDirty = true;
-  node.updateLayout();
-}
-function clearIsLayoutDirty(node) {
-  node.isLayoutDirty = false;
-}
-function ensureDraggedNodesSnapshotted(node) {
-  if (node.isAnimationBlocked && node.layout && !node.isLayoutDirty) {
-    node.snapshot = node.layout;
-    node.isLayoutDirty = true;
-  }
-}
-function resetTransformStyle(node) {
-  const { visualElement } = node.options;
-  if (visualElement && visualElement.getProps().onBeforeLayoutMeasure) {
-    visualElement.notify("BeforeLayoutMeasure");
-  }
-  node.resetTransform();
-}
-function finishAnimation(node) {
-  node.finishAnimation();
-  node.targetDelta = node.relativeTarget = node.target = void 0;
-  node.isProjectionDirty = true;
-}
-function resolveTargetDelta(node) {
-  node.resolveTargetDelta();
-}
-function calcProjection(node) {
-  node.calcProjection();
-}
-function resetSkewAndRotation(node) {
-  node.resetSkewAndRotation();
-}
-function removeLeadSnapshots(stack) {
-  stack.removeLeadSnapshot();
-}
-function mixAxisDelta(output, delta, p) {
-  output.translate = mixNumber$1(delta.translate, 0, p);
-  output.scale = mixNumber$1(delta.scale, 1, p);
-  output.origin = delta.origin;
-  output.originPoint = delta.originPoint;
-}
-function mixAxis(output, from, to, p) {
-  output.min = mixNumber$1(from.min, to.min, p);
-  output.max = mixNumber$1(from.max, to.max, p);
-}
-function mixBox(output, from, to, p) {
-  mixAxis(output.x, from.x, to.x, p);
-  mixAxis(output.y, from.y, to.y, p);
-}
-function hasOpacityCrossfade(node) {
-  return node.animationValues && node.animationValues.opacityExit !== void 0;
-}
-const defaultLayoutTransition = {
-  duration: 0.45,
-  ease: [0.4, 0, 0.1, 1]
-};
-const userAgentContains = (string) => typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().includes(string);
-const roundPoint = userAgentContains("applewebkit/") && !userAgentContains("chrome/") ? Math.round : noop;
-function roundAxis(axis) {
-  axis.min = roundPoint(axis.min);
-  axis.max = roundPoint(axis.max);
-}
-function roundBox(box) {
-  roundAxis(box.x);
-  roundAxis(box.y);
-}
-function shouldAnimatePositionOnly(animationType, snapshot, layout2) {
-  return animationType === "position" || animationType === "preserve-aspect" && !isNear(aspectRatio(snapshot), aspectRatio(layout2), 0.2);
-}
-function checkNodeWasScrollRoot(node) {
-  var _a;
-  return node !== node.root && ((_a = node.scroll) == null ? void 0 : _a.wasRoot);
-}
-const DocumentProjectionNode = createProjectionNode$1({
-  attachResizeListener: (ref, notify) => addDomEvent(ref, "resize", notify),
-  measureScroll: () => {
-    var _a, _b;
-    return {
-      x: document.documentElement.scrollLeft || ((_a = document.body) == null ? void 0 : _a.scrollLeft) || 0,
-      y: document.documentElement.scrollTop || ((_b = document.body) == null ? void 0 : _b.scrollTop) || 0
-    };
-  },
-  checkIsScrollRoot: () => true
-});
-const rootProjectionNode = {
-  current: void 0
-};
-const HTMLProjectionNode = createProjectionNode$1({
-  measureScroll: (instance) => ({
-    x: instance.scrollLeft,
-    y: instance.scrollTop
-  }),
-  defaultParent: () => {
-    if (!rootProjectionNode.current) {
-      const documentNode = new DocumentProjectionNode({});
-      documentNode.mount(window);
-      documentNode.setOptions({ layoutScroll: true });
-      rootProjectionNode.current = documentNode;
-    }
-    return rootProjectionNode.current;
-  },
-  resetTransform: (instance, value) => {
-    instance.style.transform = value !== void 0 ? value : "none";
-  },
-  checkIsScrollRoot: (instance) => Boolean(window.getComputedStyle(instance).position === "fixed")
-});
-const MotionConfigContext = reactExports.createContext({
-  transformPagePoint: (p) => p,
-  isStatic: false,
-  reducedMotion: "never"
-});
-function setRef(ref, value) {
-  if (typeof ref === "function") {
-    return ref(value);
-  } else if (ref !== null && ref !== void 0) {
-    ref.current = value;
-  }
-}
-function composeRefs(...refs) {
-  return (node) => {
-    let hasCleanup = false;
-    const cleanups = refs.map((ref) => {
-      const cleanup = setRef(ref, node);
-      if (!hasCleanup && typeof cleanup === "function") {
-        hasCleanup = true;
-      }
-      return cleanup;
-    });
-    if (hasCleanup) {
-      return () => {
-        for (let i = 0; i < cleanups.length; i++) {
-          const cleanup = cleanups[i];
-          if (typeof cleanup === "function") {
-            cleanup();
-          } else {
-            setRef(refs[i], null);
-          }
-        }
-      };
-    }
-  };
-}
-function useComposedRefs(...refs) {
-  return reactExports.useCallback(composeRefs(...refs), refs);
-}
-class PopChildMeasure extends reactExports.Component {
-  getSnapshotBeforeUpdate(prevProps) {
-    const element = this.props.childRef.current;
-    if (isHTMLElement(element) && prevProps.isPresent && !this.props.isPresent && this.props.pop !== false) {
-      const parent = element.offsetParent;
-      const parentWidth = isHTMLElement(parent) ? parent.offsetWidth || 0 : 0;
-      const parentHeight = isHTMLElement(parent) ? parent.offsetHeight || 0 : 0;
-      const computedStyle = getComputedStyle(element);
-      const size = this.props.sizeRef.current;
-      size.height = parseFloat(computedStyle.height);
-      size.width = parseFloat(computedStyle.width);
-      size.top = element.offsetTop;
-      size.left = element.offsetLeft;
-      size.right = parentWidth - size.width - size.left;
-      size.bottom = parentHeight - size.height - size.top;
-    }
-    return null;
-  }
-  /**
-   * Required with getSnapshotBeforeUpdate to stop React complaining.
-   */
-  componentDidUpdate() {
-  }
-  render() {
-    return this.props.children;
-  }
-}
-function PopChild({ children, isPresent, anchorX, anchorY, root: root2, pop: pop2 }) {
-  var _a;
-  const id2 = reactExports.useId();
-  const ref = reactExports.useRef(null);
-  const size = reactExports.useRef({
-    width: 0,
-    height: 0,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0
-  });
-  const { nonce } = reactExports.useContext(MotionConfigContext);
-  const childRef = ((_a = children.props) == null ? void 0 : _a.ref) ?? (children == null ? void 0 : children.ref);
-  const composedRef = useComposedRefs(ref, childRef);
-  reactExports.useInsertionEffect(() => {
-    const { width, height, top, left, right, bottom } = size.current;
-    if (isPresent || pop2 === false || !ref.current || !width || !height)
-      return;
-    const x = anchorX === "left" ? `left: ${left}` : `right: ${right}`;
-    const y = anchorY === "bottom" ? `bottom: ${bottom}` : `top: ${top}`;
-    ref.current.dataset.motionPopId = id2;
-    const style2 = document.createElement("style");
-    if (nonce)
-      style2.nonce = nonce;
-    const parent = root2 ?? document.head;
-    parent.appendChild(style2);
-    if (style2.sheet) {
-      style2.sheet.insertRule(`
-          [data-motion-pop-id="${id2}"] {
-            position: absolute !important;
-            width: ${width}px !important;
-            height: ${height}px !important;
-            ${x}px !important;
-            ${y}px !important;
-          }
-        `);
-    }
-    return () => {
-      var _a2;
-      (_a2 = ref.current) == null ? void 0 : _a2.removeAttribute("data-motion-pop-id");
-      if (parent.contains(style2)) {
-        parent.removeChild(style2);
-      }
-    };
-  }, [isPresent]);
-  return jsxRuntimeExports.jsx(PopChildMeasure, { isPresent, childRef: ref, sizeRef: size, pop: pop2, children: pop2 === false ? children : reactExports.cloneElement(children, { ref: composedRef }) });
-}
-const PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, presenceAffectsLayout, mode, anchorX, anchorY, root: root2 }) => {
-  const presenceChildren = useConstant(newChildrenMap);
-  const id2 = reactExports.useId();
-  let isReusedContext = true;
-  let context = reactExports.useMemo(() => {
-    isReusedContext = false;
-    return {
-      id: id2,
-      initial,
-      isPresent,
-      custom,
-      onExitComplete: (childId) => {
-        presenceChildren.set(childId, true);
-        for (const isComplete of presenceChildren.values()) {
-          if (!isComplete)
-            return;
-        }
-        onExitComplete && onExitComplete();
-      },
-      register: (childId) => {
-        presenceChildren.set(childId, false);
-        return () => presenceChildren.delete(childId);
-      }
-    };
-  }, [isPresent, presenceChildren, onExitComplete]);
-  if (presenceAffectsLayout && isReusedContext) {
-    context = { ...context };
-  }
-  reactExports.useMemo(() => {
-    presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
-  }, [isPresent]);
-  reactExports.useEffect(() => {
-    !isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
-  }, [isPresent]);
-  children = jsxRuntimeExports.jsx(PopChild, { pop: mode === "popLayout", isPresent, anchorX, anchorY, root: root2, children });
-  return jsxRuntimeExports.jsx(PresenceContext.Provider, { value: context, children });
-};
-function newChildrenMap() {
-  return /* @__PURE__ */ new Map();
-}
-function usePresence(subscribe = true) {
-  const context = reactExports.useContext(PresenceContext);
-  if (context === null)
-    return [true, null];
-  const { isPresent, onExitComplete, register } = context;
-  const id2 = reactExports.useId();
-  reactExports.useEffect(() => {
-    if (subscribe) {
-      return register(id2);
-    }
-  }, [subscribe]);
-  const safeToRemove = reactExports.useCallback(() => subscribe && onExitComplete && onExitComplete(id2), [id2, onExitComplete, subscribe]);
-  return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
-}
-const getChildKey = (child) => child.key || "";
-function onlyElements(children) {
-  const filtered = [];
-  reactExports.Children.forEach(children, (child) => {
-    if (reactExports.isValidElement(child))
-      filtered.push(child);
-  });
-  return filtered;
-}
-const AnimatePresence = ({ children, custom, initial = true, onExitComplete, presenceAffectsLayout = true, mode = "sync", propagate = false, anchorX = "left", anchorY = "top", root: root2 }) => {
-  const [isParentPresent, safeToRemove] = usePresence(propagate);
-  const presentChildren = reactExports.useMemo(() => onlyElements(children), [children]);
-  const presentKeys = propagate && !isParentPresent ? [] : presentChildren.map(getChildKey);
-  const isInitialRender = reactExports.useRef(true);
-  const pendingPresentChildren = reactExports.useRef(presentChildren);
-  const exitComplete = useConstant(() => /* @__PURE__ */ new Map());
-  const exitingComponents = reactExports.useRef(/* @__PURE__ */ new Set());
-  const [diffedChildren, setDiffedChildren] = reactExports.useState(presentChildren);
-  const [renderedChildren, setRenderedChildren] = reactExports.useState(presentChildren);
-  useIsomorphicLayoutEffect(() => {
-    isInitialRender.current = false;
-    pendingPresentChildren.current = presentChildren;
-    for (let i = 0; i < renderedChildren.length; i++) {
-      const key = getChildKey(renderedChildren[i]);
-      if (!presentKeys.includes(key)) {
-        if (exitComplete.get(key) !== true) {
-          exitComplete.set(key, false);
-        }
-      } else {
-        exitComplete.delete(key);
-        exitingComponents.current.delete(key);
-      }
-    }
-  }, [renderedChildren, presentKeys.length, presentKeys.join("-")]);
-  const exitingChildren = [];
-  if (presentChildren !== diffedChildren) {
-    let nextChildren = [...presentChildren];
-    for (let i = 0; i < renderedChildren.length; i++) {
-      const child = renderedChildren[i];
-      const key = getChildKey(child);
-      if (!presentKeys.includes(key)) {
-        nextChildren.splice(i, 0, child);
-        exitingChildren.push(child);
-      }
-    }
-    if (mode === "wait" && exitingChildren.length) {
-      nextChildren = exitingChildren;
-    }
-    setRenderedChildren(onlyElements(nextChildren));
-    setDiffedChildren(presentChildren);
-    return null;
-  }
-  const { forceRender } = reactExports.useContext(LayoutGroupContext);
-  return jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: renderedChildren.map((child) => {
-    const key = getChildKey(child);
-    const isPresent = propagate && !isParentPresent ? false : presentChildren === renderedChildren || presentKeys.includes(key);
-    const onExit = () => {
-      if (exitingComponents.current.has(key)) {
-        return;
-      }
-      if (exitComplete.has(key)) {
-        exitingComponents.current.add(key);
-        exitComplete.set(key, true);
-      } else {
-        return;
-      }
-      let isEveryExitComplete = true;
-      exitComplete.forEach((isExitComplete) => {
-        if (!isExitComplete)
-          isEveryExitComplete = false;
-      });
-      if (isEveryExitComplete) {
-        forceRender == null ? void 0 : forceRender();
-        setRenderedChildren(pendingPresentChildren.current);
-        propagate && (safeToRemove == null ? void 0 : safeToRemove());
-        onExitComplete && onExitComplete();
-      }
-    };
-    return jsxRuntimeExports.jsx(PresenceChild, { isPresent, initial: !isInitialRender.current || initial ? void 0 : false, custom, presenceAffectsLayout, mode, root: root2, onExitComplete: isPresent ? void 0 : onExit, anchorX, anchorY, children: child }, key);
-  }) });
-};
-const LazyContext = reactExports.createContext({ strict: false });
-const featureProps = {
-  animation: [
-    "animate",
-    "variants",
-    "whileHover",
-    "whileTap",
-    "exit",
-    "whileInView",
-    "whileFocus",
-    "whileDrag"
-  ],
-  exit: ["exit"],
-  drag: ["drag", "dragControls"],
-  focus: ["whileFocus"],
-  hover: ["whileHover", "onHoverStart", "onHoverEnd"],
-  tap: ["whileTap", "onTap", "onTapStart", "onTapCancel"],
-  pan: ["onPan", "onPanStart", "onPanSessionStart", "onPanEnd"],
-  inView: ["whileInView", "onViewportEnter", "onViewportLeave"],
-  layout: ["layout", "layoutId"]
-};
-let isInitialized = false;
-function initFeatureDefinitions() {
-  if (isInitialized)
-    return;
-  const initialFeatureDefinitions = {};
-  for (const key in featureProps) {
-    initialFeatureDefinitions[key] = {
-      isEnabled: (props) => featureProps[key].some((name) => !!props[name])
-    };
-  }
-  setFeatureDefinitions(initialFeatureDefinitions);
-  isInitialized = true;
-}
-function getInitializedFeatureDefinitions() {
-  initFeatureDefinitions();
-  return getFeatureDefinitions();
-}
-function loadFeatures(features) {
-  const featureDefinitions2 = getInitializedFeatureDefinitions();
-  for (const key in features) {
-    featureDefinitions2[key] = {
-      ...featureDefinitions2[key],
-      ...features[key]
-    };
-  }
-  setFeatureDefinitions(featureDefinitions2);
-}
-const validMotionProps = /* @__PURE__ */ new Set([
-  "animate",
-  "exit",
-  "variants",
-  "initial",
-  "style",
-  "values",
-  "variants",
-  "transition",
-  "transformTemplate",
-  "custom",
-  "inherit",
-  "onBeforeLayoutMeasure",
-  "onAnimationStart",
-  "onAnimationComplete",
-  "onUpdate",
-  "onDragStart",
-  "onDrag",
-  "onDragEnd",
-  "onMeasureDragConstraints",
-  "onDirectionLock",
-  "onDragTransitionEnd",
-  "_dragX",
-  "_dragY",
-  "onHoverStart",
-  "onHoverEnd",
-  "onViewportEnter",
-  "onViewportLeave",
-  "globalTapTarget",
-  "propagate",
-  "ignoreStrict",
-  "viewport"
-]);
-function isValidMotionProp(key) {
-  return key.startsWith("while") || key.startsWith("drag") && key !== "draggable" || key.startsWith("layout") || key.startsWith("onTap") || key.startsWith("onPan") || key.startsWith("onLayout") || validMotionProps.has(key);
-}
-let shouldForward = (key) => !isValidMotionProp(key);
-function loadExternalIsValidProp(isValidProp) {
-  if (typeof isValidProp !== "function")
-    return;
-  shouldForward = (key) => key.startsWith("on") ? !isValidMotionProp(key) : isValidProp(key);
-}
-try {
-  const emotionPkg = "@emotion/is-prop-valid";
-  loadExternalIsValidProp(require(emotionPkg).default);
-} catch {
-}
-function filterProps(props, isDom, forwardMotionProps) {
-  const filteredProps = {};
-  for (const key in props) {
-    if (key === "values" && typeof props.values === "object")
-      continue;
-    if (isMotionValue(props[key]))
-      continue;
-    if (shouldForward(key) || forwardMotionProps === true && isValidMotionProp(key) || !isDom && !isValidMotionProp(key) || // If trying to use native HTML drag events, forward drag listeners
-    props["draggable"] && key.startsWith("onDrag")) {
-      filteredProps[key] = props[key];
-    }
-  }
-  return filteredProps;
-}
-const MotionContext = /* @__PURE__ */ reactExports.createContext({});
-function getCurrentTreeVariants(props, context) {
-  if (isControllingVariants(props)) {
-    const { initial, animate } = props;
-    return {
-      initial: initial === false || isVariantLabel(initial) ? initial : void 0,
-      animate: isVariantLabel(animate) ? animate : void 0
-    };
-  }
-  return props.inherit !== false ? context : {};
-}
-function useCreateMotionContext(props) {
-  const { initial, animate } = getCurrentTreeVariants(props, reactExports.useContext(MotionContext));
-  return reactExports.useMemo(() => ({ initial, animate }), [variantLabelsAsDependency(initial), variantLabelsAsDependency(animate)]);
-}
-function variantLabelsAsDependency(prop) {
-  return Array.isArray(prop) ? prop.join(" ") : prop;
-}
-const createHtmlRenderState = () => ({
-  style: {},
-  transform: {},
-  transformOrigin: {},
-  vars: {}
-});
-function copyRawValuesOnly(target, source, props) {
-  for (const key in source) {
-    if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) {
-      target[key] = source[key];
-    }
-  }
-}
-function useInitialMotionValues({ transformTemplate }, visualState) {
-  return reactExports.useMemo(() => {
-    const state = createHtmlRenderState();
-    buildHTMLStyles(state, visualState, transformTemplate);
-    return Object.assign({}, state.vars, state.style);
-  }, [visualState]);
-}
-function useStyle(props, visualState) {
-  const styleProp = props.style || {};
-  const style2 = {};
-  copyRawValuesOnly(style2, styleProp, props);
-  Object.assign(style2, useInitialMotionValues(props, visualState));
-  return style2;
-}
-function useHTMLProps(props, visualState) {
-  const htmlProps = {};
-  const style2 = useStyle(props, visualState);
-  if (props.drag && props.dragListener !== false) {
-    htmlProps.draggable = false;
-    style2.userSelect = style2.WebkitUserSelect = style2.WebkitTouchCallout = "none";
-    style2.touchAction = props.drag === true ? "none" : `pan-${props.drag === "x" ? "y" : "x"}`;
-  }
-  if (props.tabIndex === void 0 && (props.onTap || props.onTapStart || props.whileTap)) {
-    htmlProps.tabIndex = 0;
-  }
-  htmlProps.style = style2;
-  return htmlProps;
-}
-const createSvgRenderState = () => ({
-  ...createHtmlRenderState(),
-  attrs: {}
-});
-function useSVGProps(props, visualState, _isStatic, Component) {
-  const visualProps = reactExports.useMemo(() => {
-    const state = createSvgRenderState();
-    buildSVGAttrs(state, visualState, isSVGTag(Component), props.transformTemplate, props.style);
-    return {
-      ...state.attrs,
-      style: { ...state.style }
-    };
-  }, [visualState]);
-  if (props.style) {
-    const rawStyles = {};
-    copyRawValuesOnly(rawStyles, props.style, props);
-    visualProps.style = { ...rawStyles, ...visualProps.style };
-  }
-  return visualProps;
-}
-const lowercaseSVGElements = [
-  "animate",
-  "circle",
-  "defs",
-  "desc",
-  "ellipse",
-  "g",
-  "image",
-  "line",
-  "filter",
-  "marker",
-  "mask",
-  "metadata",
-  "path",
-  "pattern",
-  "polygon",
-  "polyline",
-  "rect",
-  "stop",
-  "switch",
-  "symbol",
-  "svg",
-  "text",
-  "tspan",
-  "use",
-  "view"
-];
-function isSVGComponent(Component) {
-  if (
-    /**
-     * If it's not a string, it's a custom React component. Currently we only support
-     * HTML custom React components.
-     */
-    typeof Component !== "string" || /**
-     * If it contains a dash, the element is a custom HTML webcomponent.
-     */
-    Component.includes("-")
-  ) {
-    return false;
-  } else if (
-    /**
-     * If it's in our list of lowercase SVG tags, it's an SVG component
-     */
-    lowercaseSVGElements.indexOf(Component) > -1 || /**
-     * If it contains a capital letter, it's an SVG component
-     */
-    /[A-Z]/u.test(Component)
-  ) {
-    return true;
-  }
-  return false;
-}
-function useRender(Component, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG) {
-  const useVisualProps = isSVG ?? isSVGComponent(Component) ? useSVGProps : useHTMLProps;
-  const visualProps = useVisualProps(props, latestValues, isStatic, Component);
-  const filteredProps = filterProps(props, typeof Component === "string", forwardMotionProps);
-  const elementProps = Component !== reactExports.Fragment ? { ...filteredProps, ...visualProps, ref } : {};
-  const { children } = props;
-  const renderedChildren = reactExports.useMemo(() => isMotionValue(children) ? children.get() : children, [children]);
-  return reactExports.createElement(Component, {
-    ...elementProps,
-    children: renderedChildren
-  });
-}
-function makeState({ scrapeMotionValuesFromProps: scrapeMotionValuesFromProps2, createRenderState }, props, context, presenceContext) {
-  const state = {
-    latestValues: makeLatestValues(props, context, presenceContext, scrapeMotionValuesFromProps2),
-    renderState: createRenderState()
-  };
-  return state;
-}
-function makeLatestValues(props, context, presenceContext, scrapeMotionValues) {
-  const values = {};
-  const motionValues = scrapeMotionValues(props, {});
-  for (const key in motionValues) {
-    values[key] = resolveMotionValue(motionValues[key]);
-  }
-  let { initial, animate } = props;
-  const isControllingVariants$1 = isControllingVariants(props);
-  const isVariantNode$1 = isVariantNode(props);
-  if (context && isVariantNode$1 && !isControllingVariants$1 && props.inherit !== false) {
-    if (initial === void 0)
-      initial = context.initial;
-    if (animate === void 0)
-      animate = context.animate;
-  }
-  let isInitialAnimationBlocked = presenceContext ? presenceContext.initial === false : false;
-  isInitialAnimationBlocked = isInitialAnimationBlocked || initial === false;
-  const variantToSet = isInitialAnimationBlocked ? animate : initial;
-  if (variantToSet && typeof variantToSet !== "boolean" && !isAnimationControls(variantToSet)) {
-    const list = Array.isArray(variantToSet) ? variantToSet : [variantToSet];
-    for (let i = 0; i < list.length; i++) {
-      const resolved = resolveVariantFromProps(props, list[i]);
-      if (resolved) {
-        const { transitionEnd, transition, ...target } = resolved;
-        for (const key in target) {
-          let valueTarget = target[key];
-          if (Array.isArray(valueTarget)) {
-            const index2 = isInitialAnimationBlocked ? valueTarget.length - 1 : 0;
-            valueTarget = valueTarget[index2];
-          }
-          if (valueTarget !== null) {
-            values[key] = valueTarget;
-          }
-        }
-        for (const key in transitionEnd) {
-          values[key] = transitionEnd[key];
-        }
-      }
-    }
-  }
-  return values;
-}
-const makeUseVisualState = (config) => (props, isStatic) => {
-  const context = reactExports.useContext(MotionContext);
-  const presenceContext = reactExports.useContext(PresenceContext);
-  const make = () => makeState(config, props, context, presenceContext);
-  return isStatic ? make() : useConstant(make);
-};
-const useHTMLVisualState = /* @__PURE__ */ makeUseVisualState({
-  scrapeMotionValuesFromProps: scrapeMotionValuesFromProps$1,
-  createRenderState: createHtmlRenderState
-});
-const useSVGVisualState = /* @__PURE__ */ makeUseVisualState({
-  scrapeMotionValuesFromProps,
-  createRenderState: createSvgRenderState
-});
-const motionComponentSymbol = Symbol.for("motionComponentSymbol");
-function useMotionRef(visualState, visualElement, externalRef) {
-  const externalRefContainer = reactExports.useRef(externalRef);
-  reactExports.useInsertionEffect(() => {
-    externalRefContainer.current = externalRef;
-  });
-  const refCleanup = reactExports.useRef(null);
-  return reactExports.useCallback((instance) => {
-    var _a;
-    if (instance) {
-      (_a = visualState.onMount) == null ? void 0 : _a.call(visualState, instance);
-    }
-    const ref = externalRefContainer.current;
-    if (typeof ref === "function") {
-      if (instance) {
-        const cleanup = ref(instance);
-        if (typeof cleanup === "function") {
-          refCleanup.current = cleanup;
-        }
-      } else if (refCleanup.current) {
-        refCleanup.current();
-        refCleanup.current = null;
-      } else {
-        ref(instance);
-      }
-    } else if (ref) {
-      ref.current = instance;
-    }
-    if (visualElement) {
-      instance ? visualElement.mount(instance) : visualElement.unmount();
-    }
-  }, [visualElement]);
-}
-const SwitchLayoutGroupContext = reactExports.createContext({});
-function isRefObject(ref) {
-  return ref && typeof ref === "object" && Object.prototype.hasOwnProperty.call(ref, "current");
-}
-function useVisualElement(Component, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
-  var _a, _b;
-  const { visualElement: parent } = reactExports.useContext(MotionContext);
-  const lazyContext = reactExports.useContext(LazyContext);
-  const presenceContext = reactExports.useContext(PresenceContext);
-  const motionConfig = reactExports.useContext(MotionConfigContext);
-  const reducedMotionConfig = motionConfig.reducedMotion;
-  const skipAnimations = motionConfig.skipAnimations;
-  const visualElementRef = reactExports.useRef(null);
-  const hasMountedOnce = reactExports.useRef(false);
-  createVisualElement = createVisualElement || lazyContext.renderer;
-  if (!visualElementRef.current && createVisualElement) {
-    visualElementRef.current = createVisualElement(Component, {
-      visualState,
-      parent,
-      props,
-      presenceContext,
-      blockInitialAnimation: presenceContext ? presenceContext.initial === false : false,
-      reducedMotionConfig,
-      skipAnimations,
-      isSVG
-    });
-    if (hasMountedOnce.current && visualElementRef.current) {
-      visualElementRef.current.manuallyAnimateOnMount = true;
-    }
-  }
-  const visualElement = visualElementRef.current;
-  const initialLayoutGroupConfig = reactExports.useContext(SwitchLayoutGroupContext);
-  if (visualElement && !visualElement.projection && ProjectionNodeConstructor && (visualElement.type === "html" || visualElement.type === "svg")) {
-    createProjectionNode(visualElementRef.current, props, ProjectionNodeConstructor, initialLayoutGroupConfig);
-  }
-  const isMounted = reactExports.useRef(false);
-  reactExports.useInsertionEffect(() => {
-    if (visualElement && isMounted.current) {
-      visualElement.update(props, presenceContext);
-    }
-  });
-  const optimisedAppearId = props[optimizedAppearDataAttribute];
-  const wantsHandoff = reactExports.useRef(Boolean(optimisedAppearId) && typeof window !== "undefined" && !((_a = window.MotionHandoffIsComplete) == null ? void 0 : _a.call(window, optimisedAppearId)) && ((_b = window.MotionHasOptimisedAnimation) == null ? void 0 : _b.call(window, optimisedAppearId)));
-  useIsomorphicLayoutEffect(() => {
-    hasMountedOnce.current = true;
-    if (!visualElement)
-      return;
-    isMounted.current = true;
-    window.MotionIsMounted = true;
-    visualElement.updateFeatures();
-    visualElement.scheduleRenderMicrotask();
-    if (wantsHandoff.current && visualElement.animationState) {
-      visualElement.animationState.animateChanges();
-    }
-  });
-  reactExports.useEffect(() => {
-    if (!visualElement)
-      return;
-    if (!wantsHandoff.current && visualElement.animationState) {
-      visualElement.animationState.animateChanges();
-    }
-    if (wantsHandoff.current) {
-      queueMicrotask(() => {
-        var _a2;
-        (_a2 = window.MotionHandoffMarkAsComplete) == null ? void 0 : _a2.call(window, optimisedAppearId);
-      });
-      wantsHandoff.current = false;
-    }
-    visualElement.enteringChildren = void 0;
-  });
-  return visualElement;
-}
-function createProjectionNode(visualElement, props, ProjectionNodeConstructor, initialPromotionConfig) {
-  const { layoutId, layout: layout2, drag: drag2, dragConstraints, layoutScroll, layoutRoot, layoutAnchor, layoutCrossfade } = props;
-  visualElement.projection = new ProjectionNodeConstructor(visualElement.latestValues, props["data-framer-portal-id"] ? void 0 : getClosestProjectingNode(visualElement.parent));
-  visualElement.projection.setOptions({
-    layoutId,
-    layout: layout2,
-    alwaysMeasureLayout: Boolean(drag2) || dragConstraints && isRefObject(dragConstraints),
-    visualElement,
-    /**
-     * TODO: Update options in an effect. This could be tricky as it'll be too late
-     * to update by the time layout animations run.
-     * We also need to fix this safeToRemove by linking it up to the one returned by usePresence,
-     * ensuring it gets called if there's no potential layout animations.
-     *
-     */
-    animationType: typeof layout2 === "string" ? layout2 : "both",
-    initialPromotionConfig,
-    crossfade: layoutCrossfade,
-    layoutScroll,
-    layoutRoot,
-    layoutAnchor
-  });
-}
-function getClosestProjectingNode(visualElement) {
-  if (!visualElement)
-    return void 0;
-  return visualElement.options.allowProjection !== false ? visualElement.projection : getClosestProjectingNode(visualElement.parent);
-}
-function createMotionComponent(Component, { forwardMotionProps = false, type } = {}, preloadedFeatures, createVisualElement) {
-  preloadedFeatures && loadFeatures(preloadedFeatures);
-  const isSVG = type ? type === "svg" : isSVGComponent(Component);
-  const useVisualState = isSVG ? useSVGVisualState : useHTMLVisualState;
-  function MotionDOMComponent(props, externalRef) {
-    let MeasureLayout2;
-    const configAndProps = {
-      ...reactExports.useContext(MotionConfigContext),
-      ...props,
-      layoutId: useLayoutId(props)
-    };
-    const { isStatic } = configAndProps;
-    const context = useCreateMotionContext(props);
-    const visualState = useVisualState(props, isStatic);
-    if (!isStatic && typeof window !== "undefined") {
-      useStrictMode();
-      const layoutProjection = getProjectionFunctionality(configAndProps);
-      MeasureLayout2 = layoutProjection.MeasureLayout;
-      context.visualElement = useVisualElement(Component, visualState, configAndProps, createVisualElement, layoutProjection.ProjectionNode, isSVG);
-    }
-    return jsxRuntimeExports.jsxs(MotionContext.Provider, { value: context, children: [MeasureLayout2 && context.visualElement ? jsxRuntimeExports.jsx(MeasureLayout2, { visualElement: context.visualElement, ...configAndProps }) : null, useRender(Component, props, useMotionRef(visualState, context.visualElement, externalRef), visualState, isStatic, forwardMotionProps, isSVG)] });
-  }
-  MotionDOMComponent.displayName = `motion.${typeof Component === "string" ? Component : `create(${Component.displayName ?? Component.name ?? ""})`}`;
-  const ForwardRefMotionComponent = reactExports.forwardRef(MotionDOMComponent);
-  ForwardRefMotionComponent[motionComponentSymbol] = Component;
-  return ForwardRefMotionComponent;
-}
-function useLayoutId({ layoutId }) {
-  const layoutGroupId = reactExports.useContext(LayoutGroupContext).id;
-  return layoutGroupId && layoutId !== void 0 ? layoutGroupId + "-" + layoutId : layoutId;
-}
-function useStrictMode(configAndProps, preloadedFeatures) {
-  reactExports.useContext(LazyContext).strict;
-}
-function getProjectionFunctionality(props) {
-  const featureDefinitions2 = getInitializedFeatureDefinitions();
-  const { drag: drag2, layout: layout2 } = featureDefinitions2;
-  if (!drag2 && !layout2)
-    return {};
-  const combined = { ...drag2, ...layout2 };
-  return {
-    MeasureLayout: (drag2 == null ? void 0 : drag2.isEnabled(props)) || (layout2 == null ? void 0 : layout2.isEnabled(props)) ? combined.MeasureLayout : void 0,
-    ProjectionNode: combined.ProjectionNode
-  };
-}
-function createMotionProxy(preloadedFeatures, createVisualElement) {
-  if (typeof Proxy === "undefined") {
-    return createMotionComponent;
-  }
-  const componentCache = /* @__PURE__ */ new Map();
-  const factory = (Component, options) => {
-    return createMotionComponent(Component, options, preloadedFeatures, createVisualElement);
-  };
-  const deprecatedFactoryFunction = (Component, options) => {
-    return factory(Component, options);
-  };
-  return new Proxy(deprecatedFactoryFunction, {
-    /**
-     * Called when `motion` is referenced with a prop: `motion.div`, `motion.input` etc.
-     * The prop name is passed through as `key` and we can use that to generate a `motion`
-     * DOM component with that name.
-     */
-    get: (_target, key) => {
-      if (key === "create")
-        return factory;
-      if (!componentCache.has(key)) {
-        componentCache.set(key, createMotionComponent(key, void 0, preloadedFeatures, createVisualElement));
-      }
-      return componentCache.get(key);
-    }
-  });
-}
-const createDomVisualElement = (Component, options) => {
-  const isSVG = options.isSVG ?? isSVGComponent(Component);
-  return isSVG ? new SVGVisualElement(options) : new HTMLVisualElement(options, {
-    allowProjection: Component !== reactExports.Fragment
-  });
-};
-class AnimationFeature extends Feature {
-  /**
-   * We dynamically generate the AnimationState manager as it contains a reference
-   * to the underlying animation library. We only want to load that if we load this,
-   * so people can optionally code split it out using the `m` component.
-   */
-  constructor(node) {
-    super(node);
-    node.animationState || (node.animationState = createAnimationState(node));
-  }
-  updateAnimationControlsSubscription() {
-    const { animate } = this.node.getProps();
-    if (isAnimationControls(animate)) {
-      this.unmountControls = animate.subscribe(this.node);
-    }
-  }
-  /**
-   * Subscribe any provided AnimationControls to the component's VisualElement
-   */
-  mount() {
-    this.updateAnimationControlsSubscription();
-  }
-  update() {
-    const { animate } = this.node.getProps();
-    const { animate: prevAnimate } = this.node.prevProps || {};
-    if (animate !== prevAnimate) {
-      this.updateAnimationControlsSubscription();
-    }
-  }
-  unmount() {
-    var _a;
-    this.node.animationState.reset();
-    (_a = this.unmountControls) == null ? void 0 : _a.call(this);
-  }
-}
-let id = 0;
-class ExitAnimationFeature extends Feature {
-  constructor() {
-    super(...arguments);
-    this.id = id++;
-    this.isExitComplete = false;
-  }
-  update() {
-    var _a;
-    if (!this.node.presenceContext)
-      return;
-    const { isPresent, onExitComplete } = this.node.presenceContext;
-    const { isPresent: prevIsPresent } = this.node.prevPresenceContext || {};
-    if (!this.node.animationState || isPresent === prevIsPresent) {
-      return;
-    }
-    if (isPresent && prevIsPresent === false) {
-      if (this.isExitComplete) {
-        const { initial, custom } = this.node.getProps();
-        if (typeof initial === "string") {
-          const resolved = resolveVariant(this.node, initial, custom);
-          if (resolved) {
-            const { transition, transitionEnd, ...target } = resolved;
-            for (const key in target) {
-              (_a = this.node.getValue(key)) == null ? void 0 : _a.jump(target[key]);
-            }
-          }
-        }
-        this.node.animationState.reset();
-        this.node.animationState.animateChanges();
-      } else {
-        this.node.animationState.setActive("exit", false);
-      }
-      this.isExitComplete = false;
-      return;
-    }
-    const exitAnimation = this.node.animationState.setActive("exit", !isPresent);
-    if (onExitComplete && !isPresent) {
-      exitAnimation.then(() => {
-        this.isExitComplete = true;
-        onExitComplete(this.id);
-      });
-    }
-  }
-  mount() {
-    const { register, onExitComplete } = this.node.presenceContext || {};
-    if (onExitComplete) {
-      onExitComplete(this.id);
-    }
-    if (register) {
-      this.unmount = register(this.id);
-    }
-  }
-  unmount() {
-  }
-}
-const animations = {
-  animation: {
-    Feature: AnimationFeature
-  },
-  exit: {
-    Feature: ExitAnimationFeature
-  }
-};
-function extractEventInfo(event) {
-  return {
-    point: {
-      x: event.pageX,
-      y: event.pageY
-    }
-  };
-}
-const addPointerInfo = (handler) => (event) => isPrimaryPointer(event) && handler(event, extractEventInfo(event));
-function addPointerEvent(target, eventName, handler, options) {
-  return addDomEvent(target, eventName, addPointerInfo(handler), options);
-}
-const getContextWindow = ({ current }) => {
-  return current ? current.ownerDocument.defaultView : null;
-};
-const distance = (a, b) => Math.abs(a - b);
-function distance2D(a, b) {
-  const xDelta = distance(a.x, b.x);
-  const yDelta = distance(a.y, b.y);
-  return Math.sqrt(xDelta ** 2 + yDelta ** 2);
-}
-const overflowStyles = /* @__PURE__ */ new Set(["auto", "scroll"]);
-class PanSession {
-  constructor(event, handlers, { transformPagePoint, contextWindow = window, dragSnapToOrigin = false, distanceThreshold = 3, element } = {}) {
-    this.startEvent = null;
-    this.lastMoveEvent = null;
-    this.lastMoveEventInfo = null;
-    this.lastRawMoveEventInfo = null;
-    this.handlers = {};
-    this.contextWindow = window;
-    this.scrollPositions = /* @__PURE__ */ new Map();
-    this.removeScrollListeners = null;
-    this.onElementScroll = (event2) => {
-      this.handleScroll(event2.target);
-    };
-    this.onWindowScroll = () => {
-      this.handleScroll(window);
-    };
-    this.updatePoint = () => {
-      if (!(this.lastMoveEvent && this.lastMoveEventInfo))
-        return;
-      if (this.lastRawMoveEventInfo) {
-        this.lastMoveEventInfo = transformPoint(this.lastRawMoveEventInfo, this.transformPagePoint);
-      }
-      const info2 = getPanInfo(this.lastMoveEventInfo, this.history);
-      const isPanStarted = this.startEvent !== null;
-      const isDistancePastThreshold = distance2D(info2.offset, { x: 0, y: 0 }) >= this.distanceThreshold;
-      if (!isPanStarted && !isDistancePastThreshold)
-        return;
-      const { point: point2 } = info2;
-      const { timestamp: timestamp2 } = frameData;
-      this.history.push({ ...point2, timestamp: timestamp2 });
-      const { onStart, onMove } = this.handlers;
-      if (!isPanStarted) {
-        onStart && onStart(this.lastMoveEvent, info2);
-        this.startEvent = this.lastMoveEvent;
-      }
-      onMove && onMove(this.lastMoveEvent, info2);
-    };
-    this.handlePointerMove = (event2, info2) => {
-      this.lastMoveEvent = event2;
-      this.lastRawMoveEventInfo = info2;
-      this.lastMoveEventInfo = transformPoint(info2, this.transformPagePoint);
-      frame.update(this.updatePoint, true);
-    };
-    this.handlePointerUp = (event2, info2) => {
-      this.end();
-      const { onEnd, onSessionEnd, resumeAnimation } = this.handlers;
-      if (this.dragSnapToOrigin || !this.startEvent) {
-        resumeAnimation && resumeAnimation();
-      }
-      if (!(this.lastMoveEvent && this.lastMoveEventInfo))
-        return;
-      const panInfo = getPanInfo(event2.type === "pointercancel" ? this.lastMoveEventInfo : transformPoint(info2, this.transformPagePoint), this.history);
-      if (this.startEvent && onEnd) {
-        onEnd(event2, panInfo);
-      }
-      onSessionEnd && onSessionEnd(event2, panInfo);
-    };
-    if (!isPrimaryPointer(event))
-      return;
-    this.dragSnapToOrigin = dragSnapToOrigin;
-    this.handlers = handlers;
-    this.transformPagePoint = transformPagePoint;
-    this.distanceThreshold = distanceThreshold;
-    this.contextWindow = contextWindow || window;
-    const info = extractEventInfo(event);
-    const initialInfo = transformPoint(info, this.transformPagePoint);
-    const { point } = initialInfo;
-    const { timestamp } = frameData;
-    this.history = [{ ...point, timestamp }];
-    const { onSessionStart } = handlers;
-    onSessionStart && onSessionStart(event, getPanInfo(initialInfo, this.history));
-    this.removeListeners = pipe(addPointerEvent(this.contextWindow, "pointermove", this.handlePointerMove), addPointerEvent(this.contextWindow, "pointerup", this.handlePointerUp), addPointerEvent(this.contextWindow, "pointercancel", this.handlePointerUp));
-    if (element) {
-      this.startScrollTracking(element);
-    }
-  }
-  /**
-   * Start tracking scroll on ancestors and window.
-   */
-  startScrollTracking(element) {
-    let current = element.parentElement;
-    while (current) {
-      const style2 = getComputedStyle(current);
-      if (overflowStyles.has(style2.overflowX) || overflowStyles.has(style2.overflowY)) {
-        this.scrollPositions.set(current, {
-          x: current.scrollLeft,
-          y: current.scrollTop
-        });
-      }
-      current = current.parentElement;
-    }
-    this.scrollPositions.set(window, {
-      x: window.scrollX,
-      y: window.scrollY
-    });
-    window.addEventListener("scroll", this.onElementScroll, {
-      capture: true
-    });
-    window.addEventListener("scroll", this.onWindowScroll);
-    this.removeScrollListeners = () => {
-      window.removeEventListener("scroll", this.onElementScroll, {
-        capture: true
-      });
-      window.removeEventListener("scroll", this.onWindowScroll);
-    };
-  }
-  /**
-   * Handle scroll compensation during drag.
-   *
-   * For element scroll: adjusts history origin since pageX/pageY doesn't change.
-   * For window scroll: adjusts lastMoveEventInfo since pageX/pageY would change.
-   */
-  handleScroll(target) {
-    const initial = this.scrollPositions.get(target);
-    if (!initial)
-      return;
-    const isWindow = target === window;
-    const current = isWindow ? { x: window.scrollX, y: window.scrollY } : {
-      x: target.scrollLeft,
-      y: target.scrollTop
-    };
-    const delta = { x: current.x - initial.x, y: current.y - initial.y };
-    if (delta.x === 0 && delta.y === 0)
-      return;
-    if (isWindow) {
-      if (this.lastMoveEventInfo) {
-        this.lastMoveEventInfo.point.x += delta.x;
-        this.lastMoveEventInfo.point.y += delta.y;
-      }
-    } else {
-      if (this.history.length > 0) {
-        this.history[0].x -= delta.x;
-        this.history[0].y -= delta.y;
-      }
-    }
-    this.scrollPositions.set(target, current);
-    frame.update(this.updatePoint, true);
-  }
-  updateHandlers(handlers) {
-    this.handlers = handlers;
-  }
-  end() {
-    this.removeListeners && this.removeListeners();
-    this.removeScrollListeners && this.removeScrollListeners();
-    this.scrollPositions.clear();
-    cancelFrame(this.updatePoint);
-  }
-}
-function transformPoint(info, transformPagePoint) {
-  return transformPagePoint ? { point: transformPagePoint(info.point) } : info;
-}
-function subtractPoint(a, b) {
-  return { x: a.x - b.x, y: a.y - b.y };
-}
-function getPanInfo({ point }, history) {
-  return {
-    point,
-    delta: subtractPoint(point, lastDevicePoint(history)),
-    offset: subtractPoint(point, startDevicePoint(history)),
-    velocity: getVelocity(history, 0.1)
-  };
-}
-function startDevicePoint(history) {
-  return history[0];
-}
-function lastDevicePoint(history) {
-  return history[history.length - 1];
-}
-function getVelocity(history, timeDelta) {
-  if (history.length < 2) {
-    return { x: 0, y: 0 };
-  }
-  let i = history.length - 1;
-  let timestampedPoint = null;
-  const lastPoint = lastDevicePoint(history);
-  while (i >= 0) {
-    timestampedPoint = history[i];
-    if (lastPoint.timestamp - timestampedPoint.timestamp > /* @__PURE__ */ secondsToMilliseconds(timeDelta)) {
-      break;
-    }
-    i--;
-  }
-  if (!timestampedPoint) {
-    return { x: 0, y: 0 };
-  }
-  if (timestampedPoint === history[0] && history.length > 2 && lastPoint.timestamp - timestampedPoint.timestamp > /* @__PURE__ */ secondsToMilliseconds(timeDelta) * 2) {
-    timestampedPoint = history[1];
-  }
-  const time2 = /* @__PURE__ */ millisecondsToSeconds(lastPoint.timestamp - timestampedPoint.timestamp);
-  if (time2 === 0) {
-    return { x: 0, y: 0 };
-  }
-  const currentVelocity = {
-    x: (lastPoint.x - timestampedPoint.x) / time2,
-    y: (lastPoint.y - timestampedPoint.y) / time2
-  };
-  if (currentVelocity.x === Infinity) {
-    currentVelocity.x = 0;
-  }
-  if (currentVelocity.y === Infinity) {
-    currentVelocity.y = 0;
-  }
-  return currentVelocity;
-}
-function applyConstraints(point, { min, max }, elastic) {
-  if (min !== void 0 && point < min) {
-    point = elastic ? mixNumber$1(min, point, elastic.min) : Math.max(point, min);
-  } else if (max !== void 0 && point > max) {
-    point = elastic ? mixNumber$1(max, point, elastic.max) : Math.min(point, max);
-  }
-  return point;
-}
-function calcRelativeAxisConstraints(axis, min, max) {
-  return {
-    min: min !== void 0 ? axis.min + min : void 0,
-    max: max !== void 0 ? axis.max + max - (axis.max - axis.min) : void 0
-  };
-}
-function calcRelativeConstraints(layoutBox, { top, left, bottom, right }) {
-  return {
-    x: calcRelativeAxisConstraints(layoutBox.x, left, right),
-    y: calcRelativeAxisConstraints(layoutBox.y, top, bottom)
-  };
-}
-function calcViewportAxisConstraints(layoutAxis, constraintsAxis) {
-  let min = constraintsAxis.min - layoutAxis.min;
-  let max = constraintsAxis.max - layoutAxis.max;
-  if (constraintsAxis.max - constraintsAxis.min < layoutAxis.max - layoutAxis.min) {
-    [min, max] = [max, min];
-  }
-  return { min, max };
-}
-function calcViewportConstraints(layoutBox, constraintsBox) {
-  return {
-    x: calcViewportAxisConstraints(layoutBox.x, constraintsBox.x),
-    y: calcViewportAxisConstraints(layoutBox.y, constraintsBox.y)
-  };
-}
-function calcOrigin(source, target) {
-  let origin = 0.5;
-  const sourceLength = calcLength(source);
-  const targetLength = calcLength(target);
-  if (targetLength > sourceLength) {
-    origin = /* @__PURE__ */ progress(target.min, target.max - sourceLength, source.min);
-  } else if (sourceLength > targetLength) {
-    origin = /* @__PURE__ */ progress(source.min, source.max - targetLength, target.min);
-  }
-  return clamp(0, 1, origin);
-}
-function rebaseAxisConstraints(layout2, constraints) {
-  const relativeConstraints = {};
-  if (constraints.min !== void 0) {
-    relativeConstraints.min = constraints.min - layout2.min;
-  }
-  if (constraints.max !== void 0) {
-    relativeConstraints.max = constraints.max - layout2.min;
-  }
-  return relativeConstraints;
-}
-const defaultElastic = 0.35;
-function resolveDragElastic(dragElastic = defaultElastic) {
-  if (dragElastic === false) {
-    dragElastic = 0;
-  } else if (dragElastic === true) {
-    dragElastic = defaultElastic;
-  }
-  return {
-    x: resolveAxisElastic(dragElastic, "left", "right"),
-    y: resolveAxisElastic(dragElastic, "top", "bottom")
-  };
-}
-function resolveAxisElastic(dragElastic, minLabel, maxLabel) {
-  return {
-    min: resolvePointElastic(dragElastic, minLabel),
-    max: resolvePointElastic(dragElastic, maxLabel)
-  };
-}
-function resolvePointElastic(dragElastic, label) {
-  return typeof dragElastic === "number" ? dragElastic : dragElastic[label] || 0;
-}
-const elementDragControls = /* @__PURE__ */ new WeakMap();
-class VisualElementDragControls {
-  constructor(visualElement) {
-    this.openDragLock = null;
-    this.isDragging = false;
-    this.currentDirection = null;
-    this.originPoint = { x: 0, y: 0 };
-    this.constraints = false;
-    this.hasMutatedConstraints = false;
-    this.elastic = createBox();
-    this.latestPointerEvent = null;
-    this.latestPanInfo = null;
-    this.visualElement = visualElement;
-  }
-  start(originEvent, { snapToCursor = false, distanceThreshold } = {}) {
-    const { presenceContext } = this.visualElement;
-    if (presenceContext && presenceContext.isPresent === false)
-      return;
-    const onSessionStart = (event) => {
-      if (snapToCursor) {
-        this.snapToCursor(extractEventInfo(event).point);
-      }
-      this.stopAnimation();
-    };
-    const onStart = (event, info) => {
-      const { drag: drag2, dragPropagation, onDragStart } = this.getProps();
-      if (drag2 && !dragPropagation) {
-        if (this.openDragLock)
-          this.openDragLock();
-        this.openDragLock = setDragLock(drag2);
-        if (!this.openDragLock)
-          return;
-      }
-      this.latestPointerEvent = event;
-      this.latestPanInfo = info;
-      this.isDragging = true;
-      this.currentDirection = null;
-      this.resolveConstraints();
-      if (this.visualElement.projection) {
-        this.visualElement.projection.isAnimationBlocked = true;
-        this.visualElement.projection.target = void 0;
-      }
-      eachAxis((axis) => {
-        let current = this.getAxisMotionValue(axis).get() || 0;
-        if (percent.test(current)) {
-          const { projection } = this.visualElement;
-          if (projection && projection.layout) {
-            const measuredAxis = projection.layout.layoutBox[axis];
-            if (measuredAxis) {
-              const length = calcLength(measuredAxis);
-              current = length * (parseFloat(current) / 100);
-            }
-          }
-        }
-        this.originPoint[axis] = current;
-      });
-      if (onDragStart) {
-        frame.update(() => onDragStart(event, info), false, true);
-      }
-      addValueToWillChange(this.visualElement, "transform");
-      const { animationState } = this.visualElement;
-      animationState && animationState.setActive("whileDrag", true);
-    };
-    const onMove = (event, info) => {
-      this.latestPointerEvent = event;
-      this.latestPanInfo = info;
-      const { dragPropagation, dragDirectionLock, onDirectionLock, onDrag } = this.getProps();
-      if (!dragPropagation && !this.openDragLock)
-        return;
-      const { offset } = info;
-      if (dragDirectionLock && this.currentDirection === null) {
-        this.currentDirection = getCurrentDirection(offset);
-        if (this.currentDirection !== null) {
-          onDirectionLock && onDirectionLock(this.currentDirection);
-        }
-        return;
-      }
-      this.updateAxis("x", info.point, offset);
-      this.updateAxis("y", info.point, offset);
-      this.visualElement.render();
-      if (onDrag) {
-        frame.update(() => onDrag(event, info), false, true);
-      }
-    };
-    const onSessionEnd = (event, info) => {
-      this.latestPointerEvent = event;
-      this.latestPanInfo = info;
-      this.stop(event, info);
-      this.latestPointerEvent = null;
-      this.latestPanInfo = null;
-    };
-    const resumeAnimation = () => {
-      const { dragSnapToOrigin: snap } = this.getProps();
-      if (snap || this.constraints) {
-        this.startAnimation({ x: 0, y: 0 });
-      }
-    };
-    const { dragSnapToOrigin } = this.getProps();
-    this.panSession = new PanSession(originEvent, {
-      onSessionStart,
-      onStart,
-      onMove,
-      onSessionEnd,
-      resumeAnimation
-    }, {
-      transformPagePoint: this.visualElement.getTransformPagePoint(),
-      dragSnapToOrigin,
-      distanceThreshold,
-      contextWindow: getContextWindow(this.visualElement),
-      element: this.visualElement.current
-    });
-  }
-  /**
-   * @internal
-   */
-  stop(event, panInfo) {
-    const finalEvent = event || this.latestPointerEvent;
-    const finalPanInfo = panInfo || this.latestPanInfo;
-    const isDragging2 = this.isDragging;
-    this.cancel();
-    if (!isDragging2 || !finalPanInfo || !finalEvent)
-      return;
-    const { velocity } = finalPanInfo;
-    this.startAnimation(velocity);
-    const { onDragEnd } = this.getProps();
-    if (onDragEnd) {
-      frame.postRender(() => onDragEnd(finalEvent, finalPanInfo));
-    }
-  }
-  /**
-   * @internal
-   */
-  cancel() {
-    this.isDragging = false;
-    const { projection, animationState } = this.visualElement;
-    if (projection) {
-      projection.isAnimationBlocked = false;
-    }
-    this.endPanSession();
-    const { dragPropagation } = this.getProps();
-    if (!dragPropagation && this.openDragLock) {
-      this.openDragLock();
-      this.openDragLock = null;
-    }
-    animationState && animationState.setActive("whileDrag", false);
-  }
-  /**
-   * Clean up the pan session without modifying other drag state.
-   * This is used during unmount to ensure event listeners are removed
-   * without affecting projection animations or drag locks.
-   * @internal
-   */
-  endPanSession() {
-    this.panSession && this.panSession.end();
-    this.panSession = void 0;
-  }
-  updateAxis(axis, _point, offset) {
-    const { drag: drag2 } = this.getProps();
-    if (!offset || !shouldDrag(axis, drag2, this.currentDirection))
-      return;
-    const axisValue = this.getAxisMotionValue(axis);
-    let next = this.originPoint[axis] + offset[axis];
-    if (this.constraints && this.constraints[axis]) {
-      next = applyConstraints(next, this.constraints[axis], this.elastic[axis]);
-    }
-    axisValue.set(next);
-  }
-  resolveConstraints() {
-    var _a;
-    const { dragConstraints, dragElastic } = this.getProps();
-    const layout2 = this.visualElement.projection && !this.visualElement.projection.layout ? this.visualElement.projection.measure(false) : (_a = this.visualElement.projection) == null ? void 0 : _a.layout;
-    const prevConstraints = this.constraints;
-    if (dragConstraints && isRefObject(dragConstraints)) {
-      if (!this.constraints) {
-        this.constraints = this.resolveRefConstraints();
-      }
-    } else {
-      if (dragConstraints && layout2) {
-        this.constraints = calcRelativeConstraints(layout2.layoutBox, dragConstraints);
-      } else {
-        this.constraints = false;
-      }
-    }
-    this.elastic = resolveDragElastic(dragElastic);
-    if (prevConstraints !== this.constraints && !isRefObject(dragConstraints) && layout2 && this.constraints && !this.hasMutatedConstraints) {
-      eachAxis((axis) => {
-        if (this.constraints !== false && this.getAxisMotionValue(axis)) {
-          this.constraints[axis] = rebaseAxisConstraints(layout2.layoutBox[axis], this.constraints[axis]);
-        }
-      });
-    }
-  }
-  resolveRefConstraints() {
-    const { dragConstraints: constraints, onMeasureDragConstraints } = this.getProps();
-    if (!constraints || !isRefObject(constraints))
-      return false;
-    const constraintsElement = constraints.current;
-    const { projection } = this.visualElement;
-    if (!projection || !projection.layout)
-      return false;
-    const constraintsBox = measurePageBox(constraintsElement, projection.root, this.visualElement.getTransformPagePoint());
-    let measuredConstraints = calcViewportConstraints(projection.layout.layoutBox, constraintsBox);
-    if (onMeasureDragConstraints) {
-      const userConstraints = onMeasureDragConstraints(convertBoxToBoundingBox(measuredConstraints));
-      this.hasMutatedConstraints = !!userConstraints;
-      if (userConstraints) {
-        measuredConstraints = convertBoundingBoxToBox(userConstraints);
-      }
-    }
-    return measuredConstraints;
-  }
-  startAnimation(velocity) {
-    const { drag: drag2, dragMomentum, dragElastic, dragTransition, dragSnapToOrigin, onDragTransitionEnd } = this.getProps();
-    const constraints = this.constraints || {};
-    const momentumAnimations = eachAxis((axis) => {
-      if (!shouldDrag(axis, drag2, this.currentDirection)) {
-        return;
-      }
-      let transition = constraints && constraints[axis] || {};
-      if (dragSnapToOrigin === true || dragSnapToOrigin === axis)
-        transition = { min: 0, max: 0 };
-      const bounceStiffness = dragElastic ? 200 : 1e6;
-      const bounceDamping = dragElastic ? 40 : 1e7;
-      const inertia2 = {
-        type: "inertia",
-        velocity: dragMomentum ? velocity[axis] : 0,
-        bounceStiffness,
-        bounceDamping,
-        timeConstant: 750,
-        restDelta: 1,
-        restSpeed: 10,
-        ...dragTransition,
-        ...transition
-      };
-      return this.startAxisValueAnimation(axis, inertia2);
-    });
-    return Promise.all(momentumAnimations).then(onDragTransitionEnd);
-  }
-  startAxisValueAnimation(axis, transition) {
-    const axisValue = this.getAxisMotionValue(axis);
-    addValueToWillChange(this.visualElement, axis);
-    return axisValue.start(animateMotionValue(axis, axisValue, 0, transition, this.visualElement, false));
-  }
-  stopAnimation() {
-    eachAxis((axis) => this.getAxisMotionValue(axis).stop());
-  }
-  /**
-   * Drag works differently depending on which props are provided.
-   *
-   * - If _dragX and _dragY are provided, we output the gesture delta directly to those motion values.
-   * - Otherwise, we apply the delta to the x/y motion values.
-   */
-  getAxisMotionValue(axis) {
-    const dragKey = `_drag${axis.toUpperCase()}`;
-    const props = this.visualElement.getProps();
-    const externalMotionValue = props[dragKey];
-    return externalMotionValue ? externalMotionValue : this.visualElement.getValue(axis, (props.initial ? props.initial[axis] : void 0) || 0);
-  }
-  snapToCursor(point) {
-    eachAxis((axis) => {
-      const { drag: drag2 } = this.getProps();
-      if (!shouldDrag(axis, drag2, this.currentDirection))
-        return;
-      const { projection } = this.visualElement;
-      const axisValue = this.getAxisMotionValue(axis);
-      if (projection && projection.layout) {
-        const { min, max } = projection.layout.layoutBox[axis];
-        const current = axisValue.get() || 0;
-        axisValue.set(point[axis] - mixNumber$1(min, max, 0.5) + current);
-      }
-    });
-  }
-  /**
-   * When the viewport resizes we want to check if the measured constraints
-   * have changed and, if so, reposition the element within those new constraints
-   * relative to where it was before the resize.
-   */
-  scalePositionWithinConstraints() {
-    if (!this.visualElement.current)
-      return;
-    const { drag: drag2, dragConstraints } = this.getProps();
-    const { projection } = this.visualElement;
-    if (!isRefObject(dragConstraints) || !projection || !this.constraints)
-      return;
-    this.stopAnimation();
-    const boxProgress = { x: 0, y: 0 };
-    eachAxis((axis) => {
-      const axisValue = this.getAxisMotionValue(axis);
-      if (axisValue && this.constraints !== false) {
-        const latest = axisValue.get();
-        boxProgress[axis] = calcOrigin({ min: latest, max: latest }, this.constraints[axis]);
-      }
-    });
-    const { transformTemplate } = this.visualElement.getProps();
-    this.visualElement.current.style.transform = transformTemplate ? transformTemplate({}, "") : "none";
-    projection.root && projection.root.updateScroll();
-    projection.updateLayout();
-    this.constraints = false;
-    this.resolveConstraints();
-    eachAxis((axis) => {
-      if (!shouldDrag(axis, drag2, null))
-        return;
-      const axisValue = this.getAxisMotionValue(axis);
-      const { min, max } = this.constraints[axis];
-      axisValue.set(mixNumber$1(min, max, boxProgress[axis]));
-    });
-    this.visualElement.render();
-  }
-  addListeners() {
-    if (!this.visualElement.current)
-      return;
-    elementDragControls.set(this.visualElement, this);
-    const element = this.visualElement.current;
-    const stopPointerListener = addPointerEvent(element, "pointerdown", (event) => {
-      const { drag: drag2, dragListener = true } = this.getProps();
-      const target = event.target;
-      const isClickingTextInputChild = target !== element && isElementTextInput(target);
-      if (drag2 && dragListener && !isClickingTextInputChild) {
-        this.start(event);
-      }
-    });
-    let stopResizeObservers;
-    const measureDragConstraints = () => {
-      const { dragConstraints } = this.getProps();
-      if (isRefObject(dragConstraints) && dragConstraints.current) {
-        this.constraints = this.resolveRefConstraints();
-        if (!stopResizeObservers) {
-          stopResizeObservers = startResizeObservers(element, dragConstraints.current, () => this.scalePositionWithinConstraints());
-        }
-      }
-    };
-    const { projection } = this.visualElement;
-    const stopMeasureLayoutListener = projection.addEventListener("measure", measureDragConstraints);
-    if (projection && !projection.layout) {
-      projection.root && projection.root.updateScroll();
-      projection.updateLayout();
-    }
-    frame.read(measureDragConstraints);
-    const stopResizeListener = addDomEvent(window, "resize", () => this.scalePositionWithinConstraints());
-    const stopLayoutUpdateListener = projection.addEventListener("didUpdate", ({ delta, hasLayoutChanged }) => {
-      if (this.isDragging && hasLayoutChanged) {
-        eachAxis((axis) => {
-          const motionValue2 = this.getAxisMotionValue(axis);
-          if (!motionValue2)
-            return;
-          this.originPoint[axis] += delta[axis].translate;
-          motionValue2.set(motionValue2.get() + delta[axis].translate);
-        });
-        this.visualElement.render();
-      }
-    });
-    return () => {
-      stopResizeListener();
-      stopPointerListener();
-      stopMeasureLayoutListener();
-      stopLayoutUpdateListener && stopLayoutUpdateListener();
-      stopResizeObservers && stopResizeObservers();
-    };
-  }
-  getProps() {
-    const props = this.visualElement.getProps();
-    const { drag: drag2 = false, dragDirectionLock = false, dragPropagation = false, dragConstraints = false, dragElastic = defaultElastic, dragMomentum = true } = props;
-    return {
-      ...props,
-      drag: drag2,
-      dragDirectionLock,
-      dragPropagation,
-      dragConstraints,
-      dragElastic,
-      dragMomentum
-    };
-  }
-}
-function skipFirstCall(callback) {
-  let isFirst = true;
-  return () => {
-    if (isFirst) {
-      isFirst = false;
-      return;
-    }
-    callback();
-  };
-}
-function startResizeObservers(element, constraintsElement, onResize) {
-  const stopElement = resize(element, skipFirstCall(onResize));
-  const stopContainer = resize(constraintsElement, skipFirstCall(onResize));
-  return () => {
-    stopElement();
-    stopContainer();
-  };
-}
-function shouldDrag(direction, drag2, currentDirection) {
-  return (drag2 === true || drag2 === direction) && (currentDirection === null || currentDirection === direction);
-}
-function getCurrentDirection(offset, lockThreshold = 10) {
-  let direction = null;
-  if (Math.abs(offset.y) > lockThreshold) {
-    direction = "y";
-  } else if (Math.abs(offset.x) > lockThreshold) {
-    direction = "x";
-  }
-  return direction;
-}
-class DragGesture extends Feature {
-  constructor(node) {
-    super(node);
-    this.removeGroupControls = noop;
-    this.removeListeners = noop;
-    this.controls = new VisualElementDragControls(node);
-  }
-  mount() {
-    const { dragControls } = this.node.getProps();
-    if (dragControls) {
-      this.removeGroupControls = dragControls.subscribe(this.controls);
-    }
-    this.removeListeners = this.controls.addListeners() || noop;
-  }
-  update() {
-    const { dragControls } = this.node.getProps();
-    const { dragControls: prevDragControls } = this.node.prevProps || {};
-    if (dragControls !== prevDragControls) {
-      this.removeGroupControls();
-      if (dragControls) {
-        this.removeGroupControls = dragControls.subscribe(this.controls);
-      }
-    }
-  }
-  unmount() {
-    this.removeGroupControls();
-    this.removeListeners();
-    if (!this.controls.isDragging) {
-      this.controls.endPanSession();
-    }
-  }
-}
-const asyncHandler = (handler) => (event, info) => {
-  if (handler) {
-    frame.update(() => handler(event, info), false, true);
-  }
-};
-class PanGesture extends Feature {
-  constructor() {
-    super(...arguments);
-    this.removePointerDownListener = noop;
-  }
-  onPointerDown(pointerDownEvent) {
-    this.session = new PanSession(pointerDownEvent, this.createPanHandlers(), {
-      transformPagePoint: this.node.getTransformPagePoint(),
-      contextWindow: getContextWindow(this.node)
-    });
-  }
-  createPanHandlers() {
-    const { onPanSessionStart, onPanStart, onPan, onPanEnd } = this.node.getProps();
-    return {
-      onSessionStart: asyncHandler(onPanSessionStart),
-      onStart: asyncHandler(onPanStart),
-      onMove: asyncHandler(onPan),
-      onEnd: (event, info) => {
-        delete this.session;
-        if (onPanEnd) {
-          frame.postRender(() => onPanEnd(event, info));
-        }
-      }
-    };
-  }
-  mount() {
-    this.removePointerDownListener = addPointerEvent(this.node.current, "pointerdown", (event) => this.onPointerDown(event));
-  }
-  update() {
-    this.session && this.session.updateHandlers(this.createPanHandlers());
-  }
-  unmount() {
-    this.removePointerDownListener();
-    this.session && this.session.end();
-  }
-}
-let hasTakenAnySnapshot = false;
-class MeasureLayoutWithContext extends reactExports.Component {
-  /**
-   * This only mounts projection nodes for components that
-   * need measuring, we might want to do it for all components
-   * in order to incorporate transforms
-   */
-  componentDidMount() {
-    const { visualElement, layoutGroup, switchLayoutGroup, layoutId } = this.props;
-    const { projection } = visualElement;
-    if (projection) {
-      if (layoutGroup.group)
-        layoutGroup.group.add(projection);
-      if (switchLayoutGroup && switchLayoutGroup.register && layoutId) {
-        switchLayoutGroup.register(projection);
-      }
-      if (hasTakenAnySnapshot) {
-        projection.root.didUpdate();
-      }
-      projection.addEventListener("animationComplete", () => {
-        this.safeToRemove();
-      });
-      projection.setOptions({
-        ...projection.options,
-        layoutDependency: this.props.layoutDependency,
-        onExitComplete: () => this.safeToRemove()
-      });
-    }
-    globalProjectionState.hasEverUpdated = true;
-  }
-  getSnapshotBeforeUpdate(prevProps) {
-    const { layoutDependency, visualElement, drag: drag2, isPresent } = this.props;
-    const { projection } = visualElement;
-    if (!projection)
-      return null;
-    projection.isPresent = isPresent;
-    if (prevProps.layoutDependency !== layoutDependency) {
-      projection.setOptions({
-        ...projection.options,
-        layoutDependency
-      });
-    }
-    hasTakenAnySnapshot = true;
-    if (drag2 || prevProps.layoutDependency !== layoutDependency || layoutDependency === void 0 || prevProps.isPresent !== isPresent) {
-      projection.willUpdate();
-    } else {
-      this.safeToRemove();
-    }
-    if (prevProps.isPresent !== isPresent) {
-      if (isPresent) {
-        projection.promote();
-      } else if (!projection.relegate()) {
-        frame.postRender(() => {
-          const stack = projection.getStack();
-          if (!stack || !stack.members.length) {
-            this.safeToRemove();
-          }
-        });
-      }
-    }
-    return null;
-  }
-  componentDidUpdate() {
-    const { visualElement, layoutAnchor } = this.props;
-    const { projection } = visualElement;
-    if (projection) {
-      projection.options.layoutAnchor = layoutAnchor;
-      projection.root.didUpdate();
-      microtask.postRender(() => {
-        if (!projection.currentAnimation && projection.isLead()) {
-          this.safeToRemove();
-        }
-      });
-    }
-  }
-  componentWillUnmount() {
-    const { visualElement, layoutGroup, switchLayoutGroup: promoteContext } = this.props;
-    const { projection } = visualElement;
-    hasTakenAnySnapshot = true;
-    if (projection) {
-      projection.scheduleCheckAfterUnmount();
-      if (layoutGroup && layoutGroup.group)
-        layoutGroup.group.remove(projection);
-      if (promoteContext && promoteContext.deregister)
-        promoteContext.deregister(projection);
-    }
-  }
-  safeToRemove() {
-    const { safeToRemove } = this.props;
-    safeToRemove && safeToRemove();
-  }
-  render() {
-    return null;
-  }
-}
-function MeasureLayout(props) {
-  const [isPresent, safeToRemove] = usePresence();
-  const layoutGroup = reactExports.useContext(LayoutGroupContext);
-  return jsxRuntimeExports.jsx(MeasureLayoutWithContext, { ...props, layoutGroup, switchLayoutGroup: reactExports.useContext(SwitchLayoutGroupContext), isPresent, safeToRemove });
-}
-const drag = {
-  pan: {
-    Feature: PanGesture
-  },
-  drag: {
-    Feature: DragGesture,
-    ProjectionNode: HTMLProjectionNode,
-    MeasureLayout
-  }
-};
-function handleHoverEvent(node, event, lifecycle) {
-  const { props } = node;
-  if (node.animationState && props.whileHover) {
-    node.animationState.setActive("whileHover", lifecycle === "Start");
-  }
-  const eventName = "onHover" + lifecycle;
-  const callback = props[eventName];
-  if (callback) {
-    frame.postRender(() => callback(event, extractEventInfo(event)));
-  }
-}
-class HoverGesture extends Feature {
-  mount() {
-    const { current } = this.node;
-    if (!current)
-      return;
-    this.unmount = hover(current, (_element, startEvent) => {
-      handleHoverEvent(this.node, startEvent, "Start");
-      return (endEvent) => handleHoverEvent(this.node, endEvent, "End");
-    });
-  }
-  unmount() {
-  }
-}
-class FocusGesture extends Feature {
-  constructor() {
-    super(...arguments);
-    this.isActive = false;
-  }
-  onFocus() {
-    let isFocusVisible = false;
-    try {
-      isFocusVisible = this.node.current.matches(":focus-visible");
-    } catch (e) {
-      isFocusVisible = true;
-    }
-    if (!isFocusVisible || !this.node.animationState)
-      return;
-    this.node.animationState.setActive("whileFocus", true);
-    this.isActive = true;
-  }
-  onBlur() {
-    if (!this.isActive || !this.node.animationState)
-      return;
-    this.node.animationState.setActive("whileFocus", false);
-    this.isActive = false;
-  }
-  mount() {
-    this.unmount = pipe(addDomEvent(this.node.current, "focus", () => this.onFocus()), addDomEvent(this.node.current, "blur", () => this.onBlur()));
-  }
-  unmount() {
-  }
-}
-function handlePressEvent(node, event, lifecycle) {
-  const { props } = node;
-  if (node.current instanceof HTMLButtonElement && node.current.disabled) {
-    return;
-  }
-  if (node.animationState && props.whileTap) {
-    node.animationState.setActive("whileTap", lifecycle === "Start");
-  }
-  const eventName = "onTap" + (lifecycle === "End" ? "" : lifecycle);
-  const callback = props[eventName];
-  if (callback) {
-    frame.postRender(() => callback(event, extractEventInfo(event)));
-  }
-}
-class PressGesture extends Feature {
-  mount() {
-    const { current } = this.node;
-    if (!current)
-      return;
-    const { globalTapTarget, propagate } = this.node.props;
-    this.unmount = press(current, (_element, startEvent) => {
-      handlePressEvent(this.node, startEvent, "Start");
-      return (endEvent, { success }) => handlePressEvent(this.node, endEvent, success ? "End" : "Cancel");
-    }, {
-      useGlobalTarget: globalTapTarget,
-      stopPropagation: (propagate == null ? void 0 : propagate.tap) === false
-    });
-  }
-  unmount() {
-  }
-}
-const observerCallbacks = /* @__PURE__ */ new WeakMap();
-const observers = /* @__PURE__ */ new WeakMap();
-const fireObserverCallback = (entry) => {
-  const callback = observerCallbacks.get(entry.target);
-  callback && callback(entry);
-};
-const fireAllObserverCallbacks = (entries) => {
-  entries.forEach(fireObserverCallback);
-};
-function initIntersectionObserver({ root: root2, ...options }) {
-  const lookupRoot = root2 || document;
-  if (!observers.has(lookupRoot)) {
-    observers.set(lookupRoot, {});
-  }
-  const rootObservers = observers.get(lookupRoot);
-  const key = JSON.stringify(options);
-  if (!rootObservers[key]) {
-    rootObservers[key] = new IntersectionObserver(fireAllObserverCallbacks, { root: root2, ...options });
-  }
-  return rootObservers[key];
-}
-function observeIntersection(element, options, callback) {
-  const rootInteresectionObserver = initIntersectionObserver(options);
-  observerCallbacks.set(element, callback);
-  rootInteresectionObserver.observe(element);
-  return () => {
-    observerCallbacks.delete(element);
-    rootInteresectionObserver.unobserve(element);
-  };
-}
-const thresholdNames = {
-  some: 0,
-  all: 1
-};
-class InViewFeature extends Feature {
-  constructor() {
-    super(...arguments);
-    this.hasEnteredView = false;
-    this.isInView = false;
-  }
-  startObserver() {
-    var _a;
-    (_a = this.stopObserver) == null ? void 0 : _a.call(this);
-    const { viewport = {} } = this.node.getProps();
-    const { root: root2, margin: rootMargin, amount = "some", once } = viewport;
-    const options = {
-      root: root2 ? root2.current : void 0,
-      rootMargin,
-      threshold: typeof amount === "number" ? amount : thresholdNames[amount]
-    };
-    const onIntersectionUpdate = (entry) => {
-      const { isIntersecting } = entry;
-      if (this.isInView === isIntersecting)
-        return;
-      this.isInView = isIntersecting;
-      if (once && !isIntersecting && this.hasEnteredView) {
-        return;
-      } else if (isIntersecting) {
-        this.hasEnteredView = true;
-      }
-      if (this.node.animationState) {
-        this.node.animationState.setActive("whileInView", isIntersecting);
-      }
-      const { onViewportEnter, onViewportLeave } = this.node.getProps();
-      const callback = isIntersecting ? onViewportEnter : onViewportLeave;
-      callback && callback(entry);
-    };
-    this.stopObserver = observeIntersection(this.node.current, options, onIntersectionUpdate);
-  }
-  mount() {
-    this.startObserver();
-  }
-  update() {
-    if (typeof IntersectionObserver === "undefined")
-      return;
-    const { props, prevProps } = this.node;
-    const hasOptionsChanged = ["amount", "margin", "root"].some(hasViewportOptionChanged(props, prevProps));
-    if (hasOptionsChanged) {
-      this.startObserver();
-    }
-  }
-  unmount() {
-    var _a;
-    (_a = this.stopObserver) == null ? void 0 : _a.call(this);
-    this.hasEnteredView = false;
-    this.isInView = false;
-  }
-}
-function hasViewportOptionChanged({ viewport = {} }, { viewport: prevViewport = {} } = {}) {
-  return (name) => viewport[name] !== prevViewport[name];
-}
-const gestureAnimations = {
-  inView: {
-    Feature: InViewFeature
-  },
-  tap: {
-    Feature: PressGesture
-  },
-  focus: {
-    Feature: FocusGesture
-  },
-  hover: {
-    Feature: HoverGesture
-  }
-};
-const layout = {
-  layout: {
-    ProjectionNode: HTMLProjectionNode,
-    MeasureLayout
-  }
-};
-const featureBundle = {
-  ...animations,
-  ...gestureAnimations,
-  ...drag,
-  ...layout
-};
-const motion = /* @__PURE__ */ createMotionProxy(featureBundle, createDomVisualElement);
-const Archive = ({ mode }) => {
-  const [shipments, setShipments] = reactExports.useState([]);
-  const [readyOrders, setReadyOrders] = reactExports.useState([]);
-  const [loading, setLoading] = reactExports.useState(true);
-  const [showCreateModal, setShowCreateModal] = reactExports.useState(false);
-  const [searchQuery, setSearchQuery] = reactExports.useState("");
-  const [openedShipment, setOpenedShipment] = reactExports.useState(null);
-  const [shipmentOrders, setShipmentOrders] = reactExports.useState([]);
-  const [selectedOrderUuids, setSelectedOrderUuids] = reactExports.useState([]);
-  const [shipmentData, setShipmentData] = reactExports.useState({
-    lrNo: "",
-    vehicleNo: "",
-    transporter: "",
-    invoiceNo: "",
-    invoiceDate: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-    dispatchDate: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-    note: ""
-  });
-  reactExports.useEffect(() => {
-    fetchData();
-  }, [mode]);
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const [sData, oData] = await Promise.all([
-        getShipments(mode),
-        getOrders(mode)
-      ]);
-      setShipments(sData.sort((a, b) => b.dispatchDate - a.dispatchDate));
-      setReadyOrders(oData.filter((o) => o.status === "Ready"));
-    } catch (error) {
-      console.error("Error fetching archive data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-  const handleCreateShipment = async () => {
-    if (selectedOrderUuids.length === 0) {
-      alert("Please select at least one order.");
-      return;
-    }
-    if (!shipmentData.lrNo) {
-      alert("LR Number is required.");
-      return;
-    }
-    try {
-      const newShipment = {
-        uuid: crypto.randomUUID(),
-        reference: shipmentData.lrNo,
-        // Mirroring lrNo to reference for indexing/compat
-        lrNo: shipmentData.lrNo,
-        vehicleNo: shipmentData.vehicleNo,
-        transporter: shipmentData.transporter,
-        invoiceNo: shipmentData.invoiceNo,
-        invoiceDate: new Date(shipmentData.invoiceDate).getTime(),
-        dispatchDate: new Date(shipmentData.dispatchDate).getTime(),
-        orderUuids: selectedOrderUuids,
-        attachments: [],
-        note: shipmentData.note,
-        createdAt: Date.now(),
-        updatedAt: Date.now()
-      };
-      await saveShipment(mode, newShipment);
-      for (const uuid of selectedOrderUuids) {
-        const order = readyOrders.find((o) => o.uuid === uuid);
-        if (order) {
-          await saveOrder(mode, { ...order, status: "Archived", updatedAt: Date.now() });
-        }
-      }
-      setShowCreateModal(false);
-      setSelectedOrderUuids([]);
-      setShipmentData({
-        lrNo: "",
-        vehicleNo: "",
-        transporter: "",
-        invoiceNo: "",
-        invoiceDate: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-        dispatchDate: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-        note: ""
-      });
-      fetchData();
-    } catch (error) {
-      console.error("Error creating shipment:", error);
-      alert("Failed to create shipment.");
-    }
-  };
-  const handleDelete = async (shipment) => {
-    if (!confirm("Are you sure you want to delete this archive? Linked orders will return to 'Ready' status.")) return;
-    try {
-      await deleteShipment(mode, shipment.id, shipment.uuid);
-      const allOrders = await getOrders(mode);
-      for (const uuid of shipment.orderUuids) {
-        const order = allOrders.find((o) => o.uuid === uuid);
-        if (order) {
-          await saveOrder(mode, { ...order, status: "Ready", updatedAt: Date.now() });
-        }
-      }
-      fetchData();
-    } catch (error) {
-      console.error("Error deleting shipment:", error);
-    }
-  };
-  const openManifest = async (shipment) => {
-    setOpenedShipment(shipment);
-    const allOrders = await getOrders(mode);
-    const filtered = allOrders.filter((o) => shipment.orderUuids.includes(o.uuid));
-    setShipmentOrders(filtered);
-  };
-  const handleExportArchive = () => {
-    if (shipments.length === 0) {
-      alert("No archives to export.");
-      return;
-    }
-    const exportData = shipments.map((s) => ({
-      "Reference": s.lrNo || s.reference,
-      "Dispatch Date": new Date(s.dispatchDate).toLocaleDateString(),
-      "Invoice Number": s.invoiceNo || "",
-      "Invoice Date": s.invoiceDate ? new Date(s.invoiceDate).toLocaleDateString() : "",
-      "Vehicle Number": s.vehicleNo || "",
-      "Transporter": s.transporter || "",
-      "Reference Number (LR)": s.lrNo || "",
-      "Order UUIDs": s.orderUuids.join(", "),
-      "Notes": s.note || ""
-    }));
-    exportToCSV(exportData, `Archives_Export_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.csv`);
-  };
-  const filteredShipments = reactExports.useMemo(() => {
-    if (!searchQuery) return shipments;
-    const q = searchQuery.toLowerCase();
-    return shipments.filter(
-      (s) => {
-        var _a, _b, _c, _d, _e;
-        return ((_a = s.lrNo) == null ? void 0 : _a.toLowerCase().includes(q)) || ((_b = s.reference) == null ? void 0 : _b.toLowerCase().includes(q)) || ((_c = s.vehicleNo) == null ? void 0 : _c.toLowerCase().includes(q)) || ((_d = s.transporter) == null ? void 0 : _d.toLowerCase().includes(q)) || ((_e = s.invoiceNo) == null ? void 0 : _e.toLowerCase().includes(q));
-      }
-    );
-  }, [shipments, searchQuery]);
-  if (loading) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center justify-center h-64", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" }) });
-  }
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6 pb-20", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "text-2xl font-bold text-gray-900 flex items-center gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$8, { className: "w-7 h-7 text-indigo-600" }),
-          "Shipment Archives"
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-500 mt-1", children: "Manage and track dispatched shipments" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            onClick: handleExportArchive,
-            className: "flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors shadow-sm text-sm font-medium",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$7, { className: "w-4 h-4" }),
-              "Export"
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            onClick: () => setShowCreateModal(true),
-            className: "flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-md text-sm font-medium",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$3, { className: "w-4 h-4" }),
-              "New Shipment"
-            ]
-          }
-        )
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$4, { className: "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "input",
-        {
-          type: "text",
-          placeholder: "Search by LR No, Vehicle, Transporter...",
-          value: searchQuery,
-          onChange: (e) => setSearchQuery(e.target.value),
-          className: "w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
-        }
-      )
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4", children: [
-      filteredShipments.map((shipment) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.div,
-        {
-          layout: true,
-          onClick: () => openManifest(shipment),
-          className: "bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all cursor-pointer group relative overflow-hidden",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute top-0 left-0 w-1 h-full bg-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between items-start mb-3", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1", children: [
-                  "Ref: ",
-                  shipment.lrNo || shipment.reference
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-lg font-bold text-gray-900", children: new Date(shipment.dispatchDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  onClick: (e) => {
-                    e.stopPropagation();
-                    handleDelete(shipment);
-                  },
-                  className: "p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors",
-                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$1, { className: "w-5 h-5" })
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-y-3 gap-x-4 text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-400 text-[10px] uppercase font-semibold", children: "Vehicle" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-700 font-medium truncate", children: shipment.vehicleNo || "N/A" })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-400 text-[10px] uppercase font-semibold", children: "Orders" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-gray-700 font-medium", children: [
-                  shipment.orderUuids.length,
-                  " Items"
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col col-span-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-400 text-[10px] uppercase font-semibold", children: "Transporter" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-700 font-medium truncate", children: shipment.transporter || "N/A" })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 pt-4 border-t border-gray-50 flex items-center justify-between text-indigo-600 font-medium text-sm", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "View Manifest" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$6, { className: "w-4 h-4 group-hover:translate-x-1 transition-transform" })
-            ] })
-          ]
-        },
-        shipment.uuid
-      )),
-      filteredShipments.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "col-span-full py-12 text-center bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$8, { className: "w-12 h-12 text-gray-300 mx-auto mb-3" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-500 font-medium", children: "No archived shipments found" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            onClick: () => setShowCreateModal(true),
-            className: "mt-4 text-indigo-600 font-bold hover:underline",
-            children: "Create your first shipment"
-          }
-        )
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: showCreateModal && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, scale: 0.95 },
-        animate: { opacity: 1, scale: 1 },
-        exit: { opacity: 0, scale: 0.95 },
-        className: "bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-xl font-bold text-gray-900", children: "Create New Shipment" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setShowCreateModal(false), className: "p-2 hover:bg-gray-200 rounded-full transition-colors", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef, { className: "w-6 h-6" }) })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 overflow-y-auto p-6 space-y-8", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-bold text-gray-400 uppercase tracking-wider", children: "Transport Details" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Reference Number (LR) *" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      "input",
-                      {
-                        type: "text",
-                        value: shipmentData.lrNo,
-                        onChange: (e) => setShipmentData({ ...shipmentData, lrNo: e.target.value }),
-                        className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none",
-                        placeholder: "Enter LR Number"
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-4", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Vehicle No" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(
-                        "input",
-                        {
-                          type: "text",
-                          value: shipmentData.vehicleNo,
-                          onChange: (e) => setShipmentData({ ...shipmentData, vehicleNo: e.target.value }),
-                          className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none",
-                          placeholder: "MH 12 AB 1234"
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Transporter" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(
-                        "input",
-                        {
-                          type: "text",
-                          value: shipmentData.transporter,
-                          onChange: (e) => setShipmentData({ ...shipmentData, transporter: e.target.value }),
-                          className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none",
-                          placeholder: "Transport Co."
-                        }
-                      )
-                    ] })
-                  ] })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-bold text-gray-400 uppercase tracking-wider", children: "Invoice & Date" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Invoice Number" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      "input",
-                      {
-                        type: "text",
-                        value: shipmentData.invoiceNo,
-                        onChange: (e) => setShipmentData({ ...shipmentData, invoiceNo: e.target.value }),
-                        className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none",
-                        placeholder: "INV-2024-001"
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-4", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Invoice Date" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(
-                        "input",
-                        {
-                          type: "date",
-                          value: shipmentData.invoiceDate,
-                          onChange: (e) => setShipmentData({ ...shipmentData, invoiceDate: e.target.value }),
-                          className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Dispatch Date" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(
-                        "input",
-                        {
-                          type: "date",
-                          value: shipmentData.dispatchDate,
-                          onChange: (e) => setShipmentData({ ...shipmentData, dispatchDate: e.target.value }),
-                          className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-                        }
-                      )
-                    ] })
-                  ] })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between items-center", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "text-sm font-bold text-gray-400 uppercase tracking-wider", children: [
-                  "Select Orders to Archive (",
-                  readyOrders.length,
-                  " Ready)"
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-sm font-medium text-indigo-600", children: [
-                  selectedOrderUuids.length,
-                  " selected"
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border border-gray-200 rounded-xl overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "max-h-64 overflow-y-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-left text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { className: "bg-gray-50 sticky top-0 z-10", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-3 w-10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "input",
-                    {
-                      type: "checkbox",
-                      checked: selectedOrderUuids.length === readyOrders.length && readyOrders.length > 0,
-                      onChange: (e) => {
-                        if (e.target.checked) setSelectedOrderUuids(readyOrders.map((o) => o.uuid));
-                        else setSelectedOrderUuids([]);
-                      },
-                      className: "rounded text-indigo-600 focus:ring-indigo-500"
-                    }
-                  ) }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-3 font-semibold text-gray-600", children: "Customer" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-3 font-semibold text-gray-600", children: "Order No" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-3 font-semibold text-gray-600", children: "Material" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-3 font-semibold text-gray-600", children: "Qty" })
-                ] }) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("tbody", { className: "divide-y divide-gray-100", children: [
-                  readyOrders.map((order) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                    "tr",
-                    {
-                      className: `hover:bg-indigo-50/30 transition-colors cursor-pointer ${selectedOrderUuids.includes(order.uuid) ? "bg-indigo-50/50" : ""}`,
-                      onClick: () => {
-                        if (selectedOrderUuids.includes(order.uuid)) {
-                          setSelectedOrderUuids(selectedOrderUuids.filter((u) => u !== order.uuid));
-                        } else {
-                          setSelectedOrderUuids([...selectedOrderUuids, order.uuid]);
-                        }
-                      },
-                      children: [
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-                          "input",
-                          {
-                            type: "checkbox",
-                            checked: selectedOrderUuids.includes(order.uuid),
-                            onChange: () => {
-                            },
-                            className: "rounded text-indigo-600 focus:ring-indigo-500"
-                          }
-                        ) }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-3 font-medium text-gray-900", children: order["CUSTOMER"] }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-3 text-gray-600", children: order["SALES ORDER"] }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-3 text-gray-600", children: order["MATERIAL"] }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-3 text-gray-600", children: order["ITEM QTY"] })
-                      ]
-                    },
-                    order.uuid
-                  )),
-                  readyOrders.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("tr", { children: /* @__PURE__ */ jsxRuntimeExports.jsx("td", { colSpan: 5, className: "p-8 text-center text-gray-500 italic", children: "No orders are currently in 'Ready' status." }) })
-                ] })
-              ] }) }) })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "block text-sm font-medium text-gray-700 mb-1", children: "Notes" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "textarea",
-                {
-                  value: shipmentData.note,
-                  onChange: (e) => setShipmentData({ ...shipmentData, note: e.target.value }),
-                  className: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none h-24 resize-none",
-                  placeholder: "Add any additional shipment notes..."
-                }
-              )
-            ] })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 border-t border-gray-100 bg-gray-50 flex justify-end gap-3", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                onClick: () => setShowCreateModal(false),
-                className: "px-6 py-2 text-gray-700 font-medium hover:bg-gray-200 rounded-lg transition-colors",
-                children: "Cancel"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                onClick: handleCreateShipment,
-                disabled: selectedOrderUuids.length === 0 || !shipmentData.lrNo,
-                className: "px-8 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transition-all",
-                children: "Create Archive"
-              }
-            )
-          ] })
-        ]
-      }
-    ) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: openedShipment && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: 20 },
-        className: "bg-white w-full max-w-5xl max-h-[95vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 border-b border-gray-100 flex justify-between items-center bg-indigo-600 text-white", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-2 bg-white/20 rounded-xl", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$8, { className: "w-6 h-6" }) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-xl font-bold", children: "Shipment Manifest" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-indigo-100 text-xs font-medium", children: [
-                  "Ref: ",
-                  openedShipment.lrNo || openedShipment.reference
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  onClick: () => window.print(),
-                  className: "p-2 hover:bg-white/20 rounded-full transition-colors",
-                  title: "Print Manifest",
-                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$2, { className: "w-6 h-6" })
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setOpenedShipment(null), className: "p-2 hover:bg-white/20 rounded-full transition-colors", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef, { className: "w-6 h-6" }) })
-            ] })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-1 overflow-y-auto p-8 print:p-0", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { id: "printable-manifest", className: "space-y-8", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-8 bg-gray-50 rounded-3xl p-8 border border-gray-100", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]", children: "Shipment Info" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Reference Number" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.lrNo || openedShipment.reference })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Dispatch Date" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: new Date(openedShipment.dispatchDate).toLocaleDateString() })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Batch / Trip ID" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.reference })
-                  ] })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]", children: "Transport" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Vehicle No" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.vehicleNo || "N/A" })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Transporter" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.transporter || "N/A" })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "LR Number" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.lrNo || "N/A" })
-                  ] })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]", children: "Invoice" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Invoice No" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.invoiceNo || "N/A" })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Invoice Date" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-gray-900", children: openedShipment.invoiceDate ? new Date(openedShipment.invoiceDate).toLocaleDateString() : "N/A" })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-sm", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-gray-500", children: "Total Orders" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-indigo-600", children: shipmentOrders.length })
-                  ] })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "text-sm font-bold text-gray-900 flex items-center gap-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(ListBulletIcon$1, { className: "w-5 h-5 text-indigo-600" }),
-                "Included Orders"
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border border-gray-200 rounded-2xl overflow-hidden shadow-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-left text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { className: "bg-gray-50 border-b border-gray-200", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-4 font-bold text-gray-600", children: "Customer" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-4 font-bold text-gray-600", children: "Sales Order" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-4 font-bold text-gray-600", children: "Material" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-4 font-bold text-gray-600", children: "City" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "p-4 font-bold text-gray-600 text-right", children: "Qty" })
-                ] }) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { className: "divide-y divide-gray-100", children: shipmentOrders.map((order) => /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "hover:bg-gray-50 transition-colors", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 font-medium text-gray-900", children: order["CUSTOMER"] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 text-gray-600", children: order["SALES ORDER"] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 text-gray-600", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "max-w-xs truncate", title: order["Material Description"], children: order["MATERIAL"] }) }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 text-gray-600", children: order.customerCity }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 text-gray-900 font-bold text-right", children: order["ITEM QTY"] })
-                ] }, order.uuid)) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("tfoot", { className: "bg-gray-50 font-bold border-t border-gray-200", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { colSpan: 4, className: "p-4 text-right text-gray-600", children: "Total Quantity:" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "p-4 text-right text-indigo-600 text-lg", children: shipmentOrders.reduce((sum, o) => sum + (o["ITEM QTY"] || 0), 0) })
-                ] }) })
-              ] }) })
-            ] }),
-            openedShipment.note && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-amber-50 border border-amber-100 rounded-2xl p-6", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-xs font-bold text-amber-800 uppercase tracking-wider mb-2", children: "Shipment Notes" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-amber-900 text-sm leading-relaxed", children: openedShipment.note })
-            ] })
-          ] }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 border-t border-gray-100 bg-gray-50 flex justify-between items-center", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-xs text-gray-400", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ForwardRef$5, { className: "w-4 h-4" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
-                "UUID: ",
-                openedShipment.uuid
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                onClick: () => setOpenedShipment(null),
-                className: "px-8 py-2 bg-gray-900 text-white font-bold rounded-xl hover:bg-gray-800 transition-all shadow-lg",
-                children: "Close Manifest"
-              }
-            )
-          ] })
-        ]
-      }
-    ) }) })
-  ] });
-};
-const ListBulletIcon$1 = ({ className }) => /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", strokeWidth: 1.5, stroke: "currentColor", className, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" }) });
 const Backup = () => {
   const [importingLocal, setImportingLocal] = reactExports.useState(false);
   const [importingCloudOrders, setImportingCloudOrders] = reactExports.useState(false);
@@ -22152,6 +14321,8 @@ const Backup = () => {
   const [exportingCloud, setExportingCloud] = reactExports.useState(false);
   const [clearingCloud, setClearingCloud] = reactExports.useState(false);
   const [clearingLocal, setClearingLocal] = reactExports.useState(false);
+  const [wipeTarget, setWipeTarget] = reactExports.useState(null);
+  const [notice, setNotice] = reactExports.useState(null);
   const [cloudConfig, setCloudConfig] = reactExports.useState({
     url: "",
     publishableKey: ""
@@ -22160,25 +14331,34 @@ const Backup = () => {
     const config = getSyncConfig();
     if (config) setCloudConfig(config);
   }, []);
+  reactExports.useEffect(() => {
+    if (!notice || notice.type !== "success") return;
+    const t = setTimeout(() => setNotice(null), 6e3);
+    return () => clearTimeout(t);
+  }, [notice]);
+  const showNotice = (type, message) => {
+    setNotice({ type, message });
+  };
   const handleSaveConfig = () => {
     if (!cloudConfig.url || !cloudConfig.publishableKey) {
-      alert("Missing Information: Both Supabase URL and Key are required.");
+      showNotice("error", "Both Supabase URL and API Key are required.");
       return;
     }
     saveSyncConfig(cloudConfig);
-    alert("Cloud Credentials Updated.");
+    showNotice("success", "Cloud credentials updated.");
   };
   const handleExportLocal = async () => {
     setExportingLocal(true);
     try {
       const data = await db.orders.toArray();
       if (data.length === 0) {
-        alert(`Orders database is empty.`);
+        showNotice("error", "Orders database is empty.");
         return;
       }
       exportToCSV(data, `local_orders_backup_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.csv`);
+      showNotice("success", `Exported ${data.length} local order${data.length === 1 ? "" : "s"} to CSV.`);
     } catch (err) {
-      alert("CSV Export failed.");
+      showNotice("error", `CSV Export failed: ${(err == null ? void 0 : err.message) || "Unknown error"}`);
     } finally {
       setExportingLocal(false);
     }
@@ -22186,95 +14366,242 @@ const Backup = () => {
   const handleExportCloud = async () => {
     const client2 = initSupabase();
     if (!client2) {
-      alert("Please configure Cloud credentials first.");
+      showNotice("error", "Please configure Cloud credentials first.");
       return;
     }
     setExportingCloud(true);
     try {
       const data = await getOrders(StorageMode.ONLINE);
       if (data.length === 0) {
-        alert(`No orders found in the cloud database.`);
+        showNotice("error", "No orders found in the cloud database.");
         return;
       }
       exportToCSV(data, `cloud_orders_export_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.csv`);
+      showNotice("success", `Exported ${data.length} cloud order${data.length === 1 ? "" : "s"} to CSV.`);
     } catch (err) {
-      alert(`Cloud Export failed: ${err.message}`);
+      showNotice("error", `Cloud Export failed: ${(err == null ? void 0 : err.message) || "Unknown error"}`);
     } finally {
       setExportingCloud(false);
     }
   };
+  const cleanCell = (val) => {
+    const s = val === null || val === void 0 ? "" : String(val).replace(/^\uFEFF/, "").trim();
+    return s === "." ? "" : s;
+  };
+  const parseNumberCell = (val) => {
+    if (val === null || val === void 0) return 0;
+    const cleaned = String(val).replace(/,/g, "").trim();
+    if (!cleaned || cleaned === ".") return 0;
+    const n = Number(cleaned);
+    return isNaN(n) ? 0 : n;
+  };
   const parseDateToNoonTimestamp = (val) => {
-    if (!val || val === ".") return null;
+    if (val === null || val === void 0) return null;
+    const raw = typeof val === "string" ? val.trim() : val;
+    if (raw === "" || raw === ".") return null;
     let d;
-    if (typeof val === "string") {
-      if (val.includes(".")) {
-        const parts = val.split(".");
-        if (parts.length === 3) {
-          d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 12, 0, 0);
-        } else {
-          d = new Date(val);
-        }
-      } else if (val.includes("/")) {
-        d = new Date(val);
+    if (typeof raw === "string") {
+      if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(raw)) {
+        const [day, month, year] = raw.split(".").map(Number);
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) {
+        const [p1, p2, year] = raw.split("/").map(Number);
+        const isDayFirst = p1 > 12;
+        const month = isDayFirst ? p2 : p1;
+        const day = isDayFirst ? p1 : p2;
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        d = /* @__PURE__ */ new Date(`${raw}T12:00:00`);
       } else {
-        d = new Date(isNaN(val) ? val : Number(val));
+        d = new Date(isNaN(Number(raw)) ? raw : Number(raw));
       }
     } else {
-      d = new Date(isNaN(val) ? val : Number(val));
+      d = new Date(Number(raw));
     }
     if (isNaN(d.getTime())) return null;
     d.setHours(12, 0, 0, 0);
     return d.getTime();
   };
+  const MAX_CSV_SIZE_BYTES = 25 * 1024 * 1024;
+  const EXCEL_EXTENSIONS = [".xlsx", ".xls", ".xlsm", ".xlsb", ".ods"];
+  const CSV_MIME_TYPES = [
+    "text/csv",
+    "text/comma-separated-values",
+    "application/csv",
+    "application/x-csv",
+    "text/x-csv",
+    "text/x-comma-separated-values"
+  ];
+  const RECOGNIZED_ORDER_HEADERS = /* @__PURE__ */ new Set([
+    "sales order",
+    "salesorder",
+    "sales_order",
+    "orderno",
+    "ship to party name",
+    "shiptopartyname",
+    "ship_to_party_name",
+    "ship to party",
+    "shiptoparty",
+    "ship_to_party",
+    "material",
+    "invoice number",
+    "invoicenumber",
+    "invoice_number",
+    "so date",
+    "sodate",
+    "so_date",
+    "orderdate",
+    "order_date",
+    "item qty",
+    "itemqty",
+    "item_qty",
+    "qty"
+  ]);
+  const HEADED_EXPORT_FIRST_CELLS = /* @__PURE__ */ new Set([
+    "ship to party name",
+    "id",
+    "order id",
+    "status",
+    "sales order",
+    "invoice number"
+  ]);
+  const validateCsvFile = (file) => {
+    const lowerName = file.name.toLowerCase().trim();
+    if (EXCEL_EXTENSIONS.some((ext) => lowerName.endsWith(ext))) {
+      return "Excel workbook files cannot be imported directly. Please save as CSV (Comma delimited) (.csv) first.";
+    }
+    const hasExtension = /\.[^./\\]+$/.test(lowerName);
+    if (hasExtension && !lowerName.endsWith(".csv")) {
+      return `Unsupported file type ("${file.name}"). Please select a .csv (Comma delimited) file.`;
+    }
+    if (!lowerName.endsWith(".csv") && !CSV_MIME_TYPES.includes((file.type || "").toLowerCase())) {
+      return "Please select a valid .csv (Comma delimited) file.";
+    }
+    if (file.size === 0) {
+      return "The selected CSV file is empty.";
+    }
+    if (file.size > MAX_CSV_SIZE_BYTES) {
+      return "This CSV file is too large (max 25 MB). Please split it by month and try again.";
+    }
+    return null;
+  };
+  const hasRecognizedOrderHeaders = (rows) => {
+    const first = rows.find((r) => r && typeof r === "object");
+    if (!first) return false;
+    return Object.keys(first).some(
+      (k) => RECOGNIZED_ORDER_HEADERS.has(k.replace(/^\uFEFF/, "").trim().toLowerCase())
+    );
+  };
   const handleImportLocal = async (e) => {
     var _a;
     const file = (_a = e.target.files) == null ? void 0 : _a[0];
     if (!file) return;
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice("error", fileError);
+      e.target.value = "";
+      return;
+    }
     setImportingLocal(true);
     try {
       const data = await parseCSV(file);
-      if (!Array.isArray(data)) throw new Error("Invalid CSV format.");
-      let count = 0;
-      for (const item of data) {
-        const targetTable = db.orders;
-        if (!item.uuid) item.uuid = crypto.randomUUID();
-        const dateKey = item.soDate !== void 0 ? "soDate" : item.so_date !== void 0 ? "so_date" : item.orderDate !== void 0 ? "orderDate" : item.order_date !== void 0 ? "order_date" : item.Date !== void 0 ? "Date" : "date";
-        const timestamp = parseDateToNoonTimestamp(item[dateKey]);
-        if (timestamp) {
-          item.soDate = timestamp;
-          if (dateKey !== "soDate") delete item[dateKey];
-        }
-        const invDateKey = item.invDate !== void 0 ? "invDate" : item.inv_date !== void 0 ? "inv_date" : item.invoiceDate !== void 0 ? "invoiceDate" : item.invoice_date !== void 0 ? "invoice_date" : null;
-        if (invDateKey) {
-          const invTs = parseDateToNoonTimestamp(item[invDateKey]);
-          if (invTs) {
-            item.invDate = invTs;
-            if (invDateKey !== "invDate") delete item[invDateKey];
-          }
-        }
-        if (typeof item.attachments === "string" && item.attachments.startsWith("[")) {
-          try {
-            item.attachments = JSON.parse(item.attachments);
-          } catch {
-            item.attachments = [];
-          }
-        } else if (!Array.isArray(item.attachments)) {
-          item.attachments = [];
-        }
-        if (item.note === void 0 || item.note === null) {
-          item.note = "";
-        }
-        const existing = await targetTable.where("uuid").equals(item.uuid).first();
-        if (existing) {
-          await targetTable.put({ ...existing, ...item, updatedAt: Date.now() });
-        } else {
-          await targetTable.add({ ...item, createdAt: item.createdAt || Date.now(), updatedAt: Date.now() });
-        }
-        count++;
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("No rows found in the selected CSV file.");
       }
-      alert(`Local Import Success: Merged ${count} records.`);
+      if (!hasRecognizedOrderHeaders(data)) {
+        throw new Error("Unrecognized CSV columns. Make sure this file is an Order export or uses standard order headers (e.g. SALES ORDER, Ship to Party Name, MATERIAL).");
+      }
+      const now2 = Date.now();
+      const ordersToAdd = [];
+      for (const rawItem of data) {
+        if (!rawItem || typeof rawItem !== "object") continue;
+        const item = rawItem;
+        const normalizedMap = /* @__PURE__ */ new Map();
+        for (const [key, value] of Object.entries(item)) {
+          const normKey = key.replace(/^\uFEFF/, "").trim().toLowerCase();
+          if (normKey) normalizedMap.set(normKey, value);
+        }
+        const pick = (...keys) => {
+          for (const k of keys) {
+            const v = normalizedMap.get(k.toLowerCase());
+            if (v !== void 0 && v !== null && String(v).trim() !== "") return v;
+          }
+          return void 0;
+        };
+        const soDateTs = parseDateToNoonTimestamp(
+          pick("SO DATE", "soDate", "so_date", "orderDate", "order_date", "Date", "date")
+        );
+        const invDateTs = parseDateToNoonTimestamp(
+          pick("INV DATE", "invDate", "inv_date", "invoiceDate", "invoice_date")
+        );
+        const delDateTs = parseDateToNoonTimestamp(
+          pick("DEL DATE", "delDate", "del_date")
+        );
+        const lrDateTs = parseDateToNoonTimestamp(
+          pick("LR Date", "lrDate", "lr_date")
+        );
+        const createdAtTs = parseDateToNoonTimestamp(pick("createdAt", "created_at"));
+        const updatedAtTs = parseDateToNoonTimestamp(pick("updatedAt", "updated_at"));
+        let attachments = [];
+        const rawAttachments = pick("attachments");
+        if (typeof rawAttachments === "string" && rawAttachments.trim().startsWith("[")) {
+          try {
+            attachments = JSON.parse(rawAttachments);
+          } catch {
+            attachments = [];
+          }
+        } else if (Array.isArray(rawAttachments)) {
+          attachments = rawAttachments;
+        }
+        const customerCode = cleanCell(pick("CUSTOMER", "customer"));
+        const shipToCode = cleanCell(pick("Ship To Party", "shipToParty", "ship_to_party"));
+        const shipToName = cleanCell(pick("Ship to Party Name", "shipToPartyName", "ship_to_party_name"));
+        const shipToDest = cleanCell(pick("Ship to Party Destination", "Destination", "shipToPartyDestination", "ship_to_party_destination"));
+        const customerName = shipToName || cleanCell(pick("customerName", "Customer Name", "customer_name")) || shipToCode || customerCode;
+        const customerCity = shipToDest || cleanCell(pick("customerCity", "Customer City", "customer_city", "city"));
+        const salesOrder = cleanCell(pick("SALES ORDER", "salesOrder", "sales_order", "orderNo"));
+        const material = cleanCell(pick("MATERIAL", "material"));
+        if (!salesOrder && !material && !shipToName && !shipToCode) continue;
+        ordersToAdd.push({
+          "Plant": cleanCell(pick("Plant", "plant")),
+          "Invoice Number": cleanCell(pick("Invoice Number", "invoiceNumber", "invoice_number")),
+          "INV DATE": invDateTs ?? void 0,
+          "SALES ORDER": salesOrder,
+          "SO DATE": soDateTs ?? now2,
+          "CUSTOMER": customerCode,
+          "MATERIAL": material,
+          "Material Description": cleanCell(pick("Material Description", "materialDescription", "material_description")),
+          "ITEM QTY": parseNumberCell(pick("ITEM QTY", "itemQty", "item_qty", "qty")),
+          "DELIVERY": cleanCell(pick("DELIVERY", "delivery")),
+          "DEL DATE": delDateTs ?? void 0,
+          "DEL QTY": parseNumberCell(pick("DEL QTY", "delQty", "del_qty")),
+          "Ship To Party": shipToCode,
+          "Ship to Party Name": shipToName,
+          "Ship to Party Destination": shipToDest,
+          "Payer": cleanCell(pick("Payer", "payer")),
+          "Value of Part ordered": parseNumberCell(pick("Value of Part ordered", "Value Ordered", "valuePartOrdered", "value_part_ordered")),
+          "Order type": cleanCell(pick("Order type", "orderType", "order_type")),
+          "GC L/R No": cleanCell(pick("GC L/R No", "gcLrNo", "gc_lr_no", "lrNo")),
+          "LR Date": lrDateTs ?? void 0,
+          "Road Permit": cleanCell(pick("Road Permit", "roadPermit", "road_permit")),
+          "Truck No": cleanCell(pick("Truck No", "truckNo", "truck_no", "vehicleNo")),
+          status: cleanCell(pick("status", "Status")) || "Pending",
+          note: cleanCell(pick("note", "Note")),
+          attachments,
+          reasonForRejection: cleanCell(pick("reasonForRejection", "Reason for rejection", "reason_for_rejection")),
+          customerName,
+          customerCity,
+          createdAt: createdAtTs ?? now2,
+          updatedAt: updatedAtTs ?? now2
+        });
+      }
+      if (ordersToAdd.length === 0) {
+        throw new Error("No valid order rows found in this CSV. Check that column headers match an exported sheet.");
+      }
+      await db.orders.bulkAdd(ordersToAdd);
+      showNotice("success", `Local Import Success: Added ${ordersToAdd.length} record${ordersToAdd.length === 1 ? "" : "s"}.`);
     } catch (err) {
-      alert(`Import Error: ${err.message}`);
+      showNotice("error", `Import Error: ${(err == null ? void 0 : err.message) || "Could not import CSV."}`);
     } finally {
       setImportingLocal(false);
       if (e.target) e.target.value = "";
@@ -22284,58 +14611,73 @@ const Backup = () => {
     var _a;
     const file = (_a = e.target.files) == null ? void 0 : _a[0];
     if (!file) return;
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice("error", fileError);
+      e.target.value = "";
+      return;
+    }
     setImportingLocal(true);
     try {
       const data = await parseCSV(file, false);
       if (!Array.isArray(data)) throw new Error("Invalid CSV format.");
-      let count = 0;
+      const now2 = Date.now();
+      const ordersToAdd = [];
       for (const row of data) {
-        if (!Array.isArray(row) || row.length < 5) continue;
-        const order = {
-          uuid: crypto.randomUUID(),
+        if (!Array.isArray(row) || row.length < 7) continue;
+        const firstCell = cleanCell(row[0]).toLowerCase();
+        if (HEADED_EXPORT_FIRST_CELLS.has(firstCell)) {
+          throw new Error('This looks like an exported CSV with headers. Please use "Import CSV to Local" instead.');
+        }
+        if (firstCell === "plant") continue;
+        const salesOrder = cleanCell(row[3]);
+        const material = cleanCell(row[6]);
+        if (!salesOrder && !material) continue;
+        const customerCode = cleanCell(row[5]);
+        const shipToCode = cleanCell(row[14]);
+        const shipToName = cleanCell(row[15]);
+        const shipToDest = cleanCell(row[16]);
+        ordersToAdd.push({
           status: "Pending",
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-          "Plant": String(row[0] || ""),
-          "Invoice Number": String(row[1] || ""),
-          "INV DATE": parseDateToNoonTimestamp(row[2]) || void 0,
-          "SALES ORDER": String(row[3] || ""),
-          "SO DATE": parseDateToNoonTimestamp(row[4]) || Date.now(),
-          "CUSTOMER": String(row[5] || ""),
-          "MATERIAL": String(row[6] || ""),
-          "Material Description": String(row[7] || ""),
-          "ITEM QTY": Number(row[8] || 0),
-          "DELIVERY": String(row[9] || ""),
-          "DEL DATE": parseDateToNoonTimestamp(row[10]) || void 0,
-          "DEL QTY": Number(row[11] || 0),
-          "IND. SHIP. NUMBER": String(row[12] || ""),
-          "COL SHP NO": String(row[13] || ""),
-          "Ship To Party": String(row[14] || ""),
-          "Ship to Party Name": String(row[15] || ""),
-          "Ship to Party Destination": String(row[16] || ""),
-          "Payer": String(row[17] || ""),
-          "Value of Part ordered": Number(row[18] || 0),
-          "Order type": String(row[19] || ""),
-          "GC L/R No": String(row[20] || ""),
-          "LR Date": parseDateToNoonTimestamp(row[21]) || void 0,
-          "Road Permit": String(row[22] || ""),
-          "Truck No": String(row[23] || ""),
-          customerName: String(row[15] || row[5] || ""),
-          customerCity: String(row[16] || ""),
+          createdAt: now2,
+          updatedAt: now2,
+          "Plant": cleanCell(row[0]),
+          "Invoice Number": cleanCell(row[1]),
+          "INV DATE": parseDateToNoonTimestamp(row[2]) ?? void 0,
+          "SALES ORDER": salesOrder,
+          "SO DATE": parseDateToNoonTimestamp(row[4]) ?? now2,
+          "CUSTOMER": customerCode,
+          "MATERIAL": material,
+          "Material Description": cleanCell(row[7]),
+          "ITEM QTY": parseNumberCell(row[8]),
+          "DELIVERY": cleanCell(row[9]),
+          "DEL DATE": parseDateToNoonTimestamp(row[10]) ?? void 0,
+          "DEL QTY": parseNumberCell(row[11]),
+          // row[12] (IND. SHIP. NUMBER) and row[13] (COL SHP NO) intentionally skipped to preserve raw CSV positions
+          "Ship To Party": shipToCode,
+          "Ship to Party Name": shipToName,
+          "Ship to Party Destination": shipToDest,
+          "Payer": cleanCell(row[17]),
+          "Value of Part ordered": parseNumberCell(row[18]),
+          "Order type": cleanCell(row[19]),
+          "GC L/R No": cleanCell(row[20]),
+          "LR Date": parseDateToNoonTimestamp(row[21]) ?? void 0,
+          "Road Permit": cleanCell(row[22]),
+          "Truck No": cleanCell(row[23]),
+          customerName: shipToName || shipToCode || customerCode,
+          customerCity: shipToDest,
+          reasonForRejection: "",
           note: "",
           attachments: []
-        };
-        const existing = await db.orders.where("SALES ORDER").equals(order["SALES ORDER"]).first();
-        if (existing) {
-          await db.orders.put({ ...existing, ...order, updatedAt: Date.now() });
-        } else {
-          await db.orders.add(order);
-        }
-        count++;
+        });
       }
-      alert(`Raw Import Success: Processed ${count} records.`);
+      if (ordersToAdd.length === 0) {
+        throw new Error("No valid raw rows found. Make sure the file follows the 24-column raw CSV format.");
+      }
+      await db.orders.bulkAdd(ordersToAdd);
+      showNotice("success", `Raw Import Success: Added ${ordersToAdd.length} record${ordersToAdd.length === 1 ? "" : "s"}.`);
     } catch (err) {
-      alert(`Import Error: ${err.message}`);
+      showNotice("error", `Import Error: ${(err == null ? void 0 : err.message) || "Could not import raw CSV."}`);
     } finally {
       setImportingLocal(false);
       if (e.target) e.target.value = "";
@@ -22344,57 +14686,88 @@ const Backup = () => {
   const handleImportToCloud = async (e) => {
     var _a;
     const file = (_a = e.target.files) == null ? void 0 : _a[0];
-    if (!file || !cloudConfig.url) {
-      alert("Please configure Cloud credentials first.");
+    if (!file) return;
+    if (!cloudConfig.url) {
+      showNotice("error", "Please configure Cloud credentials first.");
+      e.target.value = "";
+      return;
+    }
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice("error", fileError);
+      e.target.value = "";
       return;
     }
     setImportingCloudOrders(true);
     try {
       const data = await parseCSV(file);
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("No rows found in the selected CSV file.");
+      }
+      if (!hasRecognizedOrderHeaders(data)) {
+        throw new Error("Unrecognized CSV columns. Make sure the file contains standard order headers before pushing to Cloud.");
+      }
       const count = await importCsvToSupabase(data);
-      alert(`Cloud Push Success: ${count} orders synchronized to Supabase.`);
+      showNotice("success", `Cloud Push Success: ${count} order${count === 1 ? "" : "s"} added to Supabase.`);
     } catch (err) {
       console.error(err);
-      alert(`Cloud Push Failed: ${err.message}`);
+      showNotice("error", `Cloud Push Failed: ${(err == null ? void 0 : err.message) || "Unknown error"}`);
     } finally {
       setImportingCloudOrders(false);
       if (e.target) e.target.value = "";
     }
   };
-  const handleWipeCloud = async () => {
-    if (!confirm("WARNING: This will permanently DELETE all records from Supabase. Offline data remains safe. Proceed?")) return;
-    setClearingCloud(true);
-    try {
-      await clearSupabaseData();
-      alert("Remote database successfully cleared.");
-    } catch (err) {
-      alert(`Reset Failed: ${err.message}`);
-    } finally {
-      setClearingCloud(false);
-    }
-  };
-  const handleWipeLocal = async () => {
-    if (!confirm("WARNING: This will permanently DELETE all local data. Proceed?")) return;
-    setClearingLocal(true);
-    try {
-      await Promise.all([
-        db.orders.clear(),
-        db.customersMaster.clear(),
-        db.citiesMaster.clear(),
-        db.materialsMaster.clear()
-      ]);
-      alert("Local device storage cleared.");
-    } catch (err) {
-      alert(`Wipe Failed: ${err.message}`);
-    } finally {
-      setClearingLocal(false);
+  const confirmWipe = async () => {
+    if (!wipeTarget) return;
+    if (wipeTarget === "cloud") {
+      setClearingCloud(true);
+      try {
+        await clearSupabaseData();
+        showNotice("success", "Remote database successfully cleared.");
+      } catch (err) {
+        showNotice("error", `Reset Failed: ${(err == null ? void 0 : err.message) || "Unknown error"}`);
+      } finally {
+        setClearingCloud(false);
+        setWipeTarget(null);
+      }
+    } else {
+      setClearingLocal(true);
+      try {
+        await Promise.all([
+          db.orders.clear(),
+          db.customersMaster.clear(),
+          db.citiesMaster.clear(),
+          db.materialsMaster.clear()
+        ]);
+        showNotice("success", "Local device storage cleared.");
+      } catch (err) {
+        showNotice("error", `Wipe Failed: ${(err == null ? void 0 : err.message) || "Unknown error"}`);
+      } finally {
+        setClearingLocal(false);
+        setWipeTarget(null);
+      }
     }
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-5xl mx-auto space-y-12 animate-in fade-in duration-700 pb-24 px-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-4xl font-black text-gray-900 tracking-tighter uppercase", children: "Cloud & Storage" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-2", children: "Data Conflict Management Hub" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-2", children: "Monthly Import & Backup Hub" })
     ] }),
+    notice && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        role: notice.type === "error" ? "alert" : "status",
+        "aria-live": notice.type === "error" ? "assertive" : "polite",
+        className: `flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border text-xs font-bold shadow-sm ${notice.type === "error" ? "bg-red-50 border-red-200 text-red-700" : "bg-emerald-50 border-emerald-200 text-emerald-800"}`,
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+            notice.type === "error" ? /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5 flex-shrink-0 text-red-600", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" }) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5 flex-shrink-0 text-emerald-600", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: notice.message })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setNotice(null), "aria-label": "Dismiss notice", className: "text-base leading-none font-black px-2 hover:opacity-70", children: "×" })
+        ]
+      }
+    ),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-10", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "bg-white p-8 md:p-10 rounded-[3rem] border border-gray-100 shadow-xl space-y-8 h-full", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4", children: [
@@ -22405,18 +14778,19 @@ const Backup = () => {
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 gap-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-bold text-emerald-700 uppercase tracking-wider", children: "Monthly Import: every CSV row is added as a new record" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: handleExportLocal, className: "flex-1 p-5 bg-emerald-50 text-emerald-700 rounded-3xl font-black uppercase tracking-widest text-[10px] hover:bg-emerald-600 hover:text-white transition-all", children: "Export Orders" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex items-center justify-between p-6 bg-white border-2 border-dashed border-emerald-100 text-emerald-600 rounded-3xl hover:bg-emerald-50 cursor-pointer transition-all font-black uppercase tracking-widest text-xs", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", accept: ".csv", className: "hidden", onChange: handleImportLocal, disabled: importingLocal }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: importingLocal ? "Merging..." : "Import CSV to Local" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", className: "hidden", onChange: handleImportLocal, disabled: importingLocal }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: importingLocal ? "Importing..." : "Import CSV to Local" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5" }) })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex items-center justify-between p-6 bg-emerald-50 border-2 border-dashed border-emerald-200 text-emerald-800 rounded-3xl hover:bg-emerald-100 cursor-pointer transition-all font-black uppercase tracking-widest text-xs", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", accept: ".csv", className: "hidden", onChange: handleImportRawLocal, disabled: importingLocal }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", className: "hidden", onChange: handleImportRawLocal, disabled: importingLocal }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: importingLocal ? "Processing..." : "Import Raw Database CSV" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" }) })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: handleWipeLocal, disabled: clearingLocal, className: "p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs", children: "Erase Device DB" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setWipeTarget("local"), disabled: clearingLocal, className: "p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs", children: "Erase Device DB" })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "bg-white p-8 md:p-10 rounded-[3rem] border border-gray-100 shadow-xl space-y-8", children: [
@@ -22424,7 +14798,7 @@ const Backup = () => {
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-xl shadow-blue-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-8 h-8", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 2.5, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" }) }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-2xl font-black text-gray-900 uppercase tracking-tighter", children: "Cloud Engine" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] text-blue-600 font-black uppercase tracking-widest", children: "LWW Synchronization" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] text-blue-600 font-black uppercase tracking-widest", children: "Monthly Sync" })
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
@@ -22436,19 +14810,43 @@ const Backup = () => {
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 gap-4 pt-4 border-t border-gray-50", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-blue-50/50 p-4 rounded-2xl border border-blue-100 mb-2", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[9px] font-black text-blue-700 uppercase tracking-widest flex items-center gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-3.5 h-3.5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" }) }),
-              "LWW Policy: Overwrite on UUID Match"
+              "Monthly Import: Inserts all rows directly"
             ] }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 gap-3", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex items-center justify-between px-5 py-6 bg-blue-600 text-white rounded-[2rem] hover:bg-blue-700 cursor-pointer shadow-xl shadow-blue-100 transition-all font-black uppercase tracking-widest text-[10px]", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", accept: ".csv", className: "hidden", onChange: handleImportToCloud, disabled: importingCloudOrders }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("input", { type: "file", className: "hidden", onChange: handleImportToCloud, disabled: importingCloudOrders }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: importingCloudOrders ? "Syncing..." : "Push Order CSV" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-4 h-4", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 3, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" }) })
             ] }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: handleExportCloud, disabled: !cloudConfig.url, className: "flex-1 p-4 bg-gray-50 text-gray-400 rounded-2xl font-black uppercase tracking-widest text-[9px] hover:bg-blue-50 hover:text-blue-600 transition-all", children: "Fetch Order CSV" }) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: handleWipeCloud, disabled: clearingCloud || !cloudConfig.url, className: "p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs mt-4", children: "Reset Cloud DB" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setWipeTarget("cloud"), disabled: clearingCloud || !cloudConfig.url, className: "p-6 bg-red-50 text-red-600 rounded-3xl hover:bg-red-600 hover:text-white transition-all font-black uppercase tracking-widest text-xs mt-4", children: "Reset Cloud DB" })
           ] })
         ] })
       ] })
-    ] })
+    ] }),
+    wipeTarget && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-black text-gray-900 uppercase tracking-tight", children: wipeTarget === "cloud" ? "Reset Cloud Database?" : "Erase Device Storage?" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-600", children: wipeTarget === "cloud" ? "This will permanently delete all order records from Supabase. Your offline data remains safe." : "This will permanently delete all local orders and catalog lists on this device." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-end gap-2 pt-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => setWipeTarget(null),
+            disabled: clearingCloud || clearingLocal,
+            className: "px-4 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl",
+            children: "Cancel"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: confirmWipe,
+            disabled: clearingCloud || clearingLocal,
+            className: "px-5 py-2 text-xs font-black uppercase tracking-wider text-white bg-red-600 hover:bg-red-700 rounded-xl disabled:opacity-50",
+            children: clearingCloud || clearingLocal ? "Clearing..." : "Delete All"
+          }
+        )
+      ] })
+    ] }) })
   ] });
 };
 const MasterListManager = ({ mode, title, table, tableName, placeholder, icon }) => {
@@ -22460,7 +14858,10 @@ const MasterListManager = ({ mode, title, table, tableName, placeholder, icon })
     if (mode !== StorageMode.ONLINE) return;
     setLoading(true);
     const supabase2 = initSupabase();
-    if (!supabase2) return;
+    if (!supabase2) {
+      setLoading(false);
+      return;
+    }
     const { data } = await supabase2.from(tableName).select("*").order("name");
     if (data) setOnlineItems(data);
     setLoading(false);
@@ -22487,14 +14888,14 @@ const MasterListManager = ({ mode, title, table, tableName, placeholder, icon })
       alert(`"${val}" could not be added.`);
     }
   };
-  const handleDelete = async (id2) => {
+  const handleDelete = async (id) => {
     if (!confirm("Remove this item?")) return;
     if (mode === StorageMode.OFFLINE) {
-      await table.delete(id2);
+      await table.delete(id);
     } else {
       const supabase2 = initSupabase();
       if (supabase2) {
-        await supabase2.from(tableName).delete().eq("id", id2);
+        await supabase2.from(tableName).delete().eq("id", id);
         fetchOnline();
       }
     }
@@ -22554,10 +14955,10 @@ const MasterData = ({ mode }) => {
         MasterListManager,
         {
           mode,
-          title: "Customers",
+          title: "Ship to Parties",
           table: db.customersMaster,
           tableName: "customersMaster",
-          placeholder: "New customer...",
+          placeholder: "New ship to party...",
           icon: /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { className: "w-5 h-5", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2.5, d: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" }) })
         }
       ),
@@ -22635,16 +15036,14 @@ const App = () => {
           OrdersList,
           {
             mode: storageMode,
-            onEdit: (id2) => {
-              setEditingOrderId(id2);
+            onEdit: (id) => {
+              setEditingOrderId(id);
               setActiveTab(AppTab.ADD_ORDER);
             }
           }
         );
       case AppTab.SUMMARY:
         return /* @__PURE__ */ jsxRuntimeExports.jsx(Summary, { mode: storageMode });
-      case AppTab.ARCHIVE:
-        return /* @__PURE__ */ jsxRuntimeExports.jsx(Archive, { mode: storageMode });
       case AppTab.MASTER_DATA:
         return /* @__PURE__ */ jsxRuntimeExports.jsx(MasterData, { mode: storageMode });
       case AppTab.BACKUP:
@@ -22663,7 +15062,6 @@ const App = () => {
   const navItems = [
     { id: AppTab.ADD_ORDER, label: "Add", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(PlusIcon, { className: "w-6 h-6" }) },
     { id: AppTab.ORDERS_LIST, label: "History", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ListBulletIcon, { className: "w-6 h-6" }) },
-    { id: AppTab.ARCHIVE, label: "Archive", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ArchiveBoxIcon, { className: "w-6 h-6" }) },
     { id: AppTab.SUMMARY, label: "Stats", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ChartBarIcon, { className: "w-6 h-6" }) },
     { id: AppTab.MASTER_DATA, label: "Manage", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Cog6ToothIcon, { className: "w-6 h-6" }) },
     { id: AppTab.BACKUP, label: "Cloud", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(CloudArrowUpIcon, { className: "w-6 h-6" }) }
@@ -22716,8 +15114,8 @@ const App = () => {
         )) })
       ] })
     ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "flex-1 pb-24 p-4 md:p-8 max-w-6xl mx-auto w-full animate-in fade-in zoom-in-95 duration-500", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-6 md:mb-8 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `px-5 py-2 rounded-full border text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] flex items-center gap-3 shadow-md transition-all ${storageMode === StorageMode.ONLINE ? "bg-blue-50 border-blue-100 text-blue-700" : "bg-indigo-50 border-indigo-100 text-indigo-700"}`, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: `flex-1 pb-24 p-4 md:p-6 mx-auto w-full animate-in fade-in zoom-in-95 duration-500 ${activeTab === AppTab.ORDERS_LIST ? "max-w-[99%] 2xl:max-w-[1800px]" : "max-w-6xl md:p-8"}`, children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-4 md:mb-6 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `px-5 py-2 rounded-full border text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] flex items-center gap-3 shadow-md transition-all ${storageMode === StorageMode.ONLINE ? "bg-blue-50 border-blue-100 text-blue-700" : "bg-indigo-50 border-indigo-100 text-indigo-700"}`, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: `w-2 h-2 rounded-full ${storageMode === StorageMode.ONLINE ? "bg-blue-600 animate-pulse" : "bg-emerald-500"}` }),
         "Mode: ",
         storageMode === StorageMode.ONLINE ? "Online" : "Offline"
@@ -22749,9 +15147,6 @@ function ListBulletIcon(props) {
 }
 function ChartBarIcon(props) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { ...props, fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 3, d: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" }) });
-}
-function ArchiveBoxIcon(props) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { ...props, fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 3, d: "M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" }) });
 }
 function Cog6ToothIcon(props) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { ...props, fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", children: [
