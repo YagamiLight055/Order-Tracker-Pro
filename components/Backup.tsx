@@ -125,9 +125,27 @@ const Backup: React.FC = () => {
     return d.getTime();
   };
 
+  const validateCsvFile = (file: File): string | null => {
+    const lowerName = file.name.toLowerCase();
+    if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls')) {
+      return 'Excel workbook (.xlsx/.xls) cannot be imported directly. Please save it as CSV (Comma delimited) (.csv) first.';
+    }
+    const isCsvMime = ['text/csv', 'text/comma-separated-values', 'application/csv', 'application/vnd.ms-excel', 'text/plain'].includes(file.type);
+    if (!lowerName.endsWith('.csv') && !isCsvMime) {
+      return 'Please select a valid .csv (Comma delimited) file.';
+    }
+    return null;
+  };
+
   const handleImportLocal = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice('error', fileError);
+      e.target.value = '';
+      return;
+    }
     setImportingLocal(true);
     try {
       const data = await parseCSV(file);
@@ -243,6 +261,12 @@ const Backup: React.FC = () => {
   const handleImportRawLocal = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice('error', fileError);
+      e.target.value = '';
+      return;
+    }
     setImportingLocal(true);
     try {
       const data = await parseCSV(file, false); // No headers
@@ -321,8 +345,16 @@ const Backup: React.FC = () => {
 
   const handleImportToCloud = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !cloudConfig.url) {
+    if (!file) return;
+    if (!cloudConfig.url) {
       showNotice('error', 'Please configure Cloud credentials first.');
+      e.target.value = '';
+      return;
+    }
+    const fileError = validateCsvFile(file);
+    if (fileError) {
+      showNotice('error', fileError);
+      e.target.value = '';
       return;
     }
     setImportingCloudOrders(true);
@@ -411,12 +443,12 @@ const Backup: React.FC = () => {
                  <button onClick={handleExportLocal} className="flex-1 p-5 bg-emerald-50 text-emerald-700 rounded-3xl font-black uppercase tracking-widest text-[10px] hover:bg-emerald-600 hover:text-white transition-all">Export Orders</button>
               </div>
               <label className="flex items-center justify-between p-6 bg-white border-2 border-dashed border-emerald-100 text-emerald-600 rounded-3xl hover:bg-emerald-50 cursor-pointer transition-all font-black uppercase tracking-widest text-xs">
-                <input type="file" accept=".csv" className="hidden" onChange={handleImportLocal} disabled={importingLocal} />
+                <input type="file" className="hidden" onChange={handleImportLocal} disabled={importingLocal} />
                 <span>{importingLocal ? 'Importing...' : 'Import CSV to Local'}</span>
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5" /></svg>
               </label>
               <label className="flex items-center justify-between p-6 bg-emerald-50 border-2 border-dashed border-emerald-200 text-emerald-800 rounded-3xl hover:bg-emerald-100 cursor-pointer transition-all font-black uppercase tracking-widest text-xs">
-                <input type="file" accept=".csv" className="hidden" onChange={handleImportRawLocal} disabled={importingLocal} />
+                <input type="file" className="hidden" onChange={handleImportRawLocal} disabled={importingLocal} />
                 <span>{importingLocal ? 'Processing...' : 'Import Raw Database CSV'}</span>
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               </label>
@@ -449,7 +481,7 @@ const Backup: React.FC = () => {
                  </div>
                   <div className="grid grid-cols-1 gap-3">
                     <label className="flex items-center justify-between px-5 py-6 bg-blue-600 text-white rounded-[2rem] hover:bg-blue-700 cursor-pointer shadow-xl shadow-blue-100 transition-all font-black uppercase tracking-widest text-[10px]">
-                        <input type="file" accept=".csv" className="hidden" onChange={handleImportToCloud} disabled={importingCloudOrders} />
+                        <input type="file" className="hidden" onChange={handleImportToCloud} disabled={importingCloudOrders} />
                         <span>{importingCloudOrders ? 'Syncing...' : 'Push Order CSV'}</span>
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
                     </label>
