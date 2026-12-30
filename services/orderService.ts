@@ -1,4 +1,3 @@
-
 import { db, Order } from '../db';
 import { initSupabase } from './syncService';
 import { StorageMode } from '../types';
@@ -10,20 +9,19 @@ export const getOrders = async (mode: StorageMode): Promise<Order[]> => {
   } else {
     const supabase = initSupabase();
     if (!supabase) throw new Error("Remote access not configured");
-    
+
     const { data, error } = await supabase
       .from('orders')
       .select('*')
       .order('so_date', { ascending: false });
-    
+
     if (error) throw error;
-    
+
     return (data || []).map(remote => {
       const parseDate = (d: string | null) => d ? new Date(d.includes('T') ? d : `${d}T12:00:00`).getTime() : undefined;
-      
+
       return {
         id: remote.id,
-        uuid: remote.uuid,
         "Plant": remote.plant,
         "Invoice Number": remote.invoice_number,
         "INV DATE": parseDate(remote.inv_date),
@@ -31,16 +29,14 @@ export const getOrders = async (mode: StorageMode): Promise<Order[]> => {
         "SALES ORDER": remote.sales_order,
         "SO DATE": parseDate(remote.so_date) || Date.now(),
         "CUSTOMER": remote.customer,
-        customerName: remote.customer_name,
-        customerCity: remote.customer_city,
+        customerName: remote.ship_to_party_name || remote.customer_name || '',
+        customerCity: remote.ship_to_party_destination || remote.customer_city || '',
         "MATERIAL": remote.material,
         "Material Description": remote.material_description,
         "ITEM QTY": remote.item_qty,
         "DELIVERY": remote.delivery,
         "DEL DATE": parseDate(remote.del_date),
         "DEL QTY": remote.del_qty,
-        "IND. SHIP. NUMBER": remote.ind_ship_number,
-        "COL SHP NO": remote.col_shp_no,
         "Ship To Party": remote.ship_to_party,
         "Ship to Party Name": remote.ship_to_party_name,
         "Ship to Party Destination": remote.ship_to_party_destination,
@@ -63,19 +59,18 @@ export const getOrders = async (mode: StorageMode): Promise<Order[]> => {
 
 export const saveOrder = async (mode: StorageMode, order: Order, editId?: number | null) => {
   const formatDate = (ts: number | undefined) => ts ? new Date(ts).toISOString().split('T')[0] : null;
+  const targetId = editId ?? order.id;
 
   if (mode === StorageMode.OFFLINE) {
-    if (editId) {
-      return await db.orders.update(editId, order as any);
-    } else {
-      return await db.orders.add(order);
+    if (targetId !== undefined && targetId !== null) {
+      return await db.orders.put({ ...order, id: targetId });
     }
+    return await db.orders.add(order);
   } else {
     const supabase = initSupabase();
     if (!supabase) throw new Error("Remote access not configured");
 
     const payload = {
-      uuid: order.uuid,
       plant: order["Plant"],
       invoice_number: order["Invoice Number"],
       inv_date: formatDate(order["INV DATE"]),
@@ -91,8 +86,6 @@ export const saveOrder = async (mode: StorageMode, order: Order, editId?: number
       delivery: order["DELIVERY"],
       del_date: formatDate(order["DEL DATE"]),
       del_qty: order["DEL QTY"],
-      ind_ship_number: order["IND. SHIP. NUMBER"],
-      col_shp_no: order["COL SHP NO"],
       ship_to_party: order["Ship To Party"],
       ship_to_party_name: order["Ship to Party Name"],
       ship_to_party_destination: order["Ship to Party Destination"],
@@ -110,15 +103,22 @@ export const saveOrder = async (mode: StorageMode, order: Order, editId?: number
       updated_at: new Date().toISOString()
     };
 
-    const { error } = await supabase
-      .from('orders')
-      .upsert(payload, { onConflict: 'uuid' });
-
-    if (error) throw error;
+    if (targetId !== undefined && targetId !== null) {
+      const { error } = await supabase
+        .from('orders')
+        .update(payload)
+        .eq('id', targetId);
+      if (error) throw error;
+    } else {
+      const { error } = await supabase
+        .from('orders')
+        .insert(payload);
+      if (error) throw error;
+    }
   }
 };
 
-export const deleteOrder = async (mode: StorageMode, id: number, uuid: string) => {
+export const deleteOrder = async (mode: StorageMode, id: number) => {
   if (mode === StorageMode.OFFLINE) {
     return await db.orders.delete(id);
   } else {
@@ -127,7 +127,7 @@ export const deleteOrder = async (mode: StorageMode, id: number, uuid: string) =
     const { error } = await supabase
       .from('orders')
       .delete()
-      .eq('uuid', uuid);
+      .eq('id', id);
     if (error) throw error;
   }
 };

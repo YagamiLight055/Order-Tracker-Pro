@@ -4,7 +4,6 @@ import { AppTab, StorageMode } from './types';
 import AddOrder from './components/AddOrder';
 import OrdersList from './components/OrdersList';
 import Summary from './components/Summary';
-import Archive from './components/Archive';
 import Backup from './components/Backup';
 import MasterData from './components/MasterData';
 import { getSyncConfig } from './services/syncService';
@@ -60,8 +59,6 @@ const App: React.FC = () => {
         />;
       case AppTab.SUMMARY:
         return <Summary mode={storageMode} />;
-      case AppTab.ARCHIVE:
-        return <Archive mode={storageMode} />;
       case AppTab.MASTER_DATA:
         return <MasterData mode={storageMode} />;
       case AppTab.BACKUP:
@@ -78,7 +75,6 @@ const App: React.FC = () => {
   const navItems = [
     { id: AppTab.ADD_ORDER, label: 'Add', icon: <PlusIcon className="w-6 h-6" /> },
     { id: AppTab.ORDERS_LIST, label: 'History', icon: <ListBulletIcon className="w-6 h-6" /> },
-    { id: AppTab.ARCHIVE, label: 'Archive', icon: <ArchiveBoxIcon className="w-6 h-6" /> },
     { id: AppTab.SUMMARY, label: 'Stats', icon: <ChartBarIcon className="w-6 h-6" /> },
     { id: AppTab.MASTER_DATA, label: 'Manage', icon: <Cog6ToothIcon className="w-6 h-6" /> },
     { id: AppTab.BACKUP, label: 'Cloud', icon: <CloudArrowUpIcon className="w-6 h-6" /> },
@@ -135,8 +131,8 @@ const App: React.FC = () => {
         </div>
       </header>
 
-      <main className="flex-1 pb-24 p-4 md:p-8 max-w-6xl mx-auto w-full animate-in fade-in zoom-in-95 duration-500">
-        <div className="mb-6 md:mb-8 flex items-center justify-center">
+      <main className={`flex-1 pb-24 p-4 md:p-6 mx-auto w-full animate-in fade-in zoom-in-95 duration-500 ${activeTab === AppTab.ORDERS_LIST ? 'max-w-[99%] 2xl:max-w-[1800px]' : 'max-w-6xl md:p-8'}`}>
+        <div className="mb-4 md:mb-6 flex items-center justify-center">
            <div className={`px-5 py-2 rounded-full border text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] flex items-center gap-3 shadow-md transition-all ${storageMode === StorageMode.ONLINE ? 'bg-blue-50 border-blue-100 text-blue-700' : 'bg-indigo-50 border-indigo-100 text-indigo-700'}`}>
               <div className={`w-2 h-2 rounded-full ${storageMode === StorageMode.ONLINE ? 'bg-blue-600 animate-pulse' : 'bg-emerald-500'}`}></div>
               Mode: {storageMode === StorageMode.ONLINE ? 'Online' : 'Offline'}
@@ -178,9 +174,6 @@ function ListBulletIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 function ChartBarIcon(props: React.SVGProps<SVGSVGElement>) {
   return <svg {...props} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>;
-}
-function ArchiveBoxIcon(props: React.SVGProps<SVGSVGElement>) {
-  return <svg {...props} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>;
 }
 function Cog6ToothIcon(props: React.SVGProps<SVGSVGElement>) {
   return <svg {...props} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>;

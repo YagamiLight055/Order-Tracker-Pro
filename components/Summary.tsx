@@ -10,7 +10,7 @@ interface Props {
   mode: StorageMode;
 }
 
-const STATUS_OPTIONS = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+const STATUS_OPTIONS = ['Pending', 'Processing', 'Ready', 'Shipped', 'Delivered', 'Cancelled'];
 
 const Summary: React.FC<Props> = ({ mode }) => {
   const [filterCity, setFilterCity] = useState('');
@@ -71,19 +71,24 @@ const Summary: React.FC<Props> = ({ mode }) => {
 
   const activeOrders = mode === StorageMode.OFFLINE ? (localOrders || []) : onlineOrders;
 
+  const getPartyName = (o: Order) =>
+    String(o["Ship to Party Name"] || o.customerName || o["Ship To Party"] || '').trim();
+  const getDestination = (o: Order) =>
+    String(o["Ship to Party Destination"] || o.customerCity || '').trim();
+
   const filteredOrders = useMemo(() => {
+    const start = startDate ? new Date(startDate).setHours(0,0,0,0) : null;
+    const end = endDate ? new Date(endDate).setHours(23,59,59,999) : null;
+
     return activeOrders.filter(o => {
-      const cityMatch = !filterCity || (o.customerCity || '').trim() === filterCity;
-      const customerMatch = !filterCustomer || (o.customerName || '').trim() === filterCustomer;
-      const materialMatch = !filterMaterial || (o["MATERIAL"] || '').trim() === filterMaterial;
+      const cityMatch = !filterCity || getDestination(o) === filterCity;
+      const customerMatch = !filterCustomer || getPartyName(o) === filterCustomer;
+      const materialMatch = !filterMaterial || String(o["MATERIAL"] ?? '').trim() === filterMaterial;
       const statusMatch = !filterStatus || o.status === filterStatus;
-      
-      const orderDate = new Date(o["SO DATE"]).setHours(0,0,0,0);
-      const start = startDate ? new Date(startDate).setHours(0,0,0,0) : null;
-      const end = endDate ? new Date(endDate).setHours(23,59,59,999) : null;
-      
-      const matchesStart = !start || orderDate >= start;
-      const matchesEnd = !end || orderDate <= end;
+
+      const orderDate = o["SO DATE"] ? new Date(o["SO DATE"]).setHours(0,0,0,0) : NaN;
+      const matchesStart = !start || (!isNaN(orderDate) && orderDate >= start);
+      const matchesEnd = !end || (!isNaN(orderDate) && orderDate <= end);
 
       return cityMatch && customerMatch && materialMatch && statusMatch && matchesStart && matchesEnd;
     });
@@ -92,9 +97,9 @@ const Summary: React.FC<Props> = ({ mode }) => {
   const summaryData = useMemo(() => {
     const groups: Record<string, SummaryRow> = {};
     filteredOrders.forEach(o => {
-      const cCity = (o.customerCity || '').trim();
-      const cName = (o.customerName || '').trim();
-      const cMat = (o["MATERIAL"] || '').trim();
+      const cCity = getDestination(o);
+      const cName = getPartyName(o);
+      const cMat = String(o["MATERIAL"] ?? '').trim();
       const key = `${cCity}|${cName}|${cMat}`;
       if (!groups[key]) {
         groups[key] = {
@@ -106,7 +111,7 @@ const Summary: React.FC<Props> = ({ mode }) => {
         };
       }
       groups[key].orderCount += 1;
-      groups[key].totalQty += o["ITEM QTY"];
+      groups[key].totalQty += Number(o["ITEM QTY"]) || 0;
     });
     return Object.values(groups).sort((a, b) => b.totalQty - a.totalQty);
   }, [filteredOrders]);
@@ -114,14 +119,14 @@ const Summary: React.FC<Props> = ({ mode }) => {
   const stats = useMemo(() => {
     return {
       totalOrders: filteredOrders.length,
-      totalQty: filteredOrders.reduce((sum, o) => sum + o["ITEM QTY"], 0),
-      uniqueCustomers: new Set(filteredOrders.map(o => (o.customerName || '').trim())).size
+      totalQty: filteredOrders.reduce((sum, o) => sum + (Number(o["ITEM QTY"]) || 0), 0),
+      uniqueCustomers: new Set(filteredOrders.map(getPartyName).filter(Boolean)).size
     };
   }, [filteredOrders]);
 
-  const cities = useMemo(() => Array.from(new Set(activeOrders.map(o => (o.customerCity || '').trim()))).sort() as string[], [activeOrders]);
-  const customers = useMemo(() => Array.from(new Set(activeOrders.map(o => (o.customerName || '').trim()))).sort() as string[], [activeOrders]);
-  const materials = useMemo(() => Array.from(new Set(activeOrders.map(o => (o["MATERIAL"] || '').trim()))).sort() as string[], [activeOrders]);
+  const cities = useMemo(() => Array.from(new Set(activeOrders.map(getDestination).filter(Boolean))).sort() as string[], [activeOrders]);
+  const customers = useMemo(() => Array.from(new Set(activeOrders.map(getPartyName).filter(Boolean))).sort() as string[], [activeOrders]);
+  const materials = useMemo(() => Array.from(new Set(activeOrders.map(o => String(o["MATERIAL"] ?? '').trim()).filter(Boolean))).sort() as string[], [activeOrders]);
 
   const hasActiveFilters = filterCity || filterCustomer || filterMaterial || filterStatus || startDate || endDate;
 
@@ -149,7 +154,7 @@ const Summary: React.FC<Props> = ({ mode }) => {
           <p className={`text-xl md:text-3xl font-black leading-none ${mode === StorageMode.ONLINE ? 'text-blue-600' : 'text-indigo-600'}`}>{stats.totalQty >= 1000000 ? (stats.totalQty / 1000000).toFixed(1) + 'M' : stats.totalQty.toLocaleString()}</p>
         </div>
         <div className="bg-white p-3 md:p-5 rounded-2xl md:rounded-3xl shadow-sm border border-gray-50 transition-all hover:shadow-lg flex flex-col justify-center">
-          <p className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 md:mb-1">Clients</p>
+          <p className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5 md:mb-1">Parties</p>
           <p className={`text-xl md:text-3xl font-black leading-none ${mode === StorageMode.ONLINE ? 'text-blue-600' : 'text-indigo-600'}`}>{stats.uniqueCustomers}</p>
         </div>
       </div>
@@ -178,9 +183,9 @@ const Summary: React.FC<Props> = ({ mode }) => {
         {isFilterExpanded && (
           <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 pt-4 border-t border-gray-50 animate-in slide-in-from-top-4 duration-300">
             <div className="flex flex-col">
-               <label className="text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest">Customer</label>
+               <label className="text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest">Ship to Party</label>
                <select value={filterCustomer} onChange={(e) => setFilterCustomer(e.target.value)} className="px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer">
-                  <option value="">All Clients</option>
+                  <option value="">All Parties</option>
                   {customers.map(c => <option key={c} value={c}>{c}</option>)}
                </select>
             </div>
@@ -192,9 +197,9 @@ const Summary: React.FC<Props> = ({ mode }) => {
                </select>
             </div>
             <div className="flex flex-col">
-               <label className="text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest">Location</label>
+               <label className="text-[9px] font-black text-gray-400 uppercase mb-1 ml-1 tracking-widest">Destination</label>
                <select value={filterCity} onChange={(e) => setFilterCity(e.target.value)} className="px-3 py-2 bg-gray-50 border border-transparent rounded-xl text-[11px] font-bold shadow-sm focus:bg-white focus:border-indigo-100 outline-none cursor-pointer">
-                  <option value="">All Cities</option>
+                  <option value="">All Destinations</option>
                   {cities.map(c => <option key={c} value={c}>{c}</option>)}
                </select>
             </div>
@@ -222,8 +227,8 @@ const Summary: React.FC<Props> = ({ mode }) => {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-gray-50">
-                <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Location</th>
-                <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Customer</th>
+                <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Destination</th>
+                <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400">Ship to Party</th>
                 <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center">Material</th>
                 <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-center">Orders</th>
                 <th className="pb-4 px-2 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right">Qty</th>

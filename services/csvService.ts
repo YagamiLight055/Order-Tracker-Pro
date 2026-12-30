@@ -40,11 +40,7 @@ export const exportToCSV = (data: any[], filename: string) => {
     if (newItem.attachments && Array.isArray(newItem.attachments)) {
       newItem.attachments = JSON.stringify(newItem.attachments);
     }
-    if (newItem.orderUuids && Array.isArray(newItem.orderUuids)) {
-      newItem.orderUuids = JSON.stringify(newItem.orderUuids);
-    }
-    
-    // Remove internal IDs for cleaner backup if needed, but keeping for LWW
+
     return newItem;
   });
 

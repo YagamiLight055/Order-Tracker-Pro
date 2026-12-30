@@ -13,11 +13,10 @@ interface Props {
   onCancel: () => void;
 }
 
-const STATUS_OPTIONS = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+const STATUS_OPTIONS = ['Pending', 'Processing', 'Ready', 'Shipped', 'Delivered', 'Cancelled'];
 
 const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
   const [formData, setFormData] = useState<{
-    uuid: string;
     "Plant": string;
     "Invoice Number": string;
     "INV DATE": string;
@@ -30,8 +29,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
     "DELIVERY": string;
     "DEL DATE": string;
     "DEL QTY": number;
-    "IND. SHIP. NUMBER": string;
-    "COL SHP NO": string;
     "Ship To Party": string;
     "Ship to Party Name": string;
     "Ship to Party Destination": string;
@@ -49,7 +46,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
     customerCity: string;
     reasonForRejection: string;
   }>({
-    uuid: crypto.randomUUID(),
     "Plant": '',
     "Invoice Number": '',
     "INV DATE": '',
@@ -62,8 +58,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
     "DELIVERY": '',
     "DEL DATE": '',
     "DEL QTY": 0,
-    "IND. SHIP. NUMBER": '',
-    "COL SHP NO": '',
     "Ship To Party": '',
     "Ship to Party Name": '',
     "Ship to Party Destination": '',
@@ -100,11 +94,11 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
         const masterCities = await db.citiesMaster.toArray();
         const masterMaterials = await db.materialsMaster.toArray();
 
-        const distinct = (arr: string[]) => Array.from(new Set(arr.filter(Boolean).map(s => s.trim()))).sort();
+        const distinct = (arr: any[]) => Array.from(new Set(arr.map(s => String(s ?? '').trim()).filter(Boolean))).sort();
         
         setOptions({
-          customers: distinct([...orders.map(o => o.customerName), ...masterCustomers.map(c => c.name)]),
-          cities: distinct([...orders.map(o => o.customerCity), ...masterCities.map(c => c.name)]),
+          customers: distinct([...orders.map(o => o["Ship to Party Name"] || o.customerName), ...masterCustomers.map(c => c.name)]),
+          cities: distinct([...orders.map(o => o["Ship to Party Destination"] || o.customerCity), ...masterCities.map(c => c.name)]),
           materials: distinct([...orders.map(o => o["MATERIAL"]), ...masterMaterials.map(m => m.name)]),
         });
       } else {
@@ -112,17 +106,17 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
         if (!supabase) return;
         
         const [ordersRes, customersRes, citiesRes, materialsRes] = await Promise.all([
-           supabase.from('orders').select('customer_name, customer_city, material'),
+           supabase.from('orders').select('ship_to_party_name, ship_to_party_destination, customer_name, customer_city, material'),
            supabase.from('customersMaster').select('name'),
            supabase.from('citiesMaster').select('name'),
            supabase.from('materialsMaster').select('name')
         ]);
 
-        const distinct = (arr: string[]) => Array.from(new Set(arr.filter(Boolean).map(s => s.trim()))).sort();
+        const distinct = (arr: any[]) => Array.from(new Set(arr.map(s => String(s ?? '').trim()).filter(Boolean))).sort();
 
         setOptions({
-          customers: distinct([...(ordersRes.data?.map(o => o.customer_name) || []), ...(customersRes.data?.map(c => c.name) || [])]),
-          cities: distinct([...(ordersRes.data?.map(o => o.customer_city) || []), ...(citiesRes.data?.map(c => c.name) || [])]),
+          customers: distinct([...(ordersRes.data?.map(o => o.ship_to_party_name || o.customer_name) || []), ...(customersRes.data?.map(c => c.name) || [])]),
+          cities: distinct([...(ordersRes.data?.map(o => o.ship_to_party_destination || o.customer_city) || []), ...(citiesRes.data?.map(c => c.name) || [])]),
           materials: distinct([...(ordersRes.data?.map(o => o.material) || []), ...(materialsRes.data?.map(m => m.name) || [])]),
         });
       }
@@ -134,12 +128,11 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
         db.orders.get(editId).then(order => {
           if (order) {
             setFormData({
-              uuid: order.uuid || crypto.randomUUID(), 
               "Plant": order["Plant"] || '',
               "Invoice Number": order["Invoice Number"] || '',
               "INV DATE": order["INV DATE"] ? new Date(order["INV DATE"]).toISOString().split('T')[0] : '',
               "SALES ORDER": order["SALES ORDER"] || '',
-              "SO DATE": new Date(order["SO DATE"]).toISOString().split('T')[0],
+              "SO DATE": order["SO DATE"] && !isNaN(new Date(order["SO DATE"]).getTime()) ? new Date(order["SO DATE"]).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
               "CUSTOMER": order["CUSTOMER"] || '',
               "MATERIAL": order["MATERIAL"] || '',
               "Material Description": order["Material Description"] || '',
@@ -147,11 +140,9 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
               "DELIVERY": order["DELIVERY"] || '',
               "DEL DATE": order["DEL DATE"] ? new Date(order["DEL DATE"]).toISOString().split('T')[0] : '',
               "DEL QTY": order["DEL QTY"] || 0,
-              "IND. SHIP. NUMBER": order["IND. SHIP. NUMBER"] || '',
-              "COL SHP NO": order["COL SHP NO"] || '',
               "Ship To Party": order["Ship To Party"] || '',
-              "Ship to Party Name": order["Ship to Party Name"] || '',
-              "Ship to Party Destination": order["Ship to Party Destination"] || '',
+              "Ship to Party Name": order["Ship to Party Name"] || order.customerName || '',
+              "Ship to Party Destination": order["Ship to Party Destination"] || order.customerCity || '',
               "Payer": order["Payer"] || '',
               "Value of Part ordered": order["Value of Part ordered"] || 0,
               "Order type": order["Order type"] || '',
@@ -162,8 +153,8 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
               status: order.status || 'Pending',
               note: order.note || '',
               attachments: order.attachments || [],
-              customerName: order.customerName || '',
-              customerCity: order.customerCity || '',
+              customerName: order["Ship to Party Name"] || order.customerName || '',
+              customerCity: order["Ship to Party Destination"] || order.customerCity || '',
               reasonForRejection: order.reasonForRejection || ''
             });
           }
@@ -174,7 +165,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
            supabase.from('orders').select('*').eq('id', editId).single().then(({ data }) => {
              if (data) {
                setFormData({
-                 uuid: data.uuid,
                  "Plant": data.plant || '',
                  "Invoice Number": data.invoice_number || '',
                  "INV DATE": data.inv_date || '',
@@ -187,11 +177,9 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
                  "DELIVERY": data.delivery || '',
                  "DEL DATE": data.del_date || '',
                  "DEL QTY": data.del_qty || 0,
-                 "IND. SHIP. NUMBER": data.ind_ship_number || '',
-                 "COL SHP NO": data.col_shp_no || '',
                  "Ship To Party": data.ship_to_party || '',
-                 "Ship to Party Name": data.ship_to_party_name || '',
-                 "Ship to Party Destination": data.ship_to_party_destination || '',
+                 "Ship to Party Name": data.ship_to_party_name || data.customer_name || '',
+                 "Ship to Party Destination": data.ship_to_party_destination || data.customer_city || '',
                  "Payer": data.payer || '',
                  "Value of Part ordered": data.value_part_ordered || 0,
                  "Order type": data.order_type || '',
@@ -199,11 +187,11 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
                  "LR Date": data.lr_date || '',
                  "Road Permit": data.road_permit || '',
                  "Truck No": data.truck_no || '',
-                 status: data.status,
-                 note: data.note,
+                 status: data.status || 'Pending',
+                 note: data.note || '',
                  attachments: data.attachments || [],
-                 customerName: data.customer_name || '',
-                 customerCity: data.customer_city || '',
+                 customerName: data.ship_to_party_name || data.customer_name || '',
+                 customerCity: data.ship_to_party_destination || data.customer_city || '',
                  reasonForRejection: data.reason_for_rejection || ''
                });
              }
@@ -271,12 +259,14 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
     e.preventDefault();
     if (isSaving) return;
 
-    const { 
-      uuid, status, note, attachments, customerName, customerCity
+    const {
+      status, note, attachments
     } = formData;
-    
-    if (!formData["SALES ORDER"].trim() || !formData["SO DATE"] || !customerName.trim() || formData["ITEM QTY"] <= 0) {
-      alert("Please fill all required fields (Sales Order, SO Date, Customer Name, Item Qty).");
+    const shipToPartyName = formData["Ship to Party Name"].trim();
+    const shipToDestination = formData["Ship to Party Destination"].trim();
+
+    if (!formData["SALES ORDER"].trim() || !formData["SO DATE"] || !shipToPartyName || formData["ITEM QTY"] <= 0) {
+      alert("Please fill all required fields (Sales Order, SO Date, Ship to Party Name, Item Qty).");
       return;
     }
 
@@ -285,7 +275,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
     const parseDate = (d: string) => d ? new Date(`${d}T12:00:00`).getTime() : undefined;
 
     const orderData: Order = {
-      uuid: uuid || crypto.randomUUID(),
       "Plant": formData["Plant"].trim(),
       "Invoice Number": formData["Invoice Number"].trim(),
       "INV DATE": parseDate(formData["INV DATE"]),
@@ -298,11 +287,9 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
       "DELIVERY": formData["DELIVERY"].trim(),
       "DEL DATE": parseDate(formData["DEL DATE"]),
       "DEL QTY": Number(formData["DEL QTY"]),
-      "IND. SHIP. NUMBER": formData["IND. SHIP. NUMBER"].trim(),
-      "COL SHP NO": formData["COL SHP NO"].trim(),
       "Ship To Party": formData["Ship To Party"].trim(),
-      "Ship to Party Name": formData["Ship to Party Name"].trim(),
-      "Ship to Party Destination": formData["Ship to Party Destination"].trim(),
+      "Ship to Party Name": shipToPartyName,
+      "Ship to Party Destination": shipToDestination,
       "Payer": formData["Payer"].trim(),
       "Value of Part ordered": Number(formData["Value of Part ordered"]),
       "Order type": formData["Order type"].trim(),
@@ -313,10 +300,10 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
       status: status,
       note: note.trim(),
       attachments,
-      customerName: customerName.trim(),
-      customerCity: customerCity.trim(),
+      customerName: shipToPartyName,
+      customerCity: shipToDestination,
       reasonForRejection: formData.reasonForRejection.trim(),
-      createdAt: editId ? (await db.orders.get(editId))?.createdAt || now : now,
+      createdAt: editId && mode === StorageMode.OFFLINE ? (await db.orders.get(editId))?.createdAt || now : now,
       updatedAt: now,
     };
 
@@ -362,14 +349,10 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
                 <input type="date" value={formData["SO DATE"]} onChange={e => setFormData({...formData, "SO DATE": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" required />
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Order Type</label>
                 <input type="text" value={formData["Order type"]} onChange={e => setFormData({...formData, "Order type": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" />
-              </div>
-              <div>
-                <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Payer</label>
-                <input type="text" value={formData["Payer"]} onChange={e => setFormData({...formData, "Payer": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" />
               </div>
               <div>
                 <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Value ordered</label>
@@ -378,32 +361,32 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
             </div>
           </div>
 
-          {/* Section 2: Customer Info */}
+          {/* Section 2: Ship To Party (Primary) */}
           <div className="space-y-6">
-            <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2">Customer Details</h3>
+            <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2">Ship To Party</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
-                <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Customer ID</label>
-                <input type="text" value={formData["CUSTOMER"]} onChange={e => setFormData({...formData, "CUSTOMER": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" placeholder="Cust Code" />
+                <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ship To Party</label>
+                <input type="text" value={formData["Ship To Party"]} onChange={e => setFormData({...formData, "Ship To Party": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" placeholder="Party Code" />
               </div>
               <div className="sm:col-span-2">
                 <AutocompleteInput
-                  label="Customer Name *"
-                  value={formData.customerName}
-                  onChange={(val) => setFormData({ ...formData, customerName: val })}
+                  label="Ship to Party Name *"
+                  value={formData["Ship to Party Name"]}
+                  onChange={(val) => setFormData({ ...formData, "Ship to Party Name": val, customerName: val })}
                   options={options.customers}
-                  placeholder="Full customer name..."
+                  placeholder="Ship to party name..."
                   required
                 />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <AutocompleteInput
-                label="Customer City"
-                value={formData.customerCity}
-                onChange={(val) => setFormData({ ...formData, customerCity: val })}
+                label="Ship to Party Destination"
+                value={formData["Ship to Party Destination"]}
+                onChange={(val) => setFormData({ ...formData, "Ship to Party Destination": val, customerCity: val })}
                 options={options.cities}
-                placeholder="City..."
+                placeholder="Destination city..."
               />
               <div>
                 <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Status</label>
@@ -485,35 +468,6 @@ const AddOrder: React.FC<Props> = ({ mode, editId, onSuccess, onCancel }) => {
                 <label className="block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest">DEL QTY</label>
                 <input type="number" value={formData["DEL QTY"] || ''} onChange={e => setFormData({...formData, "DEL QTY": Number(e.target.value)})} className="w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" />
               </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest">IND. SHIP. NUMBER</label>
-                <input type="text" value={formData["IND. SHIP. NUMBER"]} onChange={e => setFormData({...formData, "IND. SHIP. NUMBER": e.target.value})} className="w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" />
-              </div>
-              <div>
-                <label className="block text-xs font-black text-gray-400 mb-2 uppercase tracking-widest">COL SHP NO</label>
-                <input type="text" value={formData["COL SHP NO"]} onChange={e => setFormData({...formData, "COL SHP NO": e.target.value})} className="w-full px-4 py-2.5 bg-white border-none rounded-xl shadow-sm font-bold" />
-              </div>
-            </div>
-          </div>
-
-          {/* Section 5: Ship To Info */}
-          <div className="space-y-6">
-            <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest border-b pb-2">Ship To Party</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div>
-                <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ship To Party</label>
-                <input type="text" value={formData["Ship To Party"]} onChange={e => setFormData({...formData, "Ship To Party": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ship to Party Name</label>
-                <input type="text" value={formData["Ship to Party Name"]} onChange={e => setFormData({...formData, "Ship to Party Name": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ship to Destination</label>
-              <input type="text" value={formData["Ship to Party Destination"]} onChange={e => setFormData({...formData, "Ship to Party Destination": e.target.value})} className="w-full px-5 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 shadow-inner font-bold" />
             </div>
           </div>
 

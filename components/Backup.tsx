@@ -70,33 +70,38 @@ const Backup: React.FC = () => {
     }
   };
 
+  // Helper to clean placeholder cell values like '.'
+  const cleanCell = (val: any): string => {
+    const s = val === null || val === undefined ? '' : String(val).trim();
+    return s === '.' ? '' : s;
+  };
+
   // Helper to parse dd.mm.yyyy, m/d/yyyy or standard date strings into Local Noon timestamp
   const parseDateToNoonTimestamp = (val: any): number | null => {
-    if (!val || val === '.') return null;
+    if (val === null || val === undefined) return null;
+    const raw = typeof val === 'string' ? val.trim() : val;
+    if (raw === '' || raw === '.') return null;
     let d: Date;
-    
-    // Check if it's a string
-    if (typeof val === 'string') {
-      if (val.includes('.')) {
-        const parts = val.split('.');
-        if (parts.length === 3) {
-          // Assume DD.MM.YYYY
-          d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 12, 0, 0);
-        } else {
-          d = new Date(val);
-        }
-      } else if (val.includes('/')) {
-        // new Date() handles M/D/YYYY well
-        d = new Date(val);
+
+    if (typeof raw === 'string') {
+      if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(raw)) {
+        const [day, month, year] = raw.split('.').map(Number);
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) {
+        // M/D/YYYY format (e.g. 3/30/2026)
+        const [month, day, year] = raw.split('/').map(Number);
+        d = new Date(year, month - 1, day, 12, 0, 0);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        d = new Date(`${raw}T12:00:00`);
       } else {
-        d = new Date(isNaN(val as any) ? val : Number(val));
+        d = new Date(isNaN(Number(raw)) ? raw : Number(raw));
       }
     } else {
-      d = new Date(isNaN(val) ? val : Number(val));
+      d = new Date(Number(raw));
     }
 
     if (isNaN(d.getTime())) return null;
-    
+
     // Always force to Noon local time to avoid timezone shifts
     d.setHours(12, 0, 0, 0);
     return d.getTime();
@@ -110,59 +115,87 @@ const Backup: React.FC = () => {
       const data = await parseCSV(file);
       if (!Array.isArray(data)) throw new Error("Invalid CSV format.");
 
-      let count = 0;
-      for (const item of data) {
-        const targetTable = db.orders;
-        
-        if (!item.uuid) item.uuid = crypto.randomUUID();
-        
-        // Handle Order Date (soDate)
-        const dateKey = item.soDate !== undefined ? 'soDate' : 
-                        (item.so_date !== undefined ? 'so_date' : 
-                        (item.orderDate !== undefined ? 'orderDate' : 
-                        (item.order_date !== undefined ? 'order_date' : 
-                        (item.Date !== undefined ? 'Date' : 'date'))));
-        
-        const timestamp = parseDateToNoonTimestamp(item[dateKey]);
-        if (timestamp) {
-          item.soDate = timestamp;
-          if (dateKey !== 'soDate') delete item[dateKey];
-        }
+      const now = Date.now();
+      const ordersToAdd: Order[] = [];
 
-        // Handle Invoice Date (invDate)
-        const invDateKey = item.invDate !== undefined ? 'invDate' : 
-                           (item.inv_date !== undefined ? 'inv_date' : 
-                           (item.invoiceDate !== undefined ? 'invoiceDate' : 
-                           (item.invoice_date !== undefined ? 'invoice_date' : null)));
-        
-        if (invDateKey) {
-          const invTs = parseDateToNoonTimestamp(item[invDateKey]);
-          if (invTs) {
-            item.invDate = invTs;
-            if (invDateKey !== 'invDate') delete item[invDateKey];
+      for (const rawItem of data) {
+        if (!rawItem || typeof rawItem !== 'object') continue;
+        const item = rawItem as Record<string, any>;
+
+        const pick = (...keys: string[]) => {
+          for (const k of keys) {
+            if (item[k] !== undefined && item[k] !== null && item[k] !== '') return item[k];
           }
-        }
+          return undefined;
+        };
 
+        const soDateTs = parseDateToNoonTimestamp(
+          pick('SO DATE', 'soDate', 'so_date', 'orderDate', 'order_date', 'Date', 'date')
+        );
+        const invDateTs = parseDateToNoonTimestamp(
+          pick('INV DATE', 'invDate', 'inv_date', 'invoiceDate', 'invoice_date')
+        );
+        const delDateTs = parseDateToNoonTimestamp(
+          pick('DEL DATE', 'delDate', 'del_date')
+        );
+        const lrDateTs = parseDateToNoonTimestamp(
+          pick('LR Date', 'lrDate', 'lr_date')
+        );
+        const createdAtTs = parseDateToNoonTimestamp(pick('createdAt', 'created_at'));
+        const updatedAtTs = parseDateToNoonTimestamp(pick('updatedAt', 'updated_at'));
+
+        let attachments: string[] = [];
         if (typeof item.attachments === 'string' && item.attachments.startsWith('[')) {
-          try { item.attachments = JSON.parse(item.attachments); } catch { item.attachments = []; }
-        } else if (!Array.isArray(item.attachments)) {
-          item.attachments = [];
+          try { attachments = JSON.parse(item.attachments); } catch { attachments = []; }
+        } else if (Array.isArray(item.attachments)) {
+          attachments = item.attachments;
         }
 
-        // Ensure note is at least an empty string
-        if (item.note === undefined || item.note === null) {
-          item.note = '';
-        }
+        const customerCode = cleanCell(pick('CUSTOMER', 'customer'));
+        const shipToCode = cleanCell(pick('Ship To Party', 'shipToParty', 'ship_to_party'));
+        const shipToName = cleanCell(pick('Ship to Party Name', 'shipToPartyName', 'ship_to_party_name'));
+        const shipToDest = cleanCell(pick('Ship to Party Destination', 'shipToPartyDestination', 'ship_to_party_destination'));
+        const customerName = shipToName || cleanCell(pick('customerName', 'Customer Name', 'customer_name')) || shipToCode || customerCode;
+        const customerCity = shipToDest || cleanCell(pick('customerCity', 'Customer City', 'customer_city', 'city'));
 
-        const existing = await targetTable.where('uuid').equals(item.uuid).first();
-        if (existing) {
-          await targetTable.put({ ...existing, ...item, updatedAt: Date.now() } as any);
-        } else {
-          await targetTable.add({ ...item, createdAt: item.createdAt || Date.now(), updatedAt: Date.now() } as any);
-        }
-        count++;
+        ordersToAdd.push({
+          "Plant": cleanCell(pick('Plant', 'plant')),
+          "Invoice Number": cleanCell(pick('Invoice Number', 'invoiceNumber', 'invoice_number')),
+          "INV DATE": invDateTs ?? undefined,
+          "SALES ORDER": cleanCell(pick('SALES ORDER', 'salesOrder', 'sales_order', 'orderNo')),
+          "SO DATE": soDateTs ?? now,
+          "CUSTOMER": customerCode,
+          "MATERIAL": cleanCell(pick('MATERIAL', 'material')),
+          "Material Description": cleanCell(pick('Material Description', 'materialDescription', 'material_description')),
+          "ITEM QTY": Number(pick('ITEM QTY', 'itemQty', 'item_qty', 'qty') ?? 0) || 0,
+          "DELIVERY": cleanCell(pick('DELIVERY', 'delivery')),
+          "DEL DATE": delDateTs ?? undefined,
+          "DEL QTY": Number(pick('DEL QTY', 'delQty', 'del_qty') ?? 0) || 0,
+          "Ship To Party": shipToCode,
+          "Ship to Party Name": shipToName,
+          "Ship to Party Destination": shipToDest,
+          "Payer": cleanCell(pick('Payer', 'payer')),
+          "Value of Part ordered": Number(pick('Value of Part ordered', 'valuePartOrdered', 'value_part_ordered') ?? 0) || 0,
+          "Order type": cleanCell(pick('Order type', 'orderType', 'order_type')),
+          "GC L/R No": cleanCell(pick('GC L/R No', 'gcLrNo', 'gc_lr_no', 'lrNo')),
+          "LR Date": lrDateTs ?? undefined,
+          "Road Permit": cleanCell(pick('Road Permit', 'roadPermit', 'road_permit')),
+          "Truck No": cleanCell(pick('Truck No', 'truckNo', 'truck_no', 'vehicleNo')),
+          status: cleanCell(item.status) || 'Pending',
+          note: item.note !== undefined && item.note !== null ? String(item.note) : '',
+          attachments,
+          reasonForRejection: cleanCell(pick('reasonForRejection', 'Reason for rejection', 'reason_for_rejection')),
+          customerName,
+          customerCity,
+          createdAt: createdAtTs ?? now,
+          updatedAt: updatedAtTs ?? now,
+        });
       }
-      alert(`Local Import Success: Merged ${count} records.`);
+
+      if (ordersToAdd.length > 0) {
+        await db.orders.bulkAdd(ordersToAdd);
+      }
+      alert(`Local Import Success: Added ${ordersToAdd.length} records.`);
     } catch (err: any) {
       alert(`Import Error: ${err.message}`);
     } finally {
@@ -179,56 +212,62 @@ const Backup: React.FC = () => {
       const data = await parseCSV(file, false); // No headers
       if (!Array.isArray(data)) throw new Error("Invalid CSV format.");
 
-      let count = 0;
-      for (const row of data) {
-        if (!Array.isArray(row) || row.length < 5) continue; // Skip invalid rows
+      const now = Date.now();
+      const ordersToAdd: Order[] = [];
 
-        // Map positional data to Order interface
-        const order: Partial<Order> = {
-          uuid: crypto.randomUUID(),
+      for (const row of data) {
+        if (!Array.isArray(row) || row.length < 5) continue;
+        // Skip header row if accidentally included
+        if (String(row[0] || '').trim().toLowerCase() === 'plant') continue;
+
+        const salesOrder = cleanCell(row[3]);
+        const material = cleanCell(row[6]);
+        if (!salesOrder && !material) continue;
+
+        const customerCode = cleanCell(row[5]);
+        const shipToCode = cleanCell(row[14]);
+        const shipToName = cleanCell(row[15]);
+        const shipToDest = cleanCell(row[16]);
+
+        ordersToAdd.push({
           status: 'Pending',
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-          "Plant": String(row[0] || ''),
-          "Invoice Number": String(row[1] || ''),
-          "INV DATE": parseDateToNoonTimestamp(row[2]) || undefined,
-          "SALES ORDER": String(row[3] || ''),
-          "SO DATE": parseDateToNoonTimestamp(row[4]) || Date.now(),
-          "CUSTOMER": String(row[5] || ''),
-          "MATERIAL": String(row[6] || ''),
-          "Material Description": String(row[7] || ''),
-          "ITEM QTY": Number(row[8] || 0),
-          "DELIVERY": String(row[9] || ''),
-          "DEL DATE": parseDateToNoonTimestamp(row[10]) || undefined,
-          "DEL QTY": Number(row[11] || 0),
-          "IND. SHIP. NUMBER": String(row[12] || ''),
-          "COL SHP NO": String(row[13] || ''),
-          "Ship To Party": String(row[14] || ''),
-          "Ship to Party Name": String(row[15] || ''),
-          "Ship to Party Destination": String(row[16] || ''),
-          "Payer": String(row[17] || ''),
-          "Value of Part ordered": Number(row[18] || 0),
-          "Order type": String(row[19] || ''),
-          "GC L/R No": String(row[20] || ''),
-          "LR Date": parseDateToNoonTimestamp(row[21]) || undefined,
-          "Road Permit": String(row[22] || ''),
-          "Truck No": String(row[23] || ''),
-          customerName: String(row[15] || row[5] || ''),
-          customerCity: String(row[16] || ''),
+          createdAt: now,
+          updatedAt: now,
+          "Plant": cleanCell(row[0]),
+          "Invoice Number": cleanCell(row[1]),
+          "INV DATE": parseDateToNoonTimestamp(row[2]) ?? undefined,
+          "SALES ORDER": salesOrder,
+          "SO DATE": parseDateToNoonTimestamp(row[4]) ?? now,
+          "CUSTOMER": customerCode,
+          "MATERIAL": material,
+          "Material Description": cleanCell(row[7]),
+          "ITEM QTY": Number(row[8] || 0) || 0,
+          "DELIVERY": cleanCell(row[9]),
+          "DEL DATE": parseDateToNoonTimestamp(row[10]) ?? undefined,
+          "DEL QTY": Number(row[11] || 0) || 0,
+          // row[12] (IND. SHIP. NUMBER) and row[13] (COL SHP NO) intentionally skipped to preserve raw CSV positions
+          "Ship To Party": shipToCode,
+          "Ship to Party Name": shipToName,
+          "Ship to Party Destination": shipToDest,
+          "Payer": cleanCell(row[17]),
+          "Value of Part ordered": Number(row[18] || 0) || 0,
+          "Order type": cleanCell(row[19]),
+          "GC L/R No": cleanCell(row[20]),
+          "LR Date": parseDateToNoonTimestamp(row[21]) ?? undefined,
+          "Road Permit": cleanCell(row[22]),
+          "Truck No": cleanCell(row[23]),
+          customerName: shipToName || shipToCode || customerCode,
+          customerCity: shipToDest,
+          reasonForRejection: '',
           note: '',
           attachments: []
-        };
-
-        // Check if order already exists by SALES ORDER
-        const existing = await db.orders.where('SALES ORDER').equals(order["SALES ORDER"]!).first();
-        if (existing) {
-          await db.orders.put({ ...existing, ...order, updatedAt: Date.now() } as Order);
-        } else {
-          await db.orders.add(order as Order);
-        }
-        count++;
+        });
       }
-      alert(`Raw Import Success: Processed ${count} records.`);
+
+      if (ordersToAdd.length > 0) {
+        await db.orders.bulkAdd(ordersToAdd);
+      }
+      alert(`Raw Import Success: Added ${ordersToAdd.length} records.`);
     } catch (err: any) {
       alert(`Import Error: ${err.message}`);
     } finally {
@@ -292,7 +331,7 @@ const Backup: React.FC = () => {
     <div className="max-w-5xl mx-auto space-y-12 animate-in fade-in duration-700 pb-24 px-4">
       <header className="text-center">
         <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">Cloud & Storage</h2>
-        <p className="text-gray-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">Data Conflict Management Hub</p>
+        <p className="text-gray-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-2">Monthly Import & Backup Hub</p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -307,12 +346,17 @@ const Backup: React.FC = () => {
               </div>
            </div>
            <div className="grid grid-cols-1 gap-4">
+              <div className="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100">
+                 <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
+                   Monthly Import: every CSV row is added as a new record
+                 </p>
+              </div>
               <div className="flex gap-2">
                  <button onClick={handleExportLocal} className="flex-1 p-5 bg-emerald-50 text-emerald-700 rounded-3xl font-black uppercase tracking-widest text-[10px] hover:bg-emerald-600 hover:text-white transition-all">Export Orders</button>
               </div>
               <label className="flex items-center justify-between p-6 bg-white border-2 border-dashed border-emerald-100 text-emerald-600 rounded-3xl hover:bg-emerald-50 cursor-pointer transition-all font-black uppercase tracking-widest text-xs">
                 <input type="file" accept=".csv" className="hidden" onChange={handleImportLocal} disabled={importingLocal} />
-                <span>{importingLocal ? 'Merging...' : 'Import CSV to Local'}</span>
+                <span>{importingLocal ? 'Importing...' : 'Import CSV to Local'}</span>
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5" /></svg>
               </label>
               <label className="flex items-center justify-between p-6 bg-emerald-50 border-2 border-dashed border-emerald-200 text-emerald-800 rounded-3xl hover:bg-emerald-100 cursor-pointer transition-all font-black uppercase tracking-widest text-xs">
@@ -331,7 +375,7 @@ const Backup: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-2xl font-black text-gray-900 uppercase tracking-tighter">Cloud Engine</h3>
-                <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest">LWW Synchronization</p>
+                <p className="text-[10px] text-blue-600 font-black uppercase tracking-widest">Monthly Sync</p>
               </div>
            </div>
            <div className="space-y-4">
@@ -344,7 +388,7 @@ const Backup: React.FC = () => {
                  <div className="bg-blue-50/50 p-4 rounded-2xl border border-blue-100 mb-2">
                     <p className="text-[9px] font-black text-blue-700 uppercase tracking-widest flex items-center gap-2">
                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                       LWW Policy: Overwrite on UUID Match
+                       Monthly Import: Inserts all rows directly
                     </p>
                  </div>
                   <div className="grid grid-cols-1 gap-3">

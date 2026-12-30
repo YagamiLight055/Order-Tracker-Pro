@@ -1,9 +1,8 @@
-
 import { Dexie, type Table } from 'dexie';
 
 export interface Order {
   id?: number;
-  
+
   // User Requested Columns (1-24)
   "Plant"?: string;
   "Invoice Number"?: string;
@@ -17,8 +16,6 @@ export interface Order {
   "DELIVERY"?: string;
   "DEL DATE"?: number;
   "DEL QTY"?: number;
-  "IND. SHIP. NUMBER"?: string;
-  "COL SHP NO"?: string;
   "Ship To Party"?: string;
   "Ship to Party Name"?: string;
   "Ship to Party Destination"?: string;
@@ -30,8 +27,7 @@ export interface Order {
   "Road Permit"?: string;
   "Truck No"?: string;
 
-  // Existing Required Fields (attached at the end)
-  uuid: string;
+  // Required app fields
   status: string;
   createdAt: number;
   updatedAt: number;
@@ -42,23 +38,6 @@ export interface Order {
   customerCity: string;
 }
 
-export interface Shipment {
-  id?: number;
-  uuid: string;
-  reference: string;
-  orderUuids: string[];
-  attachments: string[];
-  note?: string;
-  dispatchDate: number;
-  invoiceNo?: string;
-  invoiceDate?: number;
-  vehicleNo?: string;
-  transporter?: string;
-  lrNo?: string;
-  createdAt: number;
-  updatedAt: number;
-}
-
 export interface MasterItem {
   id?: number;
   name: string;
@@ -66,17 +45,24 @@ export interface MasterItem {
 
 export class OrderTrackerDB extends Dexie {
   orders!: Table<Order>;
-  shipments!: Table<Shipment>;
   customersMaster!: Table<MasterItem>;
   citiesMaster!: Table<MasterItem>;
   materialsMaster!: Table<MasterItem>;
 
   constructor() {
     super('OrderTrackerDB');
-    
-    this.version(18).stores({
-      orders: '++id, &uuid, customerName, customerCity, status, createdAt, updatedAt',
-      shipments: '++id, &uuid, reference, dispatchDate, createdAt',
+
+    this.version(19).stores({
+      orders: '++id, customerName, customerCity, status, createdAt, updatedAt',
+      shipments: '++id, reference, dispatchDate, createdAt',
+      customersMaster: '++id, &name',
+      citiesMaster: '++id, &name',
+      materialsMaster: '++id, &name'
+    });
+
+    this.version(20).stores({
+      orders: '++id, customerName, customerCity, status, createdAt, updatedAt',
+      shipments: null,
       customersMaster: '++id, &name',
       citiesMaster: '++id, &name',
       materialsMaster: '++id, &name'
